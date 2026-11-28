@@ -8,7 +8,7 @@ Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
 | 0 | Competition intelligence & environment | Yes | DONE | `reports/competition_brief.md` with VERIFIED/ASSUMED; raw data read-only + hashes; venv, git, config |
 | 1 | Dataset intelligence & paradigm selection | Yes | DONE | `artifacts/dataset_manifest.json` + `reports/dataset_intelligence.md`; paradigm = descriptive/diagnostic + composite indices + rule classification; keys and join cardinalities checked by code |
 | 2 | Data forensics & quality | Yes | DONE | `reports/data_quality_report.md` from executed checks: nulls, duplicates, ranges, join integrity, panel completeness, simulation artefacts |
-| 3 | Research question discovery (★ lock story) | Yes | IN PROGRESS (critic review running) | `reports/research_strategy.md`: ≥10 candidates scored, flagship thesis tying Q1-Q3; differentiation matrix; scientific-critic review |
+| 3 | Research question discovery (★ lock story) | Yes | DONE (reviewed; 17 findings resolved, see review/m03_review_resolution.md) | `reports/research_strategy.md`: ≥10 candidates scored, flagship thesis tying Q1-Q3; differentiation matrix; scientific-critic review |
 | 4 | Harmonisation & analytical prep | Yes | DONE | `data/processed/panel.parquet` (region×quarter with workforce aligned), tests for joins |
 | 5 | Discovery EDA + ★ 14 required analyses | Yes | TODO | `reports/required_analyses.md`: all 14 items, each a number + footer chart in `reports/figures/` |
 | 6 | Statistical investigation (drivers) | Yes | TODO | Associations with CIs (bootstrap/cluster-robust), within- vs between-region decomposition |
@@ -32,6 +32,9 @@ Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
 
 ## User-only actions
 - Create public GitHub repo and push; deploy on Streamlit Community Cloud; record demo video (< 10 MB).
+
+## Flagship (locked M3): "Know which part of the gap is yours"
+Demand normalised in 32/32 countries (ICU); throughput recovered in 0/32 (ED). Beyond the shared gap, ~90% of ED and ~100% of waits gap variation is national; readmissions are 78% regional. Regional lever = readmissions vs national best quartile, in bed-days.
 
 ## Carry-forward findings from Missions 1-2 (shape Mission 3)
 - Region effects within country are persistent (split-half r 0.83-0.94): within-country rankings are signal.

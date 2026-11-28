@@ -1,0 +1,314 @@
+{
+  "C1_recovery_distribution": {
+    "wait_late_ratio_quantiles": {
+      "0.05": 0.983,
+      "0.25": 1.104,
+      "0.5": 1.306,
+      "0.75": 1.387,
+      "0.95": 1.875
+    },
+    "share_regions_wait_within_10pct_of_base": 0.25,
+    "ed_late_gap_quantiles": {
+      "0.05": -15.05,
+      "0.25": -10.98,
+      "0.5": -9.38,
+      "0.75": -8.08,
+      "0.95": -5.89
+    },
+    "share_regions_ed_within_2pts": 0.0,
+    "icu_late_gap_quantiles": {
+      "0.05": -3.5,
+      "0.5": -0.09,
+      "0.95": 2.82
+    },
+    "share_regions_icu_within_2pts": 0.882,
+    "wait_recovered_share_quantiles": {
+      "0.05": -0.184,
+      "0.25": 0.468,
+      "0.5": 0.547,
+      "0.75": 0.669,
+      "0.95": 1.029
+    }
+  },
+  "C2_running_hot": {
+    "wait_late_ratio ~ base_icu_occupancy_pct (within country)": {
+      "coef": 0.0003,
+      "p": 0.8415,
+      "r_within": 0.012
+    },
+    "wait_late_ratio ~ base_icu_occupancy_pct (pooled)": {
+      "coef": 0.0067,
+      "p": 0.4352,
+      "r": 0.176
+    },
+    "wait_late_ratio ~ base_elective_wait_weeks (within country)": {
+      "coef": -0.0057,
+      "p": 0.1547,
+      "r_within": -0.096
+    },
+    "wait_late_ratio ~ base_elective_wait_weeks (pooled)": {
+      "coef": -0.0076,
+      "p": 0.6332,
+      "r": -0.063
+    },
+    "wait_late_ratio ~ base_vacancy_rate_pct (within country)": {
+      "coef": 0.0041,
+      "p": 0.1896,
+      "r_within": 0.097
+    },
+    "wait_late_ratio ~ base_vacancy_rate_pct (pooled)": {
+      "coef": 0.0347,
+      "p": 0.1967,
+      "r": 0.277
+    },
+    "wait_shock_ratio ~ base_icu_occupancy_pct (within country)": {
+      "coef": 0.0011,
+      "p": 0.6194,
+      "r_within": 0.04
+    },
+    "wait_shock_ratio ~ base_icu_occupancy_pct (pooled)": {
+      "coef": 0.0045,
+      "p": 0.4885,
+      "r": 0.089
+    },
+    "wait_shock_ratio ~ base_vacancy_rate_pct (within country)": {
+      "coef": 0.0021,
+      "p": 0.5318,
+      "r_within": 0.039
+    },
+    "wait_shock_ratio ~ base_vacancy_rate_pct (pooled)": {
+      "coef": -0.005,
+      "p": 0.7898,
+      "r": -0.03
+    },
+    "ed_late_gap ~ base_vacancy_rate_pct (within country)": {
+      "coef": 0.1265,
+      "p": 0.0527,
+      "r_within": 0.124
+    },
+    "ed_late_gap ~ base_vacancy_rate_pct (pooled)": {
+      "coef": -0.1109,
+      "p": 0.5943,
+      "r": -0.083
+    },
+    "wait_late_ratio ~ wait_shock_ratio (within country)": {
+      "coef": 0.2713,
+      "p": 0.0006,
+      "r_within": 0.349
+    },
+    "wait_late_ratio ~ wait_shock_ratio (pooled)": {
+      "coef": 0.3256,
+      "p": 0.0042,
+      "r": 0.432
+    },
+    "between_country_corr": {
+      "wait_shock_ratio": {
+        "wait_shock_ratio": 1.0,
+        "wait_late_ratio": 0.48
+      },
+      "wait_late_ratio": {
+        "wait_shock_ratio": 0.48,
+        "wait_late_ratio": 1.0
+      },
+      "base_beds_per_1000": {
+        "wait_shock_ratio": -0.15,
+        "wait_late_ratio": -0.24
+      },
+      "base_nurses_per_1000": {
+        "wait_shock_ratio": 0.11,
+        "wait_late_ratio": -0.2
+      },
+      "base_doctors_per_1000": {
+        "wait_shock_ratio": 0.13,
+        "wait_late_ratio": -0.17
+      },
+      "base_icu_occupancy_pct": {
+        "wait_shock_ratio": 0.11,
+        "wait_late_ratio": 0.1
+      },
+      "base_health_spend_per_capita_usd": {
+        "wait_shock_ratio": 0.16,
+        "wait_late_ratio": -0.11
+      }
+    }
+  },
+  "C3_los_readmission": {
+    "region_level_within_country": {
+      "coef": 0.222,
+      "p": 0.3291,
+      "r": 0.071
+    },
+    "within_region_over_time": {
+      "coef": -0.034,
+      "p": 0.4618
+    },
+    "pooled_region_r": 0.124
+  },
+  "C4_spend_outcomes": {
+    "elective_wait_weeks": {
+      "between_country_r_logspend": -0.43,
+      "within_country_r_logspend": 0.071
+    },
+    "ed_4hr_pct": {
+      "between_country_r_logspend": 0.769,
+      "within_country_r_logspend": -0.029
+    },
+    "readmission_30d_pct": {
+      "between_country_r_logspend": -0.083,
+      "within_country_r_logspend": -0.061
+    },
+    "avg_length_of_stay_days": {
+      "between_country_r_logspend": 0.338,
+      "within_country_r_logspend": -0.044
+    },
+    "high_income_between_country_r": {
+      "log_spend": 1.0,
+      "elective_wait_weeks": -0.399,
+      "ed_4hr_pct": -0.054,
+      "readmission_30d_pct": -0.289
+    },
+    "spend_region_cv_within_country_median": 0.0359
+  },
+  "C5_burnout_by_year": {
+    "2018": 58.06,
+    "2019": 60.07,
+    "2020": 65.53,
+    "2021": 69.18,
+    "2022": 72.26,
+    "2023": 67.6,
+    "2024": 63.68
+  },
+  "C5_vacancy_by_year": {
+    "2018": 6.77,
+    "2019": 7.09,
+    "2020": 8.42,
+    "2021": 9.72,
+    "2022": 11.07,
+    "2023": 9.3,
+    "2024": 7.99
+  },
+  "C5_vacancy_burnout": {
+    "pooled_r": 0.58,
+    "within_region_r": 0.759,
+    "two_way_FE_r (net of region and year)": 0.5,
+    "between_region_r": 0.371
+  },
+  "C5_lagged_workforce_to_performance": {
+    "elective_wait_weeks(t+1) ~ vacancy_rate_pct(t) twoway FE": {
+      "coef": 0.0955,
+      "p": 0.0541
+    },
+    "elective_wait_weeks(t+1) ~ burnout_index(t) twoway FE": {
+      "coef": 0.0003,
+      "p": 0.991
+    },
+    "ed_4hr_pct(t+1) ~ vacancy_rate_pct(t) twoway FE": {
+      "coef": 0.0087,
+      "p": 0.8478
+    },
+    "ed_4hr_pct(t+1) ~ burnout_index(t) twoway FE": {
+      "coef": 0.0898,
+      "p": 0.0184
+    },
+    "readmission_30d_pct(t+1) ~ vacancy_rate_pct(t) twoway FE": {
+      "coef": 0.0132,
+      "p": 0.2513
+    },
+    "readmission_30d_pct(t+1) ~ burnout_index(t) twoway FE": {
+      "coef": 0.0055,
+      "p": 0.5357
+    }
+  },
+  "C6_index_agreement": {
+    "pooled": {
+      "strain_late": {
+        "strain_late": 1.0,
+        "recovery_bad": 0.46,
+        "inefficiency": 0.08
+      },
+      "recovery_bad": {
+        "strain_late": 0.46,
+        "recovery_bad": 1.0,
+        "inefficiency": 0.0
+      },
+      "inefficiency": {
+        "strain_late": 0.08,
+        "recovery_bad": 0.0,
+        "inefficiency": 1.0
+      }
+    },
+    "within_country": {
+      "strain_late": {
+        "strain_late": 1.0,
+        "recovery_bad": 0.48,
+        "inefficiency": 0.02
+      },
+      "recovery_bad": {
+        "strain_late": 0.48,
+        "recovery_bad": 1.0,
+        "inefficiency": -0.01
+      },
+      "inefficiency": {
+        "strain_late": 0.02,
+        "recovery_bad": -0.01,
+        "inefficiency": 1.0
+      }
+    }
+  },
+  "C7_persistence_base_to_late_r": {
+    "elective_wait_weeks": {
+      "pooled": 0.765,
+      "within_country": 0.899
+    },
+    "ed_4hr_pct": {
+      "pooled": 0.954,
+      "within_country": 0.901
+    },
+    "icu_occupancy_pct": {
+      "pooled": 0.955,
+      "within_country": 0.745
+    }
+  },
+  "C8_excess_los_sizing_2024": {
+    "within_country_beds_equiv_total": 336511.0,
+    "within_country_share_of_beds": 0.0239,
+    "income_group_beds_equiv_total": 4159680.0,
+    "income_group_top3_countries_share": 0.932,
+    "income_group_top3": {
+      "China": 2681734.0,
+      "Japan": 848301.0,
+      "South Korea": 346848.0
+    }
+  },
+  "C9_icu_recovered_ed_not": {
+    "n": 184,
+    "share": 0.868
+  },
+  "C10_workforce_ed_hypothesis": {
+    "between_country_r": {
+      "burnout": 0.53,
+      "vacancy": 0.023
+    },
+    "between_country_ols": {
+      "d_burnout_index": [
+        1.9,
+        0.004
+      ],
+      "d_vacancy_rate_pct": [
+        -0.614,
+        0.3022
+      ]
+    },
+    "within_country_ols_clustered": {
+      "d_burnout_index": [
+        0.018,
+        0.7304
+      ],
+      "d_vacancy_rate_pct": [
+        -0.051,
+        0.4835
+      ]
+    },
+    "verdict": "rejected: shared 2022 peak is a calendar coincidence; sign opposite to hypothesis between countries, null within"
+  }
+}
