@@ -43,3 +43,11 @@ def test_simulation_artefacts_hold():
     assert max(q.values()) - min(q.values()) < 1.5  # no seasonality
     for m, d in r["area_type_means"].items():
         assert max(d.values()) - min(d.values()) <= 1.05  # no area_type gradient
+
+
+def test_finish_enforces_footer_and_neutralises_dollar_latex():
+    import plotly.graph_objects as go
+    from healthtrack.charts import finish, has_footer
+    f = finish(go.Figure(), "Spend $4,781 vs $5,537", "sub", note="cost $10")
+    assert has_footer(f)
+    assert "$" not in f.layout.title.text and "USD 4,781" in f.layout.title.text

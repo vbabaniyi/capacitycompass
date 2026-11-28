@@ -3,6 +3,9 @@
 validator: categorical slots 1-3 pass all-pairs CVD checks; contrast relief is provided by direct labels + tables."""
 from __future__ import annotations
 
+import re
+import textwrap
+
 import plotly.graph_objects as go
 
 from .config import FIGURES, FOOTER
@@ -19,9 +22,13 @@ FONT = "system-ui, -apple-system, Segoe UI, sans-serif"
 
 
 def finish(fig: go.Figure, title: str, subtitle: str = "", note: str = "", height: int = 480,
-           width: int = 900) -> go.Figure:
+           width: int = 900, right: int = 30) -> go.Figure:
     """title = the finding (headline), subtitle = what/where/when measured, note = method/caveat line."""
-    foot = FOOTER + (f"<br>{note}" if note else "")
+    # Plotly renders text between two "$" as LaTeX, which silently destroys titles: write currency as "USD".
+    title, subtitle, note = (re.sub(r"\$\s?(?=[0-9])", "USD ", t).replace("$", "USD ") for t in (title, subtitle, note))
+    chars = max(60, int(width / 6.4))  # ~10.5px font: wrap so the note never runs off the canvas
+    wrapped = "<br>".join(textwrap.wrap(note, chars)) if note else ""
+    foot = FOOTER + (f"<br>{wrapped}" if wrapped else "")
     n_lines = foot.count("<br>") + 1
     bottom = 70 + 16 * n_lines
     fig.update_layout(
@@ -29,7 +36,7 @@ def finish(fig: go.Figure, title: str, subtitle: str = "", note: str = "", heigh
                    x=0.01, xanchor="left", y=0.97, yanchor="top", font=dict(size=17, color=INK)),
         font=dict(family=FONT, size=12, color=INK),
         paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
-        margin=dict(l=70, r=30, t=95 if subtitle else 70, b=bottom),
+        margin=dict(l=70, r=right, t=105 if subtitle else 75, b=bottom),
         height=height, width=width,
         legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1, font=dict(color=INK2)),
         hoverlabel=dict(bgcolor="#ffffff", font=dict(family=FONT, color=INK)),
@@ -40,6 +47,36 @@ def finish(fig: go.Figure, title: str, subtitle: str = "", note: str = "", heigh
                        x=0, y=0, yshift=-(bottom - 12), xanchor="left", yanchor="bottom", showarrow=False, align="left")
     fig._ht_footer = True  # marker checked by tests
     return fig
+
+
+PHASE_BANDS = [(10, 15, "Acute pandemic"), (16, 20, "Recovery")]  # date_id: 1 = 2018 Q1; Acute 2020 Q2-2021 Q3, Recovery 2021 Q4-2022 Q4
+
+
+def repel(values, min_gap):
+    """Spread end-of-line label positions so no two are closer than min_gap (keeps order; data marks unchanged)."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    pos = [values[i] for i in order]
+    for i in range(1, len(pos)):
+        pos[i] = max(pos[i], pos[i - 1] + min_gap)
+    shift = (sum(values[i] for i in order) - sum(pos)) / len(pos)  # re-centre around the data
+    out = [0.0] * len(values)
+    for i, o in enumerate(order):
+        out[o] = pos[i] + shift
+    return out
+
+
+def quarter_axis(fig: go.Figure, first: int = 1, last: int = 28, title: str = "") -> None:
+    """Numeric quarter axis (date_id) with one labelled tick per year at Q1, so phase bands align to quarter edges."""
+    ticks = [d for d in range(first, last + 1) if (d - 1) % 4 == 0]
+    fig.update_xaxes(tickvals=ticks, ticktext=[str(2018 + (d - 1) // 4) for d in ticks],
+                     range=[first - 0.6, last + 0.6], title=title or None)
+
+
+def phase_bands(fig: go.Figure, label_y: float = 1.0) -> None:
+    for a, b, lab in PHASE_BANDS:
+        fig.add_vrect(x0=a - 0.5, x1=b + 0.5, fillcolor="#f2f2f2", opacity=0.8, line_width=0, layer="below")
+        fig.add_annotation(x=(a + b) / 2, y=label_y, yref="paper", text=lab, showarrow=False, yanchor="bottom",
+                           font=dict(color=INK2, size=11))
 
 
 def has_footer(fig: go.Figure) -> bool:

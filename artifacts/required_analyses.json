@@ -357,37 +357,33 @@
     "figure": "reports/figures/A2_ed_quarterly.png"
   },
   "A3": {
-    "pre_2018_19_quarterly_range": [
+    "pre_2018_19_mean": 8.85,
+    "band_top": 8.93,
+    "pre_quarterly_range": [
       8.81,
       8.89
     ],
     "peak_quarter": "2021 Q1",
     "peak_value": 11.2,
-    "returned_quarter": "2024 Q4",
+    "returned_quarter": "2023 Q1",
+    "returned_quarter_strict_max_rule": "2024 Q4",
     "by_phase": {
       "Pre-Pandemic": 8.88,
       "Acute Pandemic": 10.69,
       "Recovery": 9.38,
       "Post-Pandemic": 8.86
     },
-    "countries_returned": 30,
+    "countries_returned": 32,
     "country_return_quarters": {
-      "2022 Q1": 1,
-      "2022 Q2": 1,
-      "2022 Q3": 3,
-      "2022 Q4": 3,
-      "2023 Q1": 5,
-      "2023 Q3": 1,
-      "2023 Q4": 2,
-      "2024 Q1": 2,
-      "2024 Q2": 2,
-      "2024 Q3": 2,
-      "2024 Q4": 8
+      "2022 Q1": 4,
+      "2022 Q2": 10,
+      "2022 Q3": 6,
+      "2022 Q4": 6,
+      "2023 Q1": 4,
+      "2024 Q2": 1,
+      "2024 Q4": 1
     },
-    "countries_not_returned": [
-      "Australia",
-      "Ethiopia"
-    ],
+    "countries_not_returned": [],
     "latest_2024Q4": 8.83,
     "figure": "reports/figures/A3_respiratory.png"
   },
@@ -1066,6 +1062,12 @@
     ],
     "closest_to_2019": "Sweden",
     "furthest_from_2019": "Germany",
+    "qoq_change_sd_2023_24": 0.044,
+    "countries_within_5pct_of_2019_in_2024Q4": 5,
+    "ratio_2022Q1_range": [
+      1.27,
+      1.65
+    ],
     "figure": "reports/figures/B5_nordic_germany_waits.png"
   },
   "B6": {

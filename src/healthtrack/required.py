@@ -12,7 +12,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import statsmodels.formula.api as smf
 
-from .charts import BLUE, CONTEXT, CONTEXT_DARK, INK2, ORANGE, AQUA, SERIES, finish, save
+from .charts import BLUE, CONTEXT, CONTEXT_DARK, INK2, ORANGE, AQUA, SERIES, finish, phase_bands, quarter_axis, repel, save
 from .config import ARTIFACTS, PHASES, REPORTS
 from .data import performance_panel, workforce_panel
 
@@ -87,67 +87,75 @@ def a2_ed(pp):
            "countries_worst_quarter_in_2022": int(worst_c[worst_c.index.str.startswith("2022")].sum()),
            "worst_quarter_counts": worst_c.to_dict(), "quarterly": q[["year_quarter", "ed_4hr_pct"]].round(2).to_dict("records")}
     fig = go.Figure()
+    lab2id = dict(zip(q.year_quarter, q.date_id))
     for cn in cq.index:
-        fig.add_trace(go.Scatter(x=q.year_quarter, y=cq.loc[cn].values, mode="lines", line=dict(color=CONTEXT, width=1),
-                                 opacity=0.6, showlegend=False, hovertemplate=f"{cn} %{{x}}: %{{y:.1f}}%<extra></extra>"))
-    fig.add_trace(go.Scatter(x=q.year_quarter, y=q.ed_4hr_pct, mode="lines+markers", name="All 212 regions (mean)",
-                             line=dict(color=BLUE, width=3), marker=dict(size=6), hovertemplate="%{x}: %{y:.1f}%<extra>mean</extra>"))
+        fig.add_trace(go.Scatter(x=cq.columns, y=cq.loc[cn].values, mode="lines", line=dict(color=CONTEXT, width=1),
+                                 opacity=0.6, showlegend=False, customdata=q.year_quarter, hovertemplate=f"{cn} %{{customdata}}: %{{y:.1f}}%<extra></extra>"))
+    fig.add_trace(go.Scatter(x=q.date_id, y=q.ed_4hr_pct, mode="lines+markers", name="Mean of 212 regions",
+                             line=dict(color=BLUE, width=3), marker=dict(size=6), customdata=q.year_quarter,
+                             hovertemplate="%{customdata}: %{y:.1f}%<extra>mean</extra>"))
+    fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", line=dict(color=CONTEXT, width=1), name="32 country means"))
     fig.add_hline(y=base, line=dict(color=INK2, dash="dot", width=1))
-    fig.add_annotation(x=q.year_quarter.iloc[1], y=base, text=f"2018–19 baseline {base:.1f}%", showarrow=False, yshift=10, font=dict(color=INK2))
-    fig.add_annotation(x=lo.year_quarter, y=lo.ed_4hr_pct, text=f"Lowest: {lo.year_quarter}, {lo.ed_4hr_pct:.1f}%", showarrow=True, arrowhead=0, ay=40)
-    fig.add_annotation(x="2020 Q2", y=res["acute_2020Q2"], text=f"2020 Q2: {res['acute_2020Q2']}% (rose)", showarrow=True, arrowhead=0, ay=-35)
-    for x0, x1, lab in [("2020 Q2", "2021 Q3", "Acute"), ("2021 Q4", "2022 Q4", "Recovery")]:
-        fig.add_vrect(x0=x0, x1=x1, fillcolor="#f2f2f2", opacity=0.6, line_width=0, layer="below", annotation_text=lab,
-                      annotation_position="top left", annotation_font_color=INK2)
+    fig.add_annotation(x=1, y=base, text=f"2018–19 baseline {base:.1f}%", showarrow=False, yshift=10, xanchor="left", font=dict(color=INK2))
+    fig.add_annotation(x=lab2id[lo.year_quarter], y=lo.ed_4hr_pct, text=f"Lowest: {lo.year_quarter}, {lo.ed_4hr_pct:.1f}%", showarrow=True, arrowhead=0, ay=45)
+    fig.add_annotation(x=lab2id["2020 Q2"], y=res["acute_2020Q2"], text=f"2020 Q2: {res['acute_2020Q2']}%, up", showarrow=True, arrowhead=0, ax=-70, ay=-28)
+    phase_bands(fig)
+    quarter_axis(fig)
     fig.update_yaxes(title="ED patients seen within 4 hours, %", ticksuffix="%")
     finish(fig, f"ED 4-hour performance hit its low in {lo.year_quarter}, in the Recovery phase, not the acute pandemic",
            f"Quarterly mean across 212 regions (blue) and 32 country means (grey), 2018 Q1–2024 Q4",
-           note=f"Largest quarter-on-quarter fall: {big.year_quarter} ({big.qoq:.1f} pts). Worst quarter falls in 2022 for {res['countries_worst_quarter_in_2022']} of 32 countries. 2024 Q4 still {res['latest_gap']} pts below baseline.")
+           note=f"Largest quarter-on-quarter fall: {big.year_quarter} ({big.qoq:.1f} pts). Worst quarter falls in 2022 for {res['countries_worst_quarter_in_2022']} of 32 countries. In 2024 Q4 the mean is {abs(res['latest_gap'])} pts below baseline.")
     res["figure"] = save(fig, "A2_ed_quarterly")
     return res
 
 
+def _return_quarter(series, lab, hi, peak_id):
+    """First quarter after the peak from which every later value is <= hi."""
+    for d in range(int(peak_id) + 1, 29):
+        if (series.loc[d:] <= hi).all():
+            return lab[d]
+    return None
+
+
 def a3_resp(pp):
+    """'Returned' rule: first quarter after the peak from which every later quarter stays at or below the top of a
+    tolerance band = 2018-19 mean + 3 SD of the eight 2018-19 quarterly means. The strict rule (2018-19 maximum) is
+    also reported because it is sensitive to 0.01-pt excursions."""
     q = pp.groupby(["date_id", "year_quarter"]).respiratory_illness_pct.mean().reset_index().sort_values("date_id")
-    pre_q = q[q.year_quarter < "2020"]
-    band_hi = pre_q.respiratory_illness_pct.max()
-    peak = q.loc[q.respiratory_illness_pct.idxmax()]
-    after = q[q.date_id > peak.date_id]
-    ret = None
-    for i, row in after.iterrows():
-        if (q.loc[q.date_id >= row.date_id, "respiratory_illness_pct"] <= band_hi).all():
-            ret = row.year_quarter
-            break
-    ph = pp.groupby("pandemic_phase").respiratory_illness_pct.mean().reindex(PHASES)
-    # by country: first quarter after which the country stays within its own 2018-19 max
-    cq = pp.groupby(["country_name", "date_id"]).respiratory_illness_pct.mean().unstack()
     lab = dict(zip(q.date_id, q.year_quarter))
+    qs = q.set_index("date_id").respiratory_illness_pct
+    pre = qs.loc[1:8]
+    band_hi = pre.mean() + 3 * pre.std()
+    peak_id = qs.idxmax()
+    ret = _return_quarter(qs, lab, band_hi, peak_id)
+    ret_strict = _return_quarter(qs, lab, pre.max(), peak_id)
+    ph = pp.groupby("pandemic_phase").respiratory_illness_pct.mean().reindex(PHASES)
+    cq = pp.groupby(["country_name", "date_id"]).respiratory_illness_pct.mean().unstack()
     cret = {}
-    for cn, s in cq.iterrows():
-        hi = s.loc[1:8].max()
-        r = None
-        for d in range(int(s.idxmax()) + 1, 29):
-            if (s.loc[d:] <= hi).all():
-                r = lab[d]; break
-        cret[cn] = r
+    for cn, srs in cq.iterrows():
+        pr = srs.loc[1:8]
+        cret[cn] = _return_quarter(srs, lab, pr.mean() + 3 * pr.std(), srs.idxmax())
     cr = pd.Series(cret)
-    res = {"pre_2018_19_quarterly_range": [round(pre_q.respiratory_illness_pct.min(), 2), round(band_hi, 2)],
-           "peak_quarter": peak.year_quarter, "peak_value": round(peak.respiratory_illness_pct, 2), "returned_quarter": ret,
+    res = {"pre_2018_19_mean": round(pre.mean(), 2), "band_top": round(band_hi, 2), "pre_quarterly_range": [round(pre.min(), 2), round(pre.max(), 2)],
+           "peak_quarter": lab[peak_id], "peak_value": round(qs.max(), 2), "returned_quarter": ret, "returned_quarter_strict_max_rule": ret_strict,
            "by_phase": ph.round(2).to_dict(), "countries_returned": int(cr.notna().sum()),
            "country_return_quarters": cr.value_counts().sort_index().to_dict(), "countries_not_returned": cr[cr.isna()].index.tolist(),
-           "latest_2024Q4": round(q.respiratory_illness_pct.iloc[-1], 2)}
+           "latest_2024Q4": round(qs.iloc[-1], 2)}
     fig = go.Figure()
-    fig.add_hrect(y0=pre_q.respiratory_illness_pct.min(), y1=band_hi, fillcolor="#e7e7e7", opacity=0.7, line_width=0, layer="below")
-    fig.add_annotation(x=q.year_quarter.iloc[2], y=band_hi, text="2018–19 quarterly range", showarrow=False, yshift=10, font=dict(color=INK2))
-    fig.add_trace(go.Scatter(x=q.year_quarter, y=q.respiratory_illness_pct, mode="lines+markers", name="Mean of 212 regions",
-                             line=dict(color=BLUE, width=3), hovertemplate="%{x}: %{y:.2f}%<extra></extra>", showlegend=False))
-    fig.add_annotation(x=peak.year_quarter, y=peak.respiratory_illness_pct, text=f"Peak {peak.year_quarter}: {peak.respiratory_illness_pct:.2f}%", ay=-30, arrowhead=0)
+    fig.add_hrect(y0=pre.mean() - 3 * pre.std(), y1=band_hi, fillcolor="#e7e7e7", opacity=0.7, line_width=0, layer="below")
+    fig.add_annotation(x=1, y=band_hi, text="2018–19 level (mean ± 3 SD of quarterly means)", showarrow=False, yshift=10, xanchor="left", font=dict(color=INK2))
+    fig.add_trace(go.Scatter(x=q.date_id, y=q.respiratory_illness_pct, mode="lines+markers", line=dict(color=BLUE, width=3),
+                             customdata=q.year_quarter, hovertemplate="%{customdata}: %{y:.2f}%<extra></extra>", showlegend=False))
+    fig.add_annotation(x=peak_id, y=qs.max(), text=f"Peak {lab[peak_id]}: {qs.max():.2f}%", ay=-30, arrowhead=0)
     if ret:
-        fig.add_annotation(x=ret, y=q.set_index("year_quarter").respiratory_illness_pct[ret], text=f"Back in range from {ret}", ay=40, arrowhead=0)
+        rid = {v: k for k, v in lab.items()}[ret]
+        fig.add_annotation(x=rid, y=qs[rid], text=f"Back to 2018–19 level from {ret}", ay=45, arrowhead=0)
+    phase_bands(fig)
+    quarter_axis(fig)
     fig.update_yaxes(title="Population with a recorded respiratory consultation in the quarter, %", ticksuffix="%")
-    finish(fig, f"Respiratory illness returned to its pre-pandemic range in {ret} and stayed there",
+    finish(fig, f"Respiratory illness peaked in {lab[peak_id]} and was back to its 2018–19 level from {ret}",
            "Quarterly mean across 212 regions, 2018 Q1–2024 Q4 (includes COVID-19)",
-           note=f"'Returned' = first quarter after the peak from which every later quarter is within the 2018–19 maximum ({band_hi:.2f}%). {res['countries_returned']} of 32 countries returned by this rule. Recorded consultations, not prevalence.")
+           note=f"'Back' = every later quarter at or below {band_hi:.2f}% (2018–19 mean + 3 SD). On the strict rule (never above the 2018–19 max {pre.max():.2f}%) the answer is {ret_strict}. {res['countries_returned']} of 32 countries back by the band rule. Recorded consultations, not prevalence.")
     res["figure"] = save(fig, "A3_respiratory")
     return res
 
@@ -178,7 +186,7 @@ def b4_waits(pp):
     fig.add_trace(go.Bar(y=y.index, x=y.change, orientation="h", marker=dict(color=[BLUE if i else CONTEXT_DARK for i in inside]),
                          customdata=np.c_[y[2019], y[2021], y.ratio], showlegend=False,
                          hovertemplate="%{y}: %{customdata[0]:.1f} → %{customdata[1]:.1f} wk (+%{x:.1f}, ×%{customdata[2]:.2f})<extra></extra>"))
-    fig.add_annotation(x=med_c, y=1.0, yref="paper", text=f"Median +{med_c:.1f} wk ±1 wk: {within1} countries (blue)", showarrow=False, yshift=8, font=dict(color=INK2))
+    fig.add_annotation(x=med_c, y=1.0, yref="paper", text=f"Median +{med_c:.1f} wk ± 1 wk: {within1} countries (blue)", showarrow=False, yanchor="bottom", yshift=6, font=dict(color=INK2))
     fig.update_xaxes(title="Change in median elective wait, 2019 → 2021 (weeks)")
     finish(fig, f"Elective waits rose {res['change']} weeks from 2019 to 2021; {within1} of 32 countries moved within a week of the median",
            f"Annual mean of quarterly median waits, {res['overall_2019']} → {res['overall_2021']} weeks across 212 regions (×{res['ratio']})",
@@ -204,20 +212,30 @@ def b5_nordic(pp):
     fig = go.Figure()
     order = tab.sort_values("2024Q4_vs_2019_ratio").index
     cols = {c: (SERIES + [CONTEXT_DARK, INK2])[i] for i, c in enumerate(NORDIC_DEU)}
-    for i, cn in enumerate(order):
-        s = q[q.country_name == cn]
-        idx = s.elective_wait_weeks.values / b19[cn]
-        fig.add_trace(go.Scatter(x=s.year_quarter, y=idx, mode="lines+markers", name=cn, line=dict(width=2, color=cols[cn]),
+    ends = {}
+    for cn in order:
+        s_ = q[q.country_name == cn]
+        idx = s_.elective_wait_weeks.values / b19[cn]
+        ends[cn] = idx[-1]
+        fig.add_trace(go.Scatter(x=s_.date_id, y=idx, mode="lines+markers", name=cn, line=dict(width=2, color=cols[cn]),
                                  marker=dict(size=7, symbol=["circle", "square", "diamond", "triangle-up", "x"][NORDIC_DEU.index(cn)]),
-                                 customdata=s.elective_wait_weeks, hovertemplate=f"{cn} %{{x}}: %{{customdata:.1f}} wk (×%{{y:.2f}} of 2019)<extra></extra>"))
-        fig.add_annotation(x="2024 Q4", y=idx[-1], text=f"{cn} ×{idx[-1]:.2f}", xanchor="left", showarrow=False, xshift=6, font=dict(color=INK2, size=11))
+                                 customdata=np.c_[s_.elective_wait_weeks, s_.year_quarter], hovertemplate=f"{cn} %{{customdata[1]}}: %{{customdata[0]:.1f}} wk (×%{{y:.2f}} of 2019)<extra></extra>"))
+    names = list(ends); ys = repel([ends[n] for n in names], 0.035)
+    for n, yv in zip(names, ys):
+        fig.add_annotation(x=28, y=yv, text=f"{n} ×{ends[n]:.2f}", xanchor="left", showarrow=False, xshift=10, font=dict(color=INK2, size=11))
     fig.add_hline(y=1, line=dict(color=INK2, dash="dot", width=1))
-    fig.update_yaxes(title="Median elective wait, as a multiple of the country's 2019 level")
-    fig.update_layout(margin=dict(r=130))
-    finish(fig, "After 2021, waits in the Nordics and Germany fell every year but none was back at its 2019 level by 2024 Q4"
-           if (tab["2024Q4_vs_2019_ratio"] > 1.0).all() else "Nordic and German waits after 2021",
+    fig.update_yaxes(title="Median elective wait, multiple of country's 2019 level")
+    fig.update_xaxes(tickvals=list(range(17, 29)), ticktext=[f"{2022 + (d - 17) // 4} Q{(d - 17) % 4 + 1}" for d in range(17, 29)], tickangle=-45, range=[16.5, 28.5])
+    within5 = int((tab["2024Q4_vs_2019_ratio"].sub(1).abs() <= 0.05).sum())
+    qi = d[d.year >= 2023].groupby(["country_name", "date_id"]).elective_wait_weeks.mean().unstack().div(b19, axis=0)
+    res["qoq_change_sd_2023_24"] = round(float(qi.diff(axis=1).stack().std()), 3)
+    res["countries_within_5pct_of_2019_in_2024Q4"] = within5
+    res["ratio_2022Q1_range"] = [round((tab["2022 Q1"] / tab["2019"]).min(), 2), round((tab["2022 Q1"] / tab["2019"]).max(), 2)]
+    lead = "all five countries" if within5 == 5 else f"{within5} of the 5 countries"
+    finish(fig, f"By 2024 Q4, {lead} had waits within 5% of their 2019 level; Germany started furthest behind",
            "Sweden, Norway, Denmark, Finland, Germany: quarterly median wait, 2022 Q1–2024 Q4, indexed to each country's 2019 mean",
-           note="Indexing to each country's own 2019 level compares recovery, not absolute waits (weeks shown on hover and in the table).")
+           note=f"2022 Q1 range ×{res['ratio_2022Q1_range'][0]}–×{res['ratio_2022Q1_range'][1]}. Quarter-on-quarter changes in 2023–24 have SD {res['qoq_change_sd_2023_24']}, so 2024 Q4 differences of a few hundredths are noise. Weeks on hover and in the report table.",
+           right=150)
     res["figure"] = save(fig, "B5_nordic_germany_waits")
     return res
 
@@ -401,7 +419,7 @@ def _trend_fig(t, title, sub, ytitle, note, name, suffix=""):
                                  marker=dict(size=6, symbol=["circle", "square", "diamond", "triangle-up", "x", "cross"][i % 6]),
                                  hovertemplate=f"{g} %{{x}}: %{{y:.2f}}{suffix}<extra></extra>", showlegend=False))
         fig.add_annotation(x=2024, y=t.loc[2024, g], text=g.replace(" Region", "").replace("Region of the ", ""), xanchor="left", xshift=8, showarrow=False, font=dict(color=INK2, size=11))
-    fig.update_xaxes(dtick=1, range=[2017.7, 2025.6])
+    fig.update_xaxes(tickvals=list(range(2018, 2025)), range=[2017.7, 2025.6])
     fig.update_yaxes(title=ytitle)
     finish(fig, title, sub, note=note, width=900)
     return save(fig, name)
@@ -411,7 +429,7 @@ def e12_cardio(pp):
     t, s, ch, rel = _trend_by_group(pp, "cardiovascular_prevalence_pct", "who_region")
     rising = [g for g, v in s.items() if v > 0]
     res = {"slopes_pts_per_year": s, "change_2018_24": ch, "relative_change": rel, "n_rising": len(rising), "by_year": t.round(3).reset_index().to_dict("records")}
-    res["figure"] = _trend_fig(t, f"Recorded cardiovascular prevalence rose in {len(rising)} of 6 WHO regions, 2018–2024",
+    res["figure"] = _trend_fig(t, ("Recorded cardiovascular prevalence rose in all six WHO regions, 2018–2024" if len(rising) == 6 else f"Recorded cardiovascular prevalence rose in {len(rising)} of 6 WHO regions, 2018–2024"),
                                "Mean of regions by WHO region, annual; % of population with recorded cardiovascular disease",
                                "Cardiovascular prevalence, % of population (crude)",
                                "Crude all-age rate, not age-standardised: older populations show higher values, so compare trends, not levels. Eastern Mediterranean = Egypt only; South-East Asia = India only.",
@@ -424,7 +442,7 @@ def e13_diabetes(pp):
     rising = [g for g, v in s.items() if v > 0]
     res = {"slopes_pts_per_year": s, "change_2018_24": ch, "relative_change": rel, "n_rising": len(rising), "by_year": t.round(3).reset_index().to_dict("records"),
            "level_2024_range": [t.loc[2024].idxmin(), round(t.loc[2024].min(), 2), t.loc[2024].idxmax(), round(t.loc[2024].max(), 2)]}
-    res["figure"] = _trend_fig(t, f"Diabetes prevalence rose in {len(rising)} of 6 WHO regions; levels differ most between regions",
+    res["figure"] = _trend_fig(t, ("Diabetes prevalence rose in all six WHO regions, by similar amounts; levels differ far more than trends" if len(rising) == 6 else f"Diabetes prevalence rose in {len(rising)} of 6 WHO regions"),
                                "Mean of regions by WHO region, annual; % of adults aged 20–79 with diabetes",
                                "Diabetes prevalence, % of adults 20–79 (age-adjusted)",
                                "Age-adjusted comparative prevalence: the one disease measure here that is comparable across countries. Eastern Mediterranean = Egypt only; South-East Asia = India only.",
