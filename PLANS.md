@@ -15,7 +15,7 @@ Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
 | 7 | Predictive baselines | Partial | DONE (linear vs mean baseline in drivers CV; D026) | Only if a drivers model is attempted: baseline vs model on grouped CV |
 | 8 | ML benchmarking | N/A (brief) | N/A | Brief §10: "extended ML benchmarking" skip. Optional drivers GBM vs linear only |
 | 9 | Feature ablation | N/A (brief) | N/A | Brief §10: "extensive feature ablation" skip |
-| 10 | Uncertainty & decision intelligence (★ SDG12 impact) | Yes | TODO | Bed-days released, readmissions above benchmark, low/central/high environmental ranges with cited factors |
+| 10 | Uncertainty & decision intelligence (★ SDG12 impact) | Yes | DONE | Bed-days released, readmissions above benchmark, low/central/high environmental ranges with cited factors |
 | 11 | Differentiators (★ strain, recovery, efficiency) | Yes | DONE | Saved models in `artifacts/`; strain weight-robustness (rank stability); recovery classes; efficiency frontier |
 | 12 | Robustness & responsible AI | Yes | TODO | Sensitivity of rankings to benchmarks/weights; crude-rate guards; scientific-critic review |
 | 13 | Visualisation & storytelling | Yes | TODO | Signature board view; every figure has footer (tested) |
@@ -53,3 +53,8 @@ Throughput not recovered: ED below baseline in 0/32 countries recovered (-5.8 to
 - Recovery: % of lost ground recovered: ED median 40% (24-54%), waits 52%, ICU ~100%. Throughput: 196 Not recovered, 16 Partial, 0 Recovered; 117/212 labels stable across threshold grid.
 - Efficiency: outcome vs spend flat overall (slope 0.03, CI -0.04..0.10); within high-income r=0.55; worst for spend Korea/Japan (LOS-driven).
 - Drivers: only between-country spend/staff vs strain survives FDR (-0.76 SD each). Within country nothing; burnout link was vacancy circularity (D027). Recovery unpredictable (OOF R2 < 0). GBM adds no value (D026).
+
+## Mission 10 results
+- Typical gapped region: closing gap to national best quartile releases 4.0% of occupied bed-days (p10-p90 0.5-11.8%); vs median 2.6%. Readmission lever 14.5% of bed-days; LOS lever the rest.
+- GBR-R07 example: readm 15.1% vs 12.2%, LOS 7.28 vs 6.77 -> ~349k bed-days/yr (203k-392k), ~1,190 beds; ~48k extra admissions if refilled; 13.2k-43.6k tCO2e if not.
+- Water/energy not estimated (no verifiable source).
