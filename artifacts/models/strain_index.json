@@ -1,0 +1,51 @@
+{
+  "weights": {
+    "icu_occupancy": 0.2,
+    "ed_shortfall": 0.2,
+    "elective_wait": 0.2,
+    "bed_supply": 0.2,
+    "vacancy": 0.2
+  },
+  "mean": {
+    "icu_occupancy": 71.78549528301886,
+    "ed_shortfall": -71.49669811320756,
+    "elective_wait": 2.420354028070529,
+    "bed_supply": -1.0065745780376887,
+    "vacancy": 7.9933962264150935
+  },
+  "sd": {
+    "icu_occupancy": 6.589895062413888,
+    "ed_shortfall": 7.8469045391683645,
+    "elective_wait": 0.27906104086503297,
+    "bed_supply": 0.7929400368653986,
+    "vacancy": 2.6468355018803353
+  },
+  "reference": "212 regions, 2024 means (latest four quarters); vacancy from the 2024 survey",
+  "components": {
+    "icu_occupancy": [
+      "icu_occupancy_pct",
+      "raw",
+      1
+    ],
+    "ed_shortfall": [
+      "ed_4hr_pct",
+      "raw",
+      -1
+    ],
+    "elective_wait": [
+      "elective_wait_weeks",
+      "log",
+      1
+    ],
+    "bed_supply": [
+      "beds_per_1000",
+      "log",
+      -1
+    ],
+    "vacancy": [
+      "vacancy_rate_pct",
+      "raw",
+      1
+    ]
+  }
+}

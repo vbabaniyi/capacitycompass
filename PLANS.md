@@ -11,12 +11,12 @@ Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
 | 3 | Research question discovery (★ lock story) | Yes | DONE (reviewed; 17 findings resolved, see review/m03_review_resolution.md) | `reports/research_strategy.md`: ≥10 candidates scored, flagship thesis tying Q1-Q3; differentiation matrix; scientific-critic review |
 | 4 | Harmonisation & analytical prep | Yes | DONE | `data/processed/panel.parquet` (region×quarter with workforce aligned), tests for joins |
 | 5 | Discovery EDA + ★ 14 required analyses | Yes | DONE | `reports/required_analyses.md`: all 14 items, each a number + footer chart in `reports/figures/` |
-| 6 | Statistical investigation (drivers) | Yes | TODO | Associations with CIs (bootstrap/cluster-robust), within- vs between-region decomposition |
-| 7 | Predictive baselines | Partial | TODO | Only if a drivers model is attempted: baseline vs model on grouped CV |
+| 6 | Statistical investigation (drivers) | Yes | DONE (after M11; D022) | Associations with CIs (bootstrap/cluster-robust), within- vs between-region decomposition |
+| 7 | Predictive baselines | Partial | DONE (linear vs mean baseline in drivers CV; D026) | Only if a drivers model is attempted: baseline vs model on grouped CV |
 | 8 | ML benchmarking | N/A (brief) | N/A | Brief §10: "extended ML benchmarking" skip. Optional drivers GBM vs linear only |
 | 9 | Feature ablation | N/A (brief) | N/A | Brief §10: "extensive feature ablation" skip |
 | 10 | Uncertainty & decision intelligence (★ SDG12 impact) | Yes | TODO | Bed-days released, readmissions above benchmark, low/central/high environmental ranges with cited factors |
-| 11 | Differentiators (★ strain, recovery, efficiency) | Yes | TODO | Saved models in `artifacts/`; strain weight-robustness (rank stability); recovery classes; efficiency frontier |
+| 11 | Differentiators (★ strain, recovery, efficiency) | Yes | DONE | Saved models in `artifacts/`; strain weight-robustness (rank stability); recovery classes; efficiency frontier |
 | 12 | Robustness & responsible AI | Yes | TODO | Sensitivity of rankings to benchmarks/weights; crude-rate guards; scientific-critic review |
 | 13 | Visualisation & storytelling | Yes | TODO | Signature board view; every figure has footer (tested) |
 | 14 | Streamlit app (★) | Yes | TODO | Overview, region explorer, strain/recovery/efficiency, impact; runs locally headless |
@@ -47,3 +47,9 @@ Throughput not recovered: ED below baseline in 0/32 countries recovered (-5.8 to
 - UK: waits ×1.99 of own 2019 in 2024 (EU ×1.29), the furthest of 32 countries; spend ×0.86 of EU; vacancy above EU all 7 years (12.9% vs 7.8%); smallest post-2022 burnout fall of 19 high-income countries.
 - Nordics + Germany: all five within 5% of 2019 waits by 2024 Q4 (national variation in recovery is large; links to flagship).
 - ED trough 2022 Q3 (64.6%); respiratory back to 2018-19 level from 2023 Q1; burnout peak 2022 in all 32 countries.
+
+## Missions 6 and 11 results
+- Strain: 87% between countries; 5 robust-high regions (GBR-R05, BRA-R01, BRA-R04, ETH-R01, UGA-R03), 4 robust-low; ranks weight-sensitive (tiers only).
+- Recovery: % of lost ground recovered: ED median 40% (24-54%), waits 52%, ICU ~100%. Throughput: 196 Not recovered, 16 Partial, 0 Recovered; 117/212 labels stable across threshold grid.
+- Efficiency: outcome vs spend flat overall (slope 0.03, CI -0.04..0.10); within high-income r=0.55; worst for spend Korea/Japan (LOS-driven).
+- Drivers: only between-country spend/staff vs strain survives FDR (-0.76 SD each). Within country nothing; burnout link was vacancy circularity (D027). Recovery unpredictable (OOF R2 < 0). GBM adds no value (D026).

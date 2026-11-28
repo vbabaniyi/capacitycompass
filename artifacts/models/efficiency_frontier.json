@@ -1,0 +1,88 @@
+{
+  "outcome_definition": "mean of z(-log waits), z(-readmission), z(-log LOS); higher = better",
+  "window": "2023-24 means",
+  "standardisation": {
+    "log_waits": [
+      2.4650578350199104,
+      0.28424373171779765
+    ],
+    "readmission": [
+      13.249882075471698,
+      1.596180826997179
+    ],
+    "log_los": [
+      1.9219783118159521,
+      0.34847816277182836
+    ]
+  },
+  "regression_spend": {
+    "intercept": -0.2364740895392584,
+    "log_spend": 0.030177779799107834
+  },
+  "regression_staff": {
+    "intercept": -0.14890846597288512,
+    "log_staff": 0.06563110756354827
+  },
+  "frontier_points_spend": [
+    {
+      "system_code": "SWE-R06",
+      "log_spend": 8.8363,
+      "outcome_score": 1.1731
+    },
+    {
+      "system_code": "SWE-R08",
+      "log_spend": 8.9437,
+      "outcome_score": 1.1891
+    },
+    {
+      "system_code": "USA-R03",
+      "log_spend": 9.3949,
+      "outcome_score": 1.2123
+    },
+    {
+      "system_code": "NZL-R06",
+      "log_spend": 8.3977,
+      "outcome_score": 1.0396
+    },
+    {
+      "system_code": "TUR-R01",
+      "log_spend": 6.1208,
+      "outcome_score": 0.9844
+    },
+    {
+      "system_code": "EGY-R01",
+      "log_spend": 4.8894,
+      "outcome_score": 0.7802
+    },
+    {
+      "system_code": "EGY-R03",
+      "log_spend": 4.9689,
+      "outcome_score": 0.9783
+    },
+    {
+      "system_code": "ETH-R01",
+      "log_spend": 3.3277,
+      "outcome_score": 0.158
+    },
+    {
+      "system_code": "UGA-R01",
+      "log_spend": 3.6507,
+      "outcome_score": 0.3428
+    },
+    {
+      "system_code": "UGA-R02",
+      "log_spend": 3.6826,
+      "outcome_score": 0.4213
+    },
+    {
+      "system_code": "MWI-R03",
+      "log_spend": 3.7813,
+      "outcome_score": 0.5243
+    },
+    {
+      "system_code": "RWA-R01",
+      "log_spend": 3.917,
+      "outcome_score": 0.5434
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "noise_k": 2.0,
+  "partial_share": 0.5,
+  "baseline": "2018-19 mean (8 quarters)",
+  "latest": "2024 mean (4 quarters)",
+  "deterioration": "worst of Acute and Recovery phase means minus baseline",
+  "gauges": {
+    "ed": {
+      "column": "ed_4hr_pct",
+      "transform": "raw",
+      "direction": -1,
+      "quarter_noise_sd": 1.6824,
+      "gap_noise_sd": 1.0303,
+      "recovered_threshold_signed": 2.0606
+    },
+    "waits": {
+      "column": "elective_wait_weeks",
+      "transform": "log",
+      "direction": 1,
+      "quarter_noise_sd": 0.0757,
+      "gap_noise_sd": 0.0464,
+      "recovered_threshold_signed": 0.0927
+    },
+    "icu": {
+      "column": "icu_occupancy_pct",
+      "transform": "raw",
+      "direction": 1,
+      "quarter_noise_sd": 2.7526,
+      "gap_noise_sd": 1.6856,
+      "recovered_threshold_signed": 3.3712
+    }
+  }
+}
