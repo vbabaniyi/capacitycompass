@@ -20,17 +20,17 @@ Unchallenged assumptions: "recovered" is one thing; a region's gap is the region
 recovery; workforce deterioration explains the ED fall.
 
 ## 2. Candidate questions and evidence status
-Ranked on evidence, not self-scores (critic #16). "Exploratory" = chosen after looking; BH-FDR over 26 exploratory tests (critic #12).
+Ranked on evidence, not self-scores (critic #16). "Exploratory" = chosen after looking; BH-FDR over all 35 p-values from discovery and checks: 5 survive (critic #12, round 2).
 
 | # | Question | Evidence (in this scenario) | Status |
 |---|---|---|---|
-| C1 | Does "recovered" depend on the gauge? | By 2024, ICU occupancy (demand) is back within ±2 pts of baseline in **32/32 countries**; ED 4-hr (throughput) is back in **0/32** (gaps −5.8 to −16.1 pts); waits within 10% in 7/32. Invariant across a 27-cell threshold grid. Mean ED gap −9.7 pts [CI −10.5, −8.9]; waits ×1.30 [1.21, 1.41]; ICU −0.2 [−0.4, 0.03] | Strong; reframed as demand vs throughput (critic #3) |
-| C2 | How much of a region's gap is its own? | Beyond the shared scenario-wide gap, **national** differences carry 90% of the ED gap signal and ~100% of the waits signal; the **regional** part is at noise level (ED regional SD 1.31 vs 1.03 noise; waits 0.042 vs 0.046). By contrast, **78% of region-level readmission variation in 2024 is within country**; LOS only 2% | **Flagship** |
+| C1 | Does "recovered" depend on the gauge? | By 2024, ED 4-hr (throughput) is back within tolerance in **0/32 countries** at every threshold tested (±2, ±3, ±5 pts); gaps −5.8 to −16.1 pts. ICU occupancy (demand) is back in 24–32/32 depending on tolerance (±1 to ±3 pts); waits in 4–10/32 (within 5–20%). Mean ED gap −9.7 pts [CI −10.5, −8.9], population-weighted −12.0; waits ×1.30 [1.21, 1.41], pop-weighted ×1.27; ICU −0.2 [−0.4, 0.03] | Strong for ED; reframed as demand vs throughput (critic #3) |
+| C2 | What part of a region's position does it own? | Nested variance components (country / region / quarter noise; unbiased in simulation), 2024 **levels**, regional share of between-region signal: ED 13% [8, 21], waits 14% [10, 21], ICU 14% [9, 24], LOS 3% [2, 8], **readmissions 91% [81, 100]**. **Gaps** since 2019: ED 2% [0, 11], waits 0%: the change is national *by scenario design* (shocks are applied per country) | **Flagship** (levels); gap result is design context |
 | C3 | Is the gap a scripted common curve? | Direction is universal, size is not: ED between-country SD 2.48 vs 0.43 from noise (5.8×); waits 0.15 vs 0.019 log (7.9×) | Supports C2 |
-| C4 | Do shorter-LOS regions pay in readmissions? | Within country, 2023–24: +0.27 readmission pts per LOS day, 95% CI [−0.14, 0.68], p = 0.19. Rules out an increase larger than ~0.14 pts per day shorter. Association only | Supports S1 |
+| C4 | Do shorter-LOS regions pay in readmissions? | Within country, 2023–24: +0.13 readmission pts per 1 SD (0.46 days) longer LOS, 95% CI [−0.06, 0.31], p = 0.19. Shorter-stay regions do not show higher readmissions; an increase above ~0.06 pts per SD shorter is ruled out. Association only | Supports S1 |
 | C5 | Did regions that ran hot before the pandemic fare worse? | Within country: base ICU r = 0.01 (p = 0.84), base vacancy r = 0.10 (p = 0.19), base waits r = −0.10 (p = 0.15); none survive FDR | Not supported |
 | C6 | Does shock size carry into the 2024 gap? | Additive model, base waits as covariate (critic #11): 0.25 wk of 2024 gap per wk of acute shock, CI [0.10, 0.40]; small (≈0.2 wk per SD of shock) | Supported, small |
-| C7 | Did workforce deterioration go with the ED fall? | Between countries, adjusted for income group and baseline ED: a bigger burnout rise goes with a *smaller* ED fall (+2.0 pts per burnout pt, CI 0.6–3.4; survives FDR); vacancy null (CI −1.4, 1.1). Within country null (no power: ED gap is national) | Not supported; opposite-sign association reported as unexplained |
+| C7 | Did workforce deterioration go with the ED fall? | Between countries (n = 32, wide CIs), adjusted for income group and baseline ED: a bigger burnout rise goes with a *smaller* ED fall (+2.0 pts per burnout pt, CI 0.6–3.4; survives FDR); vacancy null (CI −1.4, 1.1). Within-country test has no power (ED gap is national) and is not counted | Not supported; opposite-sign association reported as unexplained |
 | C8 | Is higher spend associated with better recovery? | Between countries, adjusted for income group: ED gap coef 0.01 per log USD, CI [−2.5, 2.5]; wait ratio −0.06, CI [−0.26, 0.13]. Nominal USD (no PPP in data) | Not supported (wide CI) |
 | C9 | Is vacancy linked to burnout? | r = 0.58 pooled; 0.50 net of region and year effects | Required item D9 |
 | C10 | Workforce (t) vs performance (t+1)? | 6 two-way FE tests; one at p = 0.018 does not survive FDR | Not supported |
@@ -40,27 +40,32 @@ Ranked on evidence, not self-scores (critic #16). "Exploratory" = chosen after l
 Blind spots (data cannot answer): actual supply, inventory, waste or emissions; admissions volumes (so bed-days need
 an occupancy assumption); costs per bed-day by region; PPP spend; age-standardised rates; any cause.
 
-## 3. Flagship thesis: "Know which part of the gap is yours"
-> In this scenario, demand has normalised everywhere: ICU occupancy is back to baseline in all 32 countries. Throughput
-> has recovered nowhere: ED 4-hour performance is below baseline in all 32 countries (by 5.8 to 16.1 points) and
-> elective waits are still about 30% longer. **But almost none of that remaining gap is regional.** Once the shared
-> gap is removed, about 90% of what separates one region's ED gap from another's, and essentially all of the waits
-> gap, comes from which country it is in. The part a regional board actually owns is different: **readmissions**,
-> where 78% of region-to-region variation is within country, and stable from year to year.
+## 3. Flagship thesis: "Separate what you share from what you own"
+> In this scenario, demand has normalised (ICU occupancy back near baseline) but throughput has not: ED 4-hour
+> performance is below its 2018–19 level in all 32 countries, by 5.8 to 16.1 points, and elective waits are about 30%
+> longer. A board reading its own dashboard cannot tell which part of that is its region's doing. Splitting each
+> gauge into what is shared with the country and what belongs to the region gives a clear answer: for ED, waits and
+> ICU, about **86% of the difference between regions is national** and about **14% is the region's own** (ED: a
+> regional SD of 2.8 points, real and stable year to year). For **readmissions it is the reverse: 91% is the
+> region's own**. LOS is almost entirely national (3% regional).
 
-**Board decision this supports:** split the plan in two. (1) Recovery of ED and waits is a national-programme problem:
-the board's job is to benchmark against national peers and lobby/coordinate, not to fund a regional catch-up
-expecting to outpace its country. (2) The regional budget for "waste" goes to closing the readmission gap to the
-national best quartile. That frees bed-days (sized in Mission 10, with stated assumptions) with no detectable LOS
-trade-off.
+**Board decision this supports.** Read every gauge against national peers, not against the global league table, and
+act where the region owns the difference: (1) on ED, waits and ICU, act only where the region sits outside its
+national peers by more than noise, which the dashboard flags; (2) on readmissions, where regions differ most and
+persistently, set a target against the national best quartile. Bed-days that would free are a **scenario**, sized
+under a stated admissions assumption in Mission 10, because admission volumes are not in the data.
 
-**Why this is defensible:** each claim is a country-level count or a variance share with a noise benchmark, robust
-across thresholds and with CIs. **Why it is transferable (scalability criterion):** the shared/national/regional
-decomposition runs on any health authority's panel, with no domain-specific model.
+**Context, labelled as design:** the *recovery gap since 2019* is national (regional share 0–2%), because the scenario
+applies pandemic shocks per country. That is shown as context, not presented as a discovery.
+
+**Why defensible:** one estimator for every metric, unbiased in simulation (recovers known components 4.02 / 1.00 /
+0.249 vs truth 4 / 1 / 0.25), with country-bootstrap CIs. **Why transferable (scalability):** the decomposition runs on
+any authority's region-quarter panel; the outputs (what you own vs share) carry over even though these values are synthetic.
 
 ### Supporting investigations
-- **S1. The regional lever and SDG 12 (C2, C4):** readmissions above the national benchmark, and the small within-country
-  LOS excess, converted to bed-days and (if cited factors are found) environmental ranges.
+- **S1. Where regions differ persistently, and SDG 12 (C2, C4):** readmissions above the national benchmark (persistent
+  regional variation), sized as bed-days only under a stated admissions assumption, and (if cited factors are found)
+  environmental ranges. Not a claim that any region has reduced readmissions: nothing in the data shows that.
 - **S2. What does not explain recovery (C5, C7, C8, C10):** pre-pandemic load, workforce deterioration and spending
   are not associated with recovery in the expected direction (exploratory, CIs given). Board implication: there is
   no evidence in this scenario that buying spend or watching workforce surveys predicts throughput recovery.
@@ -84,9 +89,9 @@ decomposition runs on any health authority's panel, with no domain-specific mode
 ## 5. Competitive differentiation matrix
 | Differentiator | Conventional | Ours | Defensibility | Board value |
 |---|---|---|---|---|
-| Shared / national / regional gap decomposition | Rank regions on raw gaps | Show which part each region owns, with noise benchmarks | High (variance shares vs noise) | High: changes where the regional budget goes |
+| Own-vs-shared decomposition (levels and gaps, one estimator) | Rank regions on raw values | Show which part of each gauge a region owns, with CIs; flag only differences beyond noise | High (unbiased in simulation, bootstrap CIs) | High: changes which gauges a regional board acts on |
 | Demand vs throughput recovery | One "recovered" flag | Per gauge, in countries, threshold-robust | High | Medium-high |
-| Readmissions as the regional lever | LOS as the waste metric | Readmissions (78% regional) sized in bed-days; LOS mostly national (2%) | High | High (SDG 12 link) |
+| Readmissions as the most regional metric | LOS as the waste metric | Readmissions 91% regional vs LOS 3%; bed-days as an assumption-labelled scenario | High | High (SDG 12 link) |
 | Hypotheses tested and not supported | Positive findings only | Exploratory nulls with CIs and FDR | High | Medium |
 | Noise-aware rankings | Rank to one decimal | Split-half reliability; flag ties within noise | High | Medium |
 | Cited environmental ranges | Invented factors | Low/central/high with sources, or bed-days only | Conditional on sources | High |

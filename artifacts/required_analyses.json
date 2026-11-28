@@ -1,0 +1,1636 @@
+{
+  "A1": {
+    "pre": 72.3,
+    "acute": 81.8,
+    "change": 9.5,
+    "change_ci95": [
+      8.11,
+      11.09
+    ],
+    "change_vs_2018_19": 9.8,
+    "country_change_min": [
+      "Australia",
+      0.5
+    ],
+    "country_change_max": [
+      "Egypt",
+      19.9
+    ],
+    "countries_rising": 32,
+    "country_change_median": 9.8,
+    "by_phase": {
+      "Pre-Pandemic": 72.3,
+      "Acute Pandemic": 81.8,
+      "Recovery": 76.3,
+      "Post-Pandemic": 72.2
+    },
+    "by_country": [
+      {
+        "country_name": "Australia",
+        "Acute Pandemic": 76.5,
+        "Pre-Pandemic": 76.1,
+        "change": 0.5
+      },
+      {
+        "country_name": "New Zealand",
+        "Acute Pandemic": 77.2,
+        "Pre-Pandemic": 74.0,
+        "change": 3.2
+      },
+      {
+        "country_name": "China",
+        "Acute Pandemic": 72.6,
+        "Pre-Pandemic": 69.1,
+        "change": 3.5
+      },
+      {
+        "country_name": "Japan",
+        "Acute Pandemic": 69.7,
+        "Pre-Pandemic": 65.8,
+        "change": 3.9
+      },
+      {
+        "country_name": "South Korea",
+        "Acute Pandemic": 81.8,
+        "Pre-Pandemic": 77.4,
+        "change": 4.4
+      },
+      {
+        "country_name": "Norway",
+        "Acute Pandemic": 74.6,
+        "Pre-Pandemic": 69.1,
+        "change": 5.5
+      },
+      {
+        "country_name": "Brazil",
+        "Acute Pandemic": 84.7,
+        "Pre-Pandemic": 78.0,
+        "change": 6.7
+      },
+      {
+        "country_name": "Italy",
+        "Acute Pandemic": 83.7,
+        "Pre-Pandemic": 76.9,
+        "change": 6.8
+      },
+      {
+        "country_name": "Finland",
+        "Acute Pandemic": 83.0,
+        "Pre-Pandemic": 75.4,
+        "change": 7.6
+      },
+      {
+        "country_name": "Switzerland",
+        "Acute Pandemic": 80.5,
+        "Pre-Pandemic": 72.5,
+        "change": 8.0
+      },
+      {
+        "country_name": "United Kingdom",
+        "Acute Pandemic": 89.1,
+        "Pre-Pandemic": 80.9,
+        "change": 8.3
+      },
+      {
+        "country_name": "Sweden",
+        "Acute Pandemic": 83.9,
+        "Pre-Pandemic": 75.3,
+        "change": 8.6
+      },
+      {
+        "country_name": "Denmark",
+        "Acute Pandemic": 86.0,
+        "Pre-Pandemic": 77.2,
+        "change": 8.8
+      },
+      {
+        "country_name": "France",
+        "Acute Pandemic": 86.6,
+        "Pre-Pandemic": 77.2,
+        "change": 9.4
+      },
+      {
+        "country_name": "Spain",
+        "Acute Pandemic": 91.0,
+        "Pre-Pandemic": 81.4,
+        "change": 9.6
+      },
+      {
+        "country_name": "Mexico",
+        "Acute Pandemic": 78.8,
+        "Pre-Pandemic": 69.2,
+        "change": 9.6
+      },
+      {
+        "country_name": "South Africa",
+        "Acute Pandemic": 84.6,
+        "Pre-Pandemic": 74.6,
+        "change": 10.0
+      },
+      {
+        "country_name": "United States",
+        "Acute Pandemic": 80.1,
+        "Pre-Pandemic": 69.9,
+        "change": 10.1
+      },
+      {
+        "country_name": "Uganda",
+        "Acute Pandemic": 75.6,
+        "Pre-Pandemic": 65.2,
+        "change": 10.5
+      },
+      {
+        "country_name": "T\u00fcrkiye",
+        "Acute Pandemic": 84.7,
+        "Pre-Pandemic": 74.1,
+        "change": 10.6
+      },
+      {
+        "country_name": "Canada",
+        "Acute Pandemic": 83.1,
+        "Pre-Pandemic": 71.6,
+        "change": 11.5
+      },
+      {
+        "country_name": "Germany",
+        "Acute Pandemic": 87.4,
+        "Pre-Pandemic": 75.2,
+        "change": 12.2
+      },
+      {
+        "country_name": "Ireland",
+        "Acute Pandemic": 79.5,
+        "Pre-Pandemic": 67.1,
+        "change": 12.4
+      },
+      {
+        "country_name": "Austria",
+        "Acute Pandemic": 85.2,
+        "Pre-Pandemic": 72.4,
+        "change": 12.8
+      },
+      {
+        "country_name": "Malawi",
+        "Acute Pandemic": 72.6,
+        "Pre-Pandemic": 59.0,
+        "change": 13.7
+      },
+      {
+        "country_name": "India",
+        "Acute Pandemic": 80.7,
+        "Pre-Pandemic": 66.9,
+        "change": 13.8
+      },
+      {
+        "country_name": "Kenya",
+        "Acute Pandemic": 85.1,
+        "Pre-Pandemic": 70.8,
+        "change": 14.3
+      },
+      {
+        "country_name": "Rwanda",
+        "Acute Pandemic": 75.4,
+        "Pre-Pandemic": 59.1,
+        "change": 16.3
+      },
+      {
+        "country_name": "Ethiopia",
+        "Acute Pandemic": 85.7,
+        "Pre-Pandemic": 68.7,
+        "change": 17.0
+      },
+      {
+        "country_name": "Netherlands",
+        "Acute Pandemic": 86.1,
+        "Pre-Pandemic": 69.0,
+        "change": 17.0
+      },
+      {
+        "country_name": "Nigeria",
+        "Acute Pandemic": 84.9,
+        "Pre-Pandemic": 66.5,
+        "change": 18.4
+      },
+      {
+        "country_name": "Egypt",
+        "Acute Pandemic": 71.6,
+        "Pre-Pandemic": 51.7,
+        "change": 19.9
+      }
+    ],
+    "figure": "reports/figures/A1_icu_by_country.png"
+  },
+  "A2": {
+    "baseline_2018_19": 81.2,
+    "lowest_quarter": "2022 Q3",
+    "lowest_value": 64.6,
+    "drop_vs_baseline": -16.5,
+    "largest_qoq_fall_quarter": "2021 Q4",
+    "largest_qoq_fall": -4.6,
+    "acute_2020Q2": 83.5,
+    "latest_2024Q4": 72.2,
+    "latest_gap": -9.0,
+    "slope_2024_pts_per_quarter": 0.45,
+    "countries_worst_quarter_in_2022": 30,
+    "worst_quarter_counts": {
+      "2022 Q3": 12,
+      "2022 Q4": 9,
+      "2022 Q2": 6,
+      "2022 Q1": 3,
+      "2023 Q1": 1,
+      "2021 Q4": 1
+    },
+    "quarterly": [
+      {
+        "year_quarter": "2018 Q1",
+        "ed_4hr_pct": 80.99
+      },
+      {
+        "year_quarter": "2018 Q2",
+        "ed_4hr_pct": 81.27
+      },
+      {
+        "year_quarter": "2018 Q3",
+        "ed_4hr_pct": 81.19
+      },
+      {
+        "year_quarter": "2018 Q4",
+        "ed_4hr_pct": 81.23
+      },
+      {
+        "year_quarter": "2019 Q1",
+        "ed_4hr_pct": 81.19
+      },
+      {
+        "year_quarter": "2019 Q2",
+        "ed_4hr_pct": 81.05
+      },
+      {
+        "year_quarter": "2019 Q3",
+        "ed_4hr_pct": 81.24
+      },
+      {
+        "year_quarter": "2019 Q4",
+        "ed_4hr_pct": 81.27
+      },
+      {
+        "year_quarter": "2020 Q1",
+        "ed_4hr_pct": 80.41
+      },
+      {
+        "year_quarter": "2020 Q2",
+        "ed_4hr_pct": 83.5
+      },
+      {
+        "year_quarter": "2020 Q3",
+        "ed_4hr_pct": 81.35
+      },
+      {
+        "year_quarter": "2020 Q4",
+        "ed_4hr_pct": 77.83
+      },
+      {
+        "year_quarter": "2021 Q1",
+        "ed_4hr_pct": 76.94
+      },
+      {
+        "year_quarter": "2021 Q2",
+        "ed_4hr_pct": 74.44
+      },
+      {
+        "year_quarter": "2021 Q3",
+        "ed_4hr_pct": 70.49
+      },
+      {
+        "year_quarter": "2021 Q4",
+        "ed_4hr_pct": 65.88
+      },
+      {
+        "year_quarter": "2022 Q1",
+        "ed_4hr_pct": 65.26
+      },
+      {
+        "year_quarter": "2022 Q2",
+        "ed_4hr_pct": 64.89
+      },
+      {
+        "year_quarter": "2022 Q3",
+        "ed_4hr_pct": 64.64
+      },
+      {
+        "year_quarter": "2022 Q4",
+        "ed_4hr_pct": 64.8
+      },
+      {
+        "year_quarter": "2023 Q1",
+        "ed_4hr_pct": 66.95
+      },
+      {
+        "year_quarter": "2023 Q2",
+        "ed_4hr_pct": 69.12
+      },
+      {
+        "year_quarter": "2023 Q3",
+        "ed_4hr_pct": 69.83
+      },
+      {
+        "year_quarter": "2023 Q4",
+        "ed_4hr_pct": 70.32
+      },
+      {
+        "year_quarter": "2024 Q1",
+        "ed_4hr_pct": 70.76
+      },
+      {
+        "year_quarter": "2024 Q2",
+        "ed_4hr_pct": 71.4
+      },
+      {
+        "year_quarter": "2024 Q3",
+        "ed_4hr_pct": 71.63
+      },
+      {
+        "year_quarter": "2024 Q4",
+        "ed_4hr_pct": 72.2
+      }
+    ],
+    "figure": "reports/figures/A2_ed_quarterly.png"
+  },
+  "A3": {
+    "pre_2018_19_quarterly_range": [
+      8.81,
+      8.89
+    ],
+    "peak_quarter": "2021 Q1",
+    "peak_value": 11.2,
+    "returned_quarter": "2024 Q4",
+    "by_phase": {
+      "Pre-Pandemic": 8.88,
+      "Acute Pandemic": 10.69,
+      "Recovery": 9.38,
+      "Post-Pandemic": 8.86
+    },
+    "countries_returned": 30,
+    "country_return_quarters": {
+      "2022 Q1": 1,
+      "2022 Q2": 1,
+      "2022 Q3": 3,
+      "2022 Q4": 3,
+      "2023 Q1": 5,
+      "2023 Q3": 1,
+      "2023 Q4": 2,
+      "2024 Q1": 2,
+      "2024 Q2": 2,
+      "2024 Q3": 2,
+      "2024 Q4": 8
+    },
+    "countries_not_returned": [
+      "Australia",
+      "Ethiopia"
+    ],
+    "latest_2024Q4": 8.83,
+    "figure": "reports/figures/A3_respiratory.png"
+  },
+  "B4": {
+    "overall_2019": 9.0,
+    "overall_2021": 17.0,
+    "change": 8.0,
+    "change_ci95": [
+      6.53,
+      9.53
+    ],
+    "ratio": 1.88,
+    "country_change_range": [
+      [
+        "New Zealand",
+        1.2
+      ],
+      [
+        "France",
+        21.6
+      ]
+    ],
+    "country_ratio_range": [
+      1.19,
+      3.2
+    ],
+    "median_country_change": 7.8,
+    "countries_within_1wk_of_median_change": 6,
+    "median_country_ratio": 1.87,
+    "countries_within_10pct_of_median_ratio": 15,
+    "countries_within_1wk_of_median": [
+      "Austria",
+      "Switzerland",
+      "Nigeria",
+      "Canada",
+      "Spain",
+      "Mexico"
+    ],
+    "by_country": [
+      {
+        "country_name": "New Zealand",
+        "2019": 6.26,
+        "2021": 7.46,
+        "change": 1.2,
+        "ratio": 1.19
+      },
+      {
+        "country_name": "Japan",
+        "2019": 9.35,
+        "2021": 11.6,
+        "change": 2.26,
+        "ratio": 1.24
+      },
+      {
+        "country_name": "South Korea",
+        "2019": 12.68,
+        "2021": 15.29,
+        "change": 2.61,
+        "ratio": 1.21
+      },
+      {
+        "country_name": "China",
+        "2019": 10.09,
+        "2021": 12.9,
+        "change": 2.81,
+        "ratio": 1.28
+      },
+      {
+        "country_name": "Australia",
+        "2019": 8.49,
+        "2021": 11.8,
+        "change": 3.31,
+        "ratio": 1.39
+      },
+      {
+        "country_name": "Finland",
+        "2019": 8.49,
+        "2021": 13.11,
+        "change": 4.62,
+        "ratio": 1.54
+      },
+      {
+        "country_name": "Rwanda",
+        "2019": 8.34,
+        "2021": 13.64,
+        "change": 5.29,
+        "ratio": 1.63
+      },
+      {
+        "country_name": "Norway",
+        "2019": 7.75,
+        "2021": 13.43,
+        "change": 5.68,
+        "ratio": 1.73
+      },
+      {
+        "country_name": "United States",
+        "2019": 5.8,
+        "2021": 11.61,
+        "change": 5.81,
+        "ratio": 2.0
+      },
+      {
+        "country_name": "Sweden",
+        "2019": 8.86,
+        "2021": 14.87,
+        "change": 6.01,
+        "ratio": 1.68
+      },
+      {
+        "country_name": "Egypt",
+        "2019": 7.34,
+        "2021": 13.36,
+        "change": 6.02,
+        "ratio": 1.82
+      },
+      {
+        "country_name": "United Kingdom",
+        "2019": 7.8,
+        "2021": 13.85,
+        "change": 6.05,
+        "ratio": 1.78
+      },
+      {
+        "country_name": "Denmark",
+        "2019": 8.78,
+        "2021": 15.53,
+        "change": 6.74,
+        "ratio": 1.77
+      },
+      {
+        "country_name": "Austria",
+        "2019": 8.31,
+        "2021": 15.58,
+        "change": 7.27,
+        "ratio": 1.88
+      },
+      {
+        "country_name": "Switzerland",
+        "2019": 8.42,
+        "2021": 15.83,
+        "change": 7.41,
+        "ratio": 1.88
+      },
+      {
+        "country_name": "Nigeria",
+        "2019": 11.21,
+        "2021": 18.79,
+        "change": 7.58,
+        "ratio": 1.68
+      },
+      {
+        "country_name": "Canada",
+        "2019": 6.74,
+        "2021": 14.72,
+        "change": 7.98,
+        "ratio": 2.18
+      },
+      {
+        "country_name": "Spain",
+        "2019": 9.22,
+        "2021": 17.7,
+        "change": 8.48,
+        "ratio": 1.92
+      },
+      {
+        "country_name": "Mexico",
+        "2019": 10.09,
+        "2021": 18.63,
+        "change": 8.54,
+        "ratio": 1.85
+      },
+      {
+        "country_name": "Uganda",
+        "2019": 11.17,
+        "2021": 20.79,
+        "change": 9.62,
+        "ratio": 1.86
+      },
+      {
+        "country_name": "Ireland",
+        "2019": 7.66,
+        "2021": 17.4,
+        "change": 9.74,
+        "ratio": 2.27
+      },
+      {
+        "country_name": "Kenya",
+        "2019": 10.59,
+        "2021": 20.72,
+        "change": 10.13,
+        "ratio": 1.96
+      },
+      {
+        "country_name": "Ethiopia",
+        "2019": 11.38,
+        "2021": 21.86,
+        "change": 10.49,
+        "ratio": 1.92
+      },
+      {
+        "country_name": "India",
+        "2019": 10.38,
+        "2021": 21.06,
+        "change": 10.68,
+        "ratio": 2.03
+      },
+      {
+        "country_name": "Brazil",
+        "2019": 12.89,
+        "2021": 23.59,
+        "change": 10.7,
+        "ratio": 1.83
+      },
+      {
+        "country_name": "Italy",
+        "2019": 10.11,
+        "2021": 21.35,
+        "change": 11.25,
+        "ratio": 2.11
+      },
+      {
+        "country_name": "Malawi",
+        "2019": 10.61,
+        "2021": 22.12,
+        "change": 11.51,
+        "ratio": 2.09
+      },
+      {
+        "country_name": "T\u00fcrkiye",
+        "2019": 10.72,
+        "2021": 23.64,
+        "change": 12.92,
+        "ratio": 2.21
+      },
+      {
+        "country_name": "South Africa",
+        "2019": 14.6,
+        "2021": 28.04,
+        "change": 13.44,
+        "ratio": 1.92
+      },
+      {
+        "country_name": "Germany",
+        "2019": 8.82,
+        "2021": 22.28,
+        "change": 13.46,
+        "ratio": 2.52
+      },
+      {
+        "country_name": "Netherlands",
+        "2019": 9.07,
+        "2021": 22.75,
+        "change": 13.68,
+        "ratio": 2.51
+      },
+      {
+        "country_name": "France",
+        "2019": 9.83,
+        "2021": 31.4,
+        "change": 21.58,
+        "ratio": 3.2
+      }
+    ],
+    "figure": "reports/figures/B4_waits_2019_2021.png"
+  },
+  "B5": {
+    "table": [
+      {
+        "country_name": "Denmark",
+        "2019": 8.78,
+        "2021": 15.53,
+        "2022 Q1": 11.78,
+        "2024 Q4": 8.88,
+        "2024Q4_vs_2019_ratio": 1.01,
+        "share_of_2019_21_rise_unwound": 0.99
+      },
+      {
+        "country_name": "Finland",
+        "2019": 8.49,
+        "2021": 13.11,
+        "2022 Q1": 10.8,
+        "2024 Q4": 8.59,
+        "2024Q4_vs_2019_ratio": 1.01,
+        "share_of_2019_21_rise_unwound": 0.98
+      },
+      {
+        "country_name": "Germany",
+        "2019": 8.82,
+        "2021": 22.28,
+        "2022 Q1": 14.56,
+        "2024 Q4": 9.05,
+        "2024Q4_vs_2019_ratio": 1.03,
+        "share_of_2019_21_rise_unwound": 0.98
+      },
+      {
+        "country_name": "Norway",
+        "2019": 7.75,
+        "2021": 13.43,
+        "2022 Q1": 10.41,
+        "2024 Q4": 7.51,
+        "2024Q4_vs_2019_ratio": 0.97,
+        "share_of_2019_21_rise_unwound": 1.04
+      },
+      {
+        "country_name": "Sweden",
+        "2019": 8.86,
+        "2021": 14.87,
+        "2022 Q1": 11.75,
+        "2024 Q4": 8.45,
+        "2024Q4_vs_2019_ratio": 0.95,
+        "share_of_2019_21_rise_unwound": 1.07
+      }
+    ],
+    "quarterly": [
+      {
+        "country_name": "Denmark",
+        "date_id": 17,
+        "year_quarter": "2022 Q1",
+        "elective_wait_weeks": 11.78
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 18,
+        "year_quarter": "2022 Q2",
+        "elective_wait_weeks": 10.79
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 19,
+        "year_quarter": "2022 Q3",
+        "elective_wait_weeks": 9.46
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 20,
+        "year_quarter": "2022 Q4",
+        "elective_wait_weeks": 9.4
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 21,
+        "year_quarter": "2023 Q1",
+        "elective_wait_weeks": 9.3
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 22,
+        "year_quarter": "2023 Q2",
+        "elective_wait_weeks": 8.82
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 23,
+        "year_quarter": "2023 Q3",
+        "elective_wait_weeks": 9.1
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 24,
+        "year_quarter": "2023 Q4",
+        "elective_wait_weeks": 8.89
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 25,
+        "year_quarter": "2024 Q1",
+        "elective_wait_weeks": 9.09
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 26,
+        "year_quarter": "2024 Q2",
+        "elective_wait_weeks": 9.14
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 27,
+        "year_quarter": "2024 Q3",
+        "elective_wait_weeks": 9.12
+      },
+      {
+        "country_name": "Denmark",
+        "date_id": 28,
+        "year_quarter": "2024 Q4",
+        "elective_wait_weeks": 8.88
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 17,
+        "year_quarter": "2022 Q1",
+        "elective_wait_weeks": 10.8
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 18,
+        "year_quarter": "2022 Q2",
+        "elective_wait_weeks": 9.84
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 19,
+        "year_quarter": "2022 Q3",
+        "elective_wait_weeks": 8.7
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 20,
+        "year_quarter": "2022 Q4",
+        "elective_wait_weeks": 9.02
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 21,
+        "year_quarter": "2023 Q1",
+        "elective_wait_weeks": 8.79
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 22,
+        "year_quarter": "2023 Q2",
+        "elective_wait_weeks": 8.57
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 23,
+        "year_quarter": "2023 Q3",
+        "elective_wait_weeks": 8.88
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 24,
+        "year_quarter": "2023 Q4",
+        "elective_wait_weeks": 8.52
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 25,
+        "year_quarter": "2024 Q1",
+        "elective_wait_weeks": 8.46
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 26,
+        "year_quarter": "2024 Q2",
+        "elective_wait_weeks": 8.48
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 27,
+        "year_quarter": "2024 Q3",
+        "elective_wait_weeks": 8.93
+      },
+      {
+        "country_name": "Finland",
+        "date_id": 28,
+        "year_quarter": "2024 Q4",
+        "elective_wait_weeks": 8.59
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 17,
+        "year_quarter": "2022 Q1",
+        "elective_wait_weeks": 14.56
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 18,
+        "year_quarter": "2022 Q2",
+        "elective_wait_weeks": 11.78
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 19,
+        "year_quarter": "2022 Q3",
+        "elective_wait_weeks": 9.55
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 20,
+        "year_quarter": "2022 Q4",
+        "elective_wait_weeks": 9.45
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 21,
+        "year_quarter": "2023 Q1",
+        "elective_wait_weeks": 9.31
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 22,
+        "year_quarter": "2023 Q2",
+        "elective_wait_weeks": 9.41
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 23,
+        "year_quarter": "2023 Q3",
+        "elective_wait_weeks": 9.2
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 24,
+        "year_quarter": "2023 Q4",
+        "elective_wait_weeks": 9.09
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 25,
+        "year_quarter": "2024 Q1",
+        "elective_wait_weeks": 8.99
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 26,
+        "year_quarter": "2024 Q2",
+        "elective_wait_weeks": 9.18
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 27,
+        "year_quarter": "2024 Q3",
+        "elective_wait_weeks": 8.57
+      },
+      {
+        "country_name": "Germany",
+        "date_id": 28,
+        "year_quarter": "2024 Q4",
+        "elective_wait_weeks": 9.05
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 17,
+        "year_quarter": "2022 Q1",
+        "elective_wait_weeks": 10.41
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 18,
+        "year_quarter": "2022 Q2",
+        "elective_wait_weeks": 9.28
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 19,
+        "year_quarter": "2022 Q3",
+        "elective_wait_weeks": 8.8
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 20,
+        "year_quarter": "2022 Q4",
+        "elective_wait_weeks": 8.48
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 21,
+        "year_quarter": "2023 Q1",
+        "elective_wait_weeks": 8.28
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 22,
+        "year_quarter": "2023 Q2",
+        "elective_wait_weeks": 8.14
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 23,
+        "year_quarter": "2023 Q3",
+        "elective_wait_weeks": 7.62
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 24,
+        "year_quarter": "2023 Q4",
+        "elective_wait_weeks": 7.99
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 25,
+        "year_quarter": "2024 Q1",
+        "elective_wait_weeks": 8.49
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 26,
+        "year_quarter": "2024 Q2",
+        "elective_wait_weeks": 7.5
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 27,
+        "year_quarter": "2024 Q3",
+        "elective_wait_weeks": 7.95
+      },
+      {
+        "country_name": "Norway",
+        "date_id": 28,
+        "year_quarter": "2024 Q4",
+        "elective_wait_weeks": 7.51
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 17,
+        "year_quarter": "2022 Q1",
+        "elective_wait_weeks": 11.75
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 18,
+        "year_quarter": "2022 Q2",
+        "elective_wait_weeks": 10.1
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 19,
+        "year_quarter": "2022 Q3",
+        "elective_wait_weeks": 9.04
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 20,
+        "year_quarter": "2022 Q4",
+        "elective_wait_weeks": 9.43
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 21,
+        "year_quarter": "2023 Q1",
+        "elective_wait_weeks": 9.74
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 22,
+        "year_quarter": "2023 Q2",
+        "elective_wait_weeks": 9.24
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 23,
+        "year_quarter": "2023 Q3",
+        "elective_wait_weeks": 9.35
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 24,
+        "year_quarter": "2023 Q4",
+        "elective_wait_weeks": 8.95
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 25,
+        "year_quarter": "2024 Q1",
+        "elective_wait_weeks": 9.35
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 26,
+        "year_quarter": "2024 Q2",
+        "elective_wait_weeks": 9.18
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 27,
+        "year_quarter": "2024 Q3",
+        "elective_wait_weeks": 8.88
+      },
+      {
+        "country_name": "Sweden",
+        "date_id": 28,
+        "year_quarter": "2024 Q4",
+        "elective_wait_weeks": 8.45
+      }
+    ],
+    "closest_to_2019": "Sweden",
+    "furthest_from_2019": "Germany",
+    "figure": "reports/figures/B5_nordic_germany_waits.png"
+  },
+  "B6": {
+    "table": [
+      {
+        "year": 2018,
+        "EU": 8.91,
+        "UK": 7.75,
+        "UK_vs_own_2019": 0.99,
+        "EU_vs_own_2019": 1.0,
+        "UK_minus_EU_wk": -1.16,
+        "UK_over_EU": 0.87
+      },
+      {
+        "year": 2019,
+        "EU": 8.92,
+        "UK": 7.8,
+        "UK_vs_own_2019": 1.0,
+        "EU_vs_own_2019": 1.0,
+        "UK_minus_EU_wk": -1.12,
+        "UK_over_EU": 0.87
+      },
+      {
+        "year": 2020,
+        "EU": 13.4,
+        "UK": 11.91,
+        "UK_vs_own_2019": 1.53,
+        "EU_vs_own_2019": 1.5,
+        "UK_minus_EU_wk": -1.49,
+        "UK_over_EU": 0.89
+      },
+      {
+        "year": 2021,
+        "EU": 19.2,
+        "UK": 13.85,
+        "UK_vs_own_2019": 1.78,
+        "EU_vs_own_2019": 2.15,
+        "UK_minus_EU_wk": -5.35,
+        "UK_over_EU": 0.72
+      },
+      {
+        "year": 2022,
+        "EU": 14.89,
+        "UK": 15.08,
+        "UK_vs_own_2019": 1.93,
+        "EU_vs_own_2019": 1.67,
+        "UK_minus_EU_wk": 0.19,
+        "UK_over_EU": 1.01
+      },
+      {
+        "year": 2023,
+        "EU": 12.6,
+        "UK": 15.76,
+        "UK_vs_own_2019": 2.02,
+        "EU_vs_own_2019": 1.41,
+        "UK_minus_EU_wk": 3.16,
+        "UK_over_EU": 1.25
+      },
+      {
+        "year": 2024,
+        "EU": 11.49,
+        "UK": 15.49,
+        "UK_vs_own_2019": 1.99,
+        "EU_vs_own_2019": 1.29,
+        "UK_minus_EU_wk": 4.0,
+        "UK_over_EU": 1.35
+      }
+    ],
+    "figure": "reports/figures/B6_uk_vs_eu_waits.png"
+  },
+  "C7": {
+    "whole_period": {
+      "UK": 4781,
+      "EU": 5537,
+      "UK_minus_EU": -756,
+      "UK_over_EU": 0.863
+    },
+    "table": [
+      {
+        "year": 2018,
+        "EU": 4974.772,
+        "UK": 4295.271,
+        "UK_minus_EU": -679.501,
+        "UK_over_EU": 0.863
+      },
+      {
+        "year": 2019,
+        "EU": 5157.006,
+        "UK": 4437.0,
+        "UK_minus_EU": -720.006,
+        "UK_over_EU": 0.86
+      },
+      {
+        "year": 2020,
+        "EU": 5335.769,
+        "UK": 4605.125,
+        "UK_minus_EU": -730.644,
+        "UK_over_EU": 0.863
+      },
+      {
+        "year": 2021,
+        "EU": 5519.394,
+        "UK": 4773.208,
+        "UK_minus_EU": -746.185,
+        "UK_over_EU": 0.865
+      },
+      {
+        "year": 2022,
+        "EU": 5728.572,
+        "UK": 4924.958,
+        "UK_minus_EU": -803.614,
+        "UK_over_EU": 0.86
+      },
+      {
+        "year": 2023,
+        "EU": 5917.725,
+        "UK": 5126.146,
+        "UK_minus_EU": -791.579,
+        "UK_over_EU": 0.866
+      },
+      {
+        "year": 2024,
+        "EU": 6126.403,
+        "UK": 5306.667,
+        "UK_minus_EU": -819.736,
+        "UK_over_EU": 0.866
+      }
+    ],
+    "uk_growth_2018_24": 0.235,
+    "eu_growth_2018_24": 0.231,
+    "eu_country_range": [
+      [
+        "Spain",
+        3133
+      ],
+      [
+        "Denmark",
+        7023
+      ]
+    ],
+    "uk_rank_among_eu_plus_uk": 9,
+    "figure": "reports/figures/C7_uk_vs_eu_spend.png"
+  },
+  "D8": {
+    "by_year": {
+      "2018": 58.06,
+      "2019": 60.07,
+      "2020": 65.53,
+      "2021": 69.18,
+      "2022": 72.26,
+      "2023": 67.6,
+      "2024": 63.68
+    },
+    "peak_year": 2022,
+    "peak": 72.3,
+    "rise_2018_to_peak": 14.2,
+    "fall_peak_to_2024": -8.6,
+    "countries_peaking_in_peak_year": 32,
+    "country_peak_year_counts": {
+      "2022": 32
+    },
+    "figure": "reports/figures/D8_burnout_by_year.png"
+  },
+  "D9": {
+    "n": 1484,
+    "pooled_r": 0.58,
+    "pooled_slope": 1.17,
+    "pooled_slope_ci95": [
+      0.96,
+      1.38
+    ],
+    "within_region_r": 0.76,
+    "twfe_slope": 0.76,
+    "twfe_slope_ci95": [
+      0.62,
+      0.9
+    ],
+    "r_by_year": {
+      "2018": 0.37,
+      "2019": 0.46,
+      "2020": 0.35,
+      "2021": 0.45,
+      "2022": 0.37,
+      "2023": 0.44,
+      "2024": 0.49
+    },
+    "figure": "reports/figures/D9_vacancy_vs_burnout.png"
+  },
+  "D10": {
+    "whole_period": {
+      "UK": 12.9,
+      "EU": 7.8,
+      "UK_minus_EU": 5.1
+    },
+    "table": [
+      {
+        "survey_year": 2018,
+        "EU": 6.3,
+        "UK": 9.22,
+        "UK_minus_EU": 2.93
+      },
+      {
+        "survey_year": 2019,
+        "EU": 6.54,
+        "UK": 9.92,
+        "UK_minus_EU": 3.38
+      },
+      {
+        "survey_year": 2020,
+        "EU": 7.58,
+        "UK": 12.2,
+        "UK_minus_EU": 4.62
+      },
+      {
+        "survey_year": 2021,
+        "EU": 8.98,
+        "UK": 14.65,
+        "UK_minus_EU": 5.67
+      },
+      {
+        "survey_year": 2022,
+        "EU": 9.68,
+        "UK": 16.68,
+        "UK_minus_EU": 7.0
+      },
+      {
+        "survey_year": 2023,
+        "EU": 8.49,
+        "UK": 14.36,
+        "UK_minus_EU": 5.87
+      },
+      {
+        "survey_year": 2024,
+        "EU": 7.16,
+        "UK": 13.59,
+        "UK_minus_EU": 6.43
+      }
+    ],
+    "years_uk_above_eu": 7,
+    "uk_peak_year": 2022,
+    "uk_peak": 16.7,
+    "figure": "reports/figures/D10_uk_vs_eu_vacancy.png"
+  },
+  "D11": {
+    "changes": {
+      "Other high income": {
+        "2022": 72.2,
+        "2023": 67.4,
+        "2024": 63.4,
+        "change_2022_24": -8.8,
+        "change_2022_23": -4.8
+      },
+      "UK": {
+        "2022": 74.1,
+        "2023": 72.2,
+        "2024": 69.9,
+        "change_2022_24": -4.2,
+        "change_2022_23": -1.9
+      }
+    },
+    "uk_minus_other_change": 4.6,
+    "other_country_change_range": [
+      [
+        "Norway",
+        -12.3
+      ],
+      [
+        "Sweden",
+        -7.1
+      ]
+    ],
+    "uk_rank_smallest_fall": 19,
+    "n_other": 18,
+    "table": [
+      {
+        "survey_year": 2018,
+        "Other high income": 58.06,
+        "UK": 59.33
+      },
+      {
+        "survey_year": 2019,
+        "Other high income": 59.87,
+        "UK": 61.87
+      },
+      {
+        "survey_year": 2020,
+        "Other high income": 65.57,
+        "UK": 67.66
+      },
+      {
+        "survey_year": 2021,
+        "Other high income": 69.47,
+        "UK": 70.77
+      },
+      {
+        "survey_year": 2022,
+        "Other high income": 72.22,
+        "UK": 74.1
+      },
+      {
+        "survey_year": 2023,
+        "Other high income": 67.43,
+        "UK": 72.18
+      },
+      {
+        "survey_year": 2024,
+        "Other high income": 63.42,
+        "UK": 69.85
+      }
+    ],
+    "figure": "reports/figures/D11_uk_burnout_change.png"
+  },
+  "E12": {
+    "slopes_pts_per_year": {
+      "African Region": 0.14,
+      "Eastern Mediterranean Region": 0.134,
+      "European Region": 0.149,
+      "Region of the Americas": 0.151,
+      "South-East Asia Region": 0.192,
+      "Western Pacific Region": 0.146
+    },
+    "change_2018_24": {
+      "African Region": 0.838,
+      "Eastern Mediterranean Region": 0.795,
+      "European Region": 0.896,
+      "Region of the Americas": 0.903,
+      "South-East Asia Region": 1.148,
+      "Western Pacific Region": 0.844
+    },
+    "relative_change": {
+      "African Region": 0.324,
+      "Eastern Mediterranean Region": 0.131,
+      "European Region": 0.087,
+      "Region of the Americas": 0.11,
+      "South-East Asia Region": 0.258,
+      "Western Pacific Region": 0.096
+    },
+    "n_rising": 6,
+    "by_year": [
+      {
+        "year": 2018,
+        "African Region": 2.588,
+        "Eastern Mediterranean Region": 6.064,
+        "European Region": 10.316,
+        "Region of the Americas": 8.199,
+        "South-East Asia Region": 4.45,
+        "Western Pacific Region": 8.837
+      },
+      {
+        "year": 2019,
+        "African Region": 2.707,
+        "Eastern Mediterranean Region": 6.204,
+        "European Region": 10.475,
+        "Region of the Americas": 8.336,
+        "South-East Asia Region": 4.588,
+        "Western Pacific Region": 8.995
+      },
+      {
+        "year": 2020,
+        "African Region": 2.861,
+        "Eastern Mediterranean Region": 6.327,
+        "European Region": 10.61,
+        "Region of the Americas": 8.507,
+        "South-East Asia Region": 4.865,
+        "Western Pacific Region": 9.102
+      },
+      {
+        "year": 2021,
+        "African Region": 2.988,
+        "Eastern Mediterranean Region": 6.501,
+        "European Region": 10.757,
+        "Region of the Americas": 8.634,
+        "South-East Asia Region": 5.031,
+        "Western Pacific Region": 9.265
+      },
+      {
+        "year": 2022,
+        "African Region": 3.134,
+        "Eastern Mediterranean Region": 6.621,
+        "European Region": 10.922,
+        "Region of the Americas": 8.802,
+        "South-East Asia Region": 5.186,
+        "Western Pacific Region": 9.443
+      },
+      {
+        "year": 2023,
+        "African Region": 3.28,
+        "Eastern Mediterranean Region": 6.748,
+        "European Region": 11.064,
+        "Region of the Americas": 8.946,
+        "South-East Asia Region": 5.394,
+        "Western Pacific Region": 9.602
+      },
+      {
+        "year": 2024,
+        "African Region": 3.426,
+        "Eastern Mediterranean Region": 6.859,
+        "European Region": 11.212,
+        "Region of the Americas": 9.103,
+        "South-East Asia Region": 5.598,
+        "Western Pacific Region": 9.681
+      }
+    ],
+    "figure": "reports/figures/E12_cardiovascular_who.png"
+  },
+  "E13": {
+    "slopes_pts_per_year": {
+      "African Region": 0.124,
+      "Eastern Mediterranean Region": 0.116,
+      "European Region": 0.117,
+      "Region of the Americas": 0.112,
+      "South-East Asia Region": 0.127,
+      "Western Pacific Region": 0.122
+    },
+    "change_2018_24": {
+      "African Region": 0.738,
+      "Eastern Mediterranean Region": 0.661,
+      "European Region": 0.692,
+      "Region of the Americas": 0.675,
+      "South-East Asia Region": 0.773,
+      "Western Pacific Region": 0.717
+    },
+    "relative_change": {
+      "African Region": 0.166,
+      "Eastern Mediterranean Region": 0.032,
+      "European Region": 0.112,
+      "Region of the Americas": 0.064,
+      "South-East Asia Region": 0.079,
+      "Western Pacific Region": 0.102
+    },
+    "n_rising": 6,
+    "by_year": [
+      {
+        "year": 2018,
+        "African Region": 4.438,
+        "Eastern Mediterranean Region": 20.818,
+        "European Region": 6.162,
+        "Region of the Americas": 10.508,
+        "South-East Asia Region": 9.718,
+        "Western Pacific Region": 6.994
+      },
+      {
+        "year": 2019,
+        "African Region": 4.561,
+        "Eastern Mediterranean Region": 20.803,
+        "European Region": 6.273,
+        "Region of the Americas": 10.611,
+        "South-East Asia Region": 9.861,
+        "Western Pacific Region": 7.115
+      },
+      {
+        "year": 2020,
+        "African Region": 4.681,
+        "Eastern Mediterranean Region": 21.002,
+        "European Region": 6.384,
+        "Region of the Americas": 10.748,
+        "South-East Asia Region": 9.992,
+        "Western Pacific Region": 7.231
+      },
+      {
+        "year": 2021,
+        "African Region": 4.796,
+        "Eastern Mediterranean Region": 21.057,
+        "European Region": 6.5,
+        "Region of the Americas": 10.844,
+        "South-East Asia Region": 10.095,
+        "Western Pacific Region": 7.336
+      },
+      {
+        "year": 2022,
+        "African Region": 4.942,
+        "Eastern Mediterranean Region": 21.188,
+        "European Region": 6.624,
+        "Region of the Americas": 10.97,
+        "South-East Asia Region": 10.223,
+        "Western Pacific Region": 7.496
+      },
+      {
+        "year": 2023,
+        "African Region": 5.066,
+        "Eastern Mediterranean Region": 21.349,
+        "European Region": 6.755,
+        "Region of the Americas": 11.053,
+        "South-East Asia Region": 10.367,
+        "Western Pacific Region": 7.621
+      },
+      {
+        "year": 2024,
+        "African Region": 5.176,
+        "Eastern Mediterranean Region": 21.479,
+        "European Region": 6.853,
+        "Region of the Americas": 11.183,
+        "South-East Asia Region": 10.49,
+        "Western Pacific Region": 7.711
+      }
+    ],
+    "level_2024_range": [
+      "African Region",
+      5.18,
+      "Eastern Mediterranean Region",
+      21.48
+    ],
+    "figure": "reports/figures/E13_diabetes_who.png"
+  },
+  "E14": {
+    "slopes_per_100k_per_year": {
+      "High income": 3.882,
+      "Low income": -1.407
+    },
+    "change_2018_24": {
+      "High income": 23.562,
+      "Low income": -8.694
+    },
+    "relative_change": {
+      "High income": 0.035,
+      "Low income": -0.113
+    },
+    "hi_over_li_ratio_by_year": {
+      "2018": 8.62,
+      "2019": 8.93,
+      "2020": 9.08,
+      "2021": 9.44,
+      "2022": 9.54,
+      "2023": 9.83,
+      "2024": 10.06
+    },
+    "by_year": [
+      {
+        "year": 2018,
+        "High income": 664.9,
+        "Low income": 77.1
+      },
+      {
+        "year": 2019,
+        "High income": 668.9,
+        "Low income": 74.9
+      },
+      {
+        "year": 2020,
+        "High income": 672.4,
+        "Low income": 74.0
+      },
+      {
+        "year": 2021,
+        "High income": 676.2,
+        "Low income": 71.6
+      },
+      {
+        "year": 2022,
+        "High income": 680.2,
+        "Low income": 71.3
+      },
+      {
+        "year": 2023,
+        "High income": 684.0,
+        "Low income": 69.6
+      },
+      {
+        "year": 2024,
+        "High income": 688.5,
+        "Low income": 68.4
+      }
+    ],
+    "hi_2024": 688.5,
+    "li_2024": 68.4,
+    "figure": "reports/figures/E14_cancer_income.png"
+  }
+}

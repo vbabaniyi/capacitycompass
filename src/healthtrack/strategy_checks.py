@@ -96,6 +96,72 @@ def layers(r, pp):
     return out
 
 
+def _nested_components(df, col):
+    """Nested random-effects variance components by ANOVA moments: country / region-within-country / quarter noise.
+    Quarters per region are balanced (k); regions per country unbalanced (4, 8, 12).
+    E[MS_e] = s2e; E[MS_r] = s2e + k s2r; E[MS_c] = s2e + k s2r + k2 s2c, k2 = (N - sum N_c^2 / N)/(C - 1).
+    (The coefficient on s2r in E[MS_c] reduces to k when quarters are balanced.)"""
+    y = df[col].to_numpy(); c = df.country_id.to_numpy(); r = df.system_id.to_numpy()
+    k = df.groupby("system_id").size().iloc[0]
+    N = len(y); gm = y.mean()
+    rm = df.groupby("system_id")[col].transform("mean").to_numpy()
+    cm = df.groupby("country_id")[col].transform("mean").to_numpy()
+    R = df.system_id.nunique(); C = df.country_id.nunique()
+    ms_e = ((y - rm) ** 2).sum() / (N - R)
+    ms_r = ((rm - cm) ** 2).sum() / (R - C)
+    ms_c = ((cm - gm) ** 2).sum() / (C - 1)
+    Nc = df.groupby("country_id").size().to_numpy()
+    k2 = (N - (Nc ** 2).sum() / N) / (C - 1)
+    s2e = ms_e
+    s2r = max((ms_r - ms_e) / k, 0.0)
+    s2c = max((ms_c - ms_r) / k2, 0.0)
+    return s2c, s2r, s2e
+
+
+def variance_components(pp, b=500):
+    """Critic round 2, #1-#3: one method for LEVELS (2024) and GAPS (2024 minus own 2018-19 baseline), all metrics.
+    For gaps, the region's baseline-mean noise (s2e_base / 8) sits in the region component and is subtracted.
+    Shares are of signal (country + region); 'regional share' = s2r / (s2c + s2r). CIs: country bootstrap."""
+    metrics = {"ed_4hr_pct": False, "elective_wait_weeks": True, "icu_occupancy_pct": False,
+               "readmission_30d_pct": False, "avg_length_of_stay_days": True}
+    late = pp[pp.year == 2024].copy(); base = pp[pp.year.isin([2018, 2019])].copy()
+    out = {}
+    for m, logit in metrics.items():
+        f = np.log if logit else (lambda s: s)
+        L = late[["country_id", "system_id"]].assign(v=f(late[m]))
+        Bq = base[["country_id", "system_id"]].assign(v=f(base[m]))
+        bmean = Bq.groupby("system_id").v.mean()
+        G = L.assign(v=L.v - L.system_id.map(bmean))
+        s2e_base = ((Bq.v - Bq.groupby("system_id").v.transform("mean")) ** 2).sum() / (len(Bq) - Bq.system_id.nunique())
+
+        def shares(Ld, Gd, s2eb):
+            c1, r1, e1 = _nested_components(Ld, "v")
+            c2, r2, e2 = _nested_components(Gd, "v")
+            r2 = max(r2 - s2eb / 8, 0.0)
+            lv = r1 / (c1 + r1) if c1 + r1 > 0 else np.nan
+            gp = r2 / (c2 + r2) if c2 + r2 > 0 else np.nan
+            return lv, gp, (c1, r1, e1), (c2, r2, e2)
+
+        lv, gp, lc, gc = shares(L, G, s2e_base)
+        ids = L.country_id.unique()
+        Lg = {i: L[L.country_id == i] for i in ids}; Gg = {i: G[G.country_id == i] for i in ids}
+        bl, bg = [], []
+        for _ in range(b):
+            s = RNG.choice(ids, len(ids))
+            # relabel resampled countries/regions so duplicates are distinct clusters
+            Ls = pd.concat([Lg[c].assign(country_id=j, system_id=Lg[c].system_id * 1000 + j) for j, c in enumerate(s)])
+            Gs = pd.concat([Gg[c].assign(country_id=j, system_id=Gg[c].system_id * 1000 + j) for j, c in enumerate(s)])
+            a, g2, _, _ = shares(Ls, Gs, s2e_base)
+            bl.append(a); bg.append(g2)
+        q = lambda v: [round(float(np.nanpercentile(v, 2.5)), 3), round(float(np.nanpercentile(v, 97.5)), 3)]
+        out[m] = {"scale": "log" if logit else "raw",
+                  "level_2024": {"sd_country": round(float(np.sqrt(lc[0])), 4), "sd_region_within": round(float(np.sqrt(lc[1])), 4),
+                                 "sd_quarter_noise": round(float(np.sqrt(lc[2])), 4), "regional_share": round(float(lv), 3), "ci95": q(bl)},
+                  "gap_vs_2018_19": {"sd_country": round(float(np.sqrt(gc[0])), 4), "sd_region_within": round(float(np.sqrt(gc[1])), 4),
+                                     "regional_share": round(float(gp), 3) if not np.isnan(gp) else None, "ci95": q(bg)}}
+    return out
+
+
 def los_readmission_ci(pp):
     """Critic #5: report CI and the largest effect it rules out, not 'no trade-off'."""
     rr = pp[pp.year.isin([2023, 2024])].groupby("system_id")[["avg_length_of_stay_days", "readmission_30d_pct", "country_id"]].mean()
@@ -106,6 +172,8 @@ def los_readmission_ci(pp):
     return {"window": "2023-24 region means, within country", "n_regions": len(rr),
             "slope_readm_pts_per_LOS_day": round(m.params.iloc[1], 3), "ci95": [round(lo, 3), round(hi, 3)], "p": round(m.pvalues.iloc[1], 4),
             "within_country_LOS_sd_days": round(float(rr.avg_length_of_stay_days_w.std()), 3),
+            "slope_per_1sd_LOS": round(m.params.iloc[1] * rr.avg_length_of_stay_days_w.std(), 3),
+            "ci95_per_1sd_LOS": [round(lo * rr.avg_length_of_stay_days_w.std(), 3), round(hi * rr.avg_length_of_stay_days_w.std(), 3)],
             "reading": "Shorter-LOS regions do not have higher readmissions than national peers; a 1-day shorter LOS is associated "
                        f"with between {-hi:.2f} and {-lo:.2f} pts readmission change (95% CI, sign flipped for 'shorter'). Cross-sectional association only."}
 
@@ -121,7 +189,7 @@ def workforce_between(r, pp, ww):
     ci = m.conf_int()
     return {"n_countries": len(e), "terms": {k: {"coef": round(m.params[k], 3), "ci95": [round(ci.loc[k, 0], 3), round(ci.loc[k, 1], 3)], "p": round(m.pvalues[k], 4)}
                                               for k in ["d_burnout_index", "d_vacancy_rate_pct", "base_ed", "hi"]},
-            "verdict": "Not supported: no association in the hypothesised direction (bigger workforce deterioration with bigger ED fall) between or within countries."}
+            "verdict": "Not supported between countries (n=32, wide CIs): no association in the hypothesised direction; the burnout association has the opposite sign and is unexplained. The within-country test has no power (ED gap is national) and is not counted as evidence."}
 
 
 def spend_recovery(r, pp):
@@ -168,20 +236,38 @@ def fdr_exploratory():
     return {"n_tests": len(ps), "survive_fdr_0.05": [(n, round(p, 4), round(qq, 4)) for (n, p), qq, rj in zip(ps, q, rej) if rj]}
 
 
+def fdr_all(res):
+    """BH-FDR over the 26 discovery p-values plus every p-value produced in this module."""
+    d = json.loads((ARTIFACTS / "discovery_probes.json").read_text())
+    ps = []
+    def walk(x, path):
+        if isinstance(x, dict):
+            if isinstance(x.get("p"), (int, float)):
+                ps.append((path, x["p"]))
+            for k, v in x.items():
+                walk(v, f"{path}/{k}")
+        elif isinstance(x, list) and len(x) == 2 and all(isinstance(v, (int, float)) for v in x) and "ols" in path:
+            ps.append((path, x[1]))
+    walk(d, "discovery")
+    walk({k: res[k] for k in ["los_readmission", "workforce_between", "spend_recovery", "shock_gap_additive"]}, "checks")
+    rej, q, _, _ = multipletests([p for _, p in ps], method="fdr_bh")
+    return {"n_tests": len(ps), "survive_fdr_0.05": [(n, round(p, 4), round(qq, 4)) for (n, p), qq, rj in zip(ps, q, rej) if rj]}
+
+
 def run():
     pp, ww = performance_panel(), workforce_panel()
     r = region_table(pp, ww)
-    return {"gauges": gauges(r), "layers": layers(r, pp), "los_readmission": los_readmission_ci(pp),
-            "workforce_between": workforce_between(r, pp, ww), "spend_recovery": spend_recovery(r, pp),
-            "shock_gap_additive": shock_gap_additive(r), "fdr_exploratory": fdr_exploratory()}
+    res = {"gauges": gauges(r), "layers_gap_only_superseded": layers(r, pp), "variance_components": variance_components(pp),
+           "los_readmission": los_readmission_ci(pp), "workforce_between": workforce_between(r, pp, ww),
+           "spend_recovery": spend_recovery(r, pp), "shock_gap_additive": shock_gap_additive(r)}
+    res["fdr_all"] = fdr_all(res)
+    return res
 
 
 def main():
     res = run()
     (ARTIFACTS / "strategy_checks.json").write_text(json.dumps(res, indent=2, default=str))
-    g = dict(res); g["gauges"] = {k: v for k, v in res["gauges"].items() if k != "threshold_grid"}
-    print(json.dumps(g, indent=1, default=str))
-    print(pd.DataFrame(res["gauges"]["threshold_grid"]).to_string())
+    print(json.dumps({k: res[k] for k in ["los_readmission", "workforce_between", "fdr_all"]}, indent=1, default=str))
 
 
 if __name__ == "__main__":

@@ -33,8 +33,8 @@ Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
 ## User-only actions
 - Create public GitHub repo and push; deploy on Streamlit Community Cloud; record demo video (< 10 MB).
 
-## Flagship (locked M3): "Know which part of the gap is yours"
-Demand normalised in 32/32 countries (ICU); throughput recovered in 0/32 (ED). Beyond the shared gap, ~90% of ED and ~100% of waits gap variation is national; readmissions are 78% regional. Regional lever = readmissions vs national best quartile, in bed-days.
+## Flagship (locked M3, after 2 review rounds): "Separate what you share from what you own"
+Throughput not recovered: ED below baseline in 0/32 countries recovered (-5.8 to -16.1 pts); ICU near baseline. 2024 levels: regional share of between-region spread ED 13%, waits 14%, ICU 14%, LOS 3%, readmissions 91% (nested variance components, bootstrap CIs). Recovery gap since 2019 is national by scenario design (context). Board: read gauges vs national peers; act where region is outside peers beyond noise; readmission target vs national best quartile; bed-days only as an assumption-labelled scenario.
 
 ## Carry-forward findings from Missions 1-2 (shape Mission 3)
 - Region effects within country are persistent (split-half r 0.83-0.94): within-country rankings are signal.

@@ -23,3 +23,16 @@ Review run 2026-11-28 on the first draft of `research_strategy.md`. Evidence for
 | 15 | Minor | No population-weighted check | **Accepted, fixed.** Population-weighted: ICU −0.65, ED −12.0, waits ×1.27 | `population_weighted` |
 | 16 | Minor | Self-assigned scores not credible | **Accepted.** Scores removed; candidates are ranked on evidence status instead | strategy §2 |
 | 17 | Minor | Required analyses not mapped; within-country per-$ efficiency is noise; no environmental source yet; board actions thin | **Accepted.** Mapping added (§4). Q3 efficiency is between countries for $ and staff, within country for readmissions. Environmental differentiator is marked "conditional on finding cited factors". Board decision made concrete (§3) | strategy §3–4 |
+
+## Round 2 (critic second pass on the revision)
+| # | Sev. | Finding | Resolution | Evidence |
+|---|---|---|---|---|
+| R2-1 | Critical | "Gap is national" restates generator design; decomposition of gaps ignores owned level offsets | **Accepted.** Flagship now decomposes 2024 **levels** and gaps with one estimator. Levels: regional share ED 13%, waits 14%, ICU 14%, LOS 3%, readmissions 91%. Gap result (0–2% regional) labelled "by scenario design" and shown as context | `variance_components` |
+| R2-2 | Major | 78% readmission figure was a raw share, not comparable with noise-corrected ED/waits shares | **Accepted.** All metrics now on the same noise-corrected basis: readmission 91% [81, 100]. (Critic's hand estimate was ~74%; the estimator's figure is used and the code is in the packet) | `variance_components` |
+| R2-3 | Major | `layers()` noise arithmetic biased (ddof, 1−1/n_c) | **Accepted.** Replaced by a nested ANOVA moment estimator, validated as unbiased on 200 simulated panels with the real design (4.02 / 1.00 / 0.249 vs truth 4 / 1 / 0.25); `layers()` kept only as superseded | `_nested_components` |
+| R2-4 | Major | "Readmissions as a lever" is an assertion; bed-days need volumes | **Accepted.** Reworded to "persistent regional variation"; bed-days only as a scenario under a stated admissions assumption. Regions per country is 4, 8 or 12 (dataset_intelligence); with 4 regions, "best quartile" = best region, which Mission 10 will state | strategy §3, S1 |
+| R2-5 | Minor | Population weighting unused | Population-weighted ED (−12.0) and waits (×1.27) now in C1. Variance shares unweighted (stated) | strategy C1 |
+| R1 #1/#13 | Partly | "Invariant across grid" overstated | Corrected: only ED (0/32) is invariant; ICU 24–32, waits 4–10 stated | strategy C1 |
+| R1 #5 | Partly | Per-day effect extrapolates | Now per SD (0.46 d): +0.13 [−0.06, 0.31] | `los_readmission` |
+| R1 #8 | Partly | Within-country null still cited | Verdict now excludes it | `workforce_between` |
+| R1 #12 | Partly | New p-values not under FDR | FDR over all 35 p-values: 5 survive | `fdr_all` |
