@@ -12,7 +12,7 @@ shares with its country, and what closing the owned gaps would release in bed-da
 > **Synthetic data.** Every performance, workforce and spending figure in this project is simulated for the Health Track
 > scenario. It is not real health system performance. All results are *in this scenario*; associations, not causes.
 
-- **Live app:** `<add your Streamlit Community Cloud URL here>`
+- **Live app:** https://capacitycompass.streamlit.app/
 - **Run locally:** `streamlit run app/Home.py` (see [How to run](#how-to-run))
 
 ---

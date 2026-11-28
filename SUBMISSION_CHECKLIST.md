@@ -19,12 +19,12 @@ Deadline: 2026-11-29 ~04:30 local. The portal locks at the deadline hour: submit
 | Tests | `pytest` | 35 passing |
 
 ## Only you can do these (they need your accounts)
-- [ ] **Create a public GitHub repository** and push: `git remote add origin <url>` then `git push -u origin master`
+- [x] **Create a public GitHub repository** (https://github.com/vbabaniyi/capacitycompass) and push: `git remote add origin <url>` then `git push -u origin master`
       (or rename the branch to `main` first: `git branch -m master main`).
-- [ ] **Deploy on Streamlit Community Cloud** (README → *Deploy*): main file `app/Home.py`, Python 3.12.
-- [ ] **Paste the app URL** into `README.md` (top) and `presentation/build_deck.py` (`APP_URL`), then rebuild the deck:
+- [x] **Deploy on Streamlit Community Cloud** (https://capacitycompass.streamlit.app/) (README → *Deploy*): main file `app/Home.py`, Python 3.12.
+- [x] **Paste the app URL** into `README.md` (top) and `presentation/build_deck.py` (`APP_URL`), then rebuild the deck:
       `.venv/Scripts/python.exe presentation/build_deck.py`, commit and push.
-- [ ] **Record the demo video** (< 10 MB; MP4/MOV/MKV): follow `presentation/demo_guide.md`.
+- [x] **Record the demo video** (`presentation/CapacityCompass_demo.mp4`, 2.8 MB) (< 10 MB; MP4/MOV/MKV): follow `presentation/demo_guide.md`.
 - [ ] **Open every link in a private browser window** (repo, app, deck) to confirm they are public.
 - [ ] Rehearse the script once against a timer (target 8:30).
 - [ ] Submit on the portal before the deadline.

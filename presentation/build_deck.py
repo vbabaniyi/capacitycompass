@@ -18,7 +18,7 @@ from healthtrack.config import FOOTER  # noqa: E402
 A, F = ROOT / "artifacts", ROOT / "reports" / "figures"
 W, H = 960, 540
 INK, INK2, BLUE, ORANGE, GREY, LIGHT = (HexColor(c) for c in ("#191919", "#666666", "#257de0", "#f47230", "#c2c2c2", "#f4f7fb"))
-APP_URL = "<Streamlit app URL>"
+APP_URL = "https://capacitycompass.streamlit.app"
 
 
 def j(name):
@@ -242,7 +242,7 @@ def build(out: Path):
         "Fragile: exact strain ranks (weights), the size of the readmission share (weighting), bed-days (benchmark: about 4×).",
         "Robust: ED not recovered in any country; 86–87% of ED, waits and ICU differences national (region-weighted); readmissions the most regional gauge.",
     ], size=13, width=880, gap=10)
-    d.text(40, 70, f"App: {APP_URL}  ·  Code and data: public GitHub repository (see README)", 12, BLUE, "Helvetica-Bold")
+    d.text(40, 70, f"App: {APP_URL}  ·  Code and data: github.com/vbabaniyi/capacitycompass", 12, BLUE, "Helvetica-Bold")
     d.save()
     return d.n
 
