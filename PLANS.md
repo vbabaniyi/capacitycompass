@@ -18,11 +18,11 @@ Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
 | 10 | Uncertainty & decision intelligence (★ SDG12 impact) | Yes | DONE | Bed-days released, readmissions above benchmark, low/central/high environmental ranges with cited factors |
 | 11 | Differentiators (★ strain, recovery, efficiency) | Yes | DONE | Saved models in `artifacts/`; strain weight-robustness (rank stability); recovery classes; efficiency frontier |
 | 12 | Robustness & responsible AI | Yes | DONE (critic: 18 findings resolved, review/m12_review_resolution.md) | Sensitivity of rankings to benchmarks/weights; crude-rate guards; scientific-critic review |
-| 13 | Visualisation & storytelling | Yes | TODO | Signature board view; every figure has footer (tested) |
-| 14 | Streamlit app (★) | Yes | TODO | Overview, region explorer, strain/recovery/efficiency, impact; runs locally headless |
-| 15 | Integration & deployment (★) | Yes | TODO | App smoke test passes; deploy instructions; public URL needs user's GitHub/Streamlit account |
-| 16 | Adversarial review (★) | Yes | TODO | Evidence packet; scientific-critic review; resolution ledger |
-| 17 | Presentation (★) | Yes | TODO | 12-slide PDF, script 8-9 min, judges' Q&A sheet |
+| 13 | Visualisation & storytelling | Yes | DONE (analytical_report.md; signature chart S1) | Signature board view; every figure has footer (tested) |
+| 14 | Streamlit app (★) | Yes | DONE (6 pages; AppTest 7 tests; agent API verified) | Overview, region explorer, strain/recovery/efficiency, impact; runs locally headless |
+| 15 | Integration & deployment (★) | Yes | IN PROGRESS (fresh-clone rerun; public deploy needs user's GitHub/Streamlit account) | App smoke test passes; deploy instructions; public URL needs user's GitHub/Streamlit account |
+| 16 | Adversarial review (★) | Yes | IN PROGRESS (Claude critic + second-model reviewer running) | Evidence packet; scientific-critic review; resolution ledger |
+| 17 | Presentation (★) | Yes | DONE (12-slide PDF, script ~8.5 min, judges Q&A, demo guide) | 12-slide PDF, script 8-9 min, judges' Q&A sheet |
 | 18 | Final improvements | Yes | TODO | Improvement register |
 | 19 | Submission verification (★) | Yes | TODO | Fresh-clone pipeline + tests pass; README; checklist |
 

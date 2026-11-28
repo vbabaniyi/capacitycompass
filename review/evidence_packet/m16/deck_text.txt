@@ -1,0 +1,153 @@
+=== SLIDE 1 ===
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 1/12
+What your region owns
+Separating what a regional health board can fix from what it shares with its country
+Health Track · Healthcare Capacity, Supplies and Waste (SDG 12)
+212 regions · 32 countries · 2018–2024
+Victor Babaniyi
+Team Snickers
+Live app: <Streamlit app URL>
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.
+
+=== SLIDE 2 ===
+THE PROBLEM
+A board sees a dashboard of gaps. It cannot see which part of each gap is its own.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 2/12
+Role: operations analyst advising a regional health authority board on procurement, capacity and sustainability.
+Every gauge (ED 4-hour, elective waits, ICU occupancy, readmissions, length of stay) mixes three things: the pandemic everyone
+shared, the country the region sits in, and the region itself.
+Boards fund regional catch-up programmes for national problems, and miss problems that really are theirs.
+SDG 12 asks for less avoidable resource use. Avoidable bed use is only actionable where the region, not the country, owns the gap.
+Three questions from the brief: Q1 strain, Q2 recovery, Q3 efficiency. All answered per region, each with a number.
+
+=== SLIDE 3 ===
+FINDING 1
+Demand has normalised. Throughput has not: ED 4-hour is below its 2018–19 level
+in all 32 countries.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 3/12
+0 of 32countries have ED 4-hour back to 2018–19
+(tolerance ±2 to ±5 pts)
+-9.7 ptsmean 2024 gap; 95% CI -10.5 to -8.9; countries -5.8
+to -16.1
+2022 Q3ED's worst quarter (64.6%), in the Recovery phase;
+ICU occupancy is back near baseline
+
+=== SLIDE 4 ===
+FINDING 2 · THE FLAGSHIP
+For ED, waits and ICU 86–87% of the difference between regions is national.
+Readmissions are 91% the region's own.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 4/12
+Nested variance components: country /
+region / quarterly noise, noise removed.
+Validated on simulated panels (recovers
+known components).
+Stable in 2022, 2023 and 2024.
+Weighted by population, readmissions fall to
+42% regional: still the highest of the five.
+The recovery gap since 2019 is national by
+scenario design: context, not a discovery.
+
+=== SLIDE 5 ===
+THE PRODUCT
+In two minutes a board member sees what their region owns: GBR-R10, the median
+UK region.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 5/12
+Readmissions 12.6% vs 12.1% for the best regions in
+the UK.
+Length of stay 7.10 vs 6.72 days.
+ED and waits: the gap is the UK's, not the region's.
+Coordinate nationally.
+App: pick a region; see the three dials (strain, recovery,
+efficiency), own vs shared on every gauge, rule-based
+advice, and a live impact estimate.
+
+=== SLIDE 6 ===
+Q1 · CAPACITY STRAIN
+Q1 Strain: 86% is national, and only 5 regions are high-strain under every
+weighting.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 6/12
+Index: ICU occupancy, ED shortfall, waits, bed
+shortage, vacancy; equal weights, shown.
+2,000 random weightings: median rank band 93
+places (noise alone: 18).
+Robustly high: GBR-R05, BRA-R01, BRA-R04,
+ETH-R01, UGA-R03.
+Most strained countries: Uganda, Ethiopia, UK,
+Brazil, Malawi.
+Components partly offset (ICU opposes ED and
+beds): a ranking summary, not one quantity.
+
+=== SLIDE 7 ===
+Q2 · RECOVERY
+Q2 Recovery: ED has recovered about 40% of its lost ground. The UK's waits are
+×1.99 its 2019 level.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 7/12
+×1.99 vs ×1.29UK vs EU elective waits, 2024 ÷ own 2019: furthest of 32
+countries
+5 of 5Sweden, Norway, Denmark, Finland, Germany back within
+5% of 2019 waits by 2024 Q4
+53 / 63 / 96regions recovered / partial / not on waits: the gauge that tells
+regions apart
+
+=== SLIDE 8 ===
+Q3 · EFFICIENCY
+Q3 Efficiency: within each income group, more spending is only weakly associated
+with better waits and readmissions.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 8/12
++0.58 SD per log-USD (95% CI -0.039 to
+1.199; 32 countries).
+Best for their spend: New Zealand, Finland,
+Sweden. Worst: France, Italy, Brazil.
+Judged between countries: regional spend
+barely differs within a country (CV 3.6%).
+Spend was not associated with recovery.
+Nominal USD, not PPP.
+
+=== SLIDE 9 ===
+SDG 12 · IMPACT (ESTIMATE)
+Matching the best regions in its own country releases about 5% of a typical region's
+bed-days, mostly via length of stay.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 9/12
+296k bed-daysa year for GBR-R10 (range 67k–333k) ≈1,012 bedsworth of capacity at 80% occupancy
+44k patientsmore admissions a year if the capacity is
+reused
+£102mcapacity value at £346 NHS marginal
+bed-day (£23m–£115m)
+11k–37k tCO2ea year, only if ≈1,012 beds were taken out of use: three published per-bed-day footprints (cited)
+84% from length of stay; no case-mix data. Against the national average: 1.2%.
+
+=== SLIDE 10 ===
+HONEST NULLS
+What does not explain it: nothing we measured predicts recovery, and machine
+learning added nothing.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 10/12
+0 of 32 tested associations survive multiple-testing correction: pre-pandemic load, spend, vacancies and burnout, within and between
+countries (income-adjusted).
+A tempting story failed: burnout and ED both hit their worst in 2022, but countries whose burnout rose more saw smaller ED falls. Calendar
+coincidence.
+An apparent burnout-strain link (+0.36 SD) was circular: it vanished once vacancy, a strain component, was removed (−0.03).
+Gradient boosting never beat a linear model under country-grouped cross-validation; recovery was unpredictable for both (out-of-fold R²
+below 0). So the product uses no ML model.
+Board implication: there is no measured early-warning signal for recovery here. Monitor the gauges directly, against national peers.
+
+=== SLIDE 11 ===
+RECOMMENDATIONS FOR THE BOARD
+Act where you own the gap. Coordinate where you share it.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 11/12
+1 Benchmark every gauge against national peers before funding a programme Immediate
+2 Length-of-stay target vs the best regions in your country, after a case-mix review Reversible
+3 Readmission target where your gap is beyond noise Reversible
+4 Coordinate nationally on ED and waits; regional action only where beyond noise Medium term
+5 Before buying capacity, release your own; require outcome evidence for spend Procurement
+6 Collect admissions, case mix, occupancy, cost per bed-day, waste and energy data Long term
+
+=== SLIDE 12 ===
+METHOD, LIMITS, REPRODUCIBILITY
+Why you can trust these numbers, and where they stop.
+Synthetic data: simulated for the Health Track scenario. Not real health system performance.  All results in this scenario; associations, not causes. Team Snickers · 12/12
+Every number regenerates from raw data with one command; 33 automated tests, including chart footers and app pages.
+Two independent methodological reviews (40 findings). They caught a one-sided test, a circular driver and a cherry-picked example; all fixed.
+Data: synthetic. Supply, waste and emissions are proxies; occupancy and case mix are assumptions; crude rates never ranked across countries.
+Fragile: exact strain ranks (weights), the size of the readmission share (weighting), and bed-days (benchmark choice, about 4×).
+Robust: ED not recovered anywhere; ~86% of ED, waits and ICU differences national; readmissions the most regional gauge.
+App: <Streamlit app URL>  ·  Code and data: public GitHub repository (see README)

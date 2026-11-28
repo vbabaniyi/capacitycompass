@@ -1,0 +1,51 @@
+# Per-bed-day environmental factors used in the SDG 12 impact estimate (brief s6: cite real published sources;
+# never invent a factor; show low/central/high). Verification status recorded for each value (2026-11-28).
+carbon_kgco2e_per_bed_day:
+  low:
+    value: 37.9
+    source: "Exploring the carbon impact of virtual wards in a large acute hospital. BMJ Innovations (2025). doi:10.1136/bmjinnov-2024-001347"
+    setting: "Large acute hospital trust, NHS (England); May 2022 - May 2023; Greener Care at Home toolkit"
+    verified_from: "BMJ Group press release 18/06/2025 (https://bmjgroup.com/virtual-ward-bed-uses-4-times-less-carbon-than-traditional-inpatient-bed/); paper itself not read"
+  central:
+    value: 45
+    source: "Prasad PA, Joshi D, Lighter J, et al. Environmental footprint of regular and intensive inpatient care in a large US hospital. Int J Life Cycle Assess (2022). doi:10.1007/s11367-021-01998-8"
+    setting: "49-bed acute inpatient unit, tertiary private hospital, Brooklyn NY, USA; FY2017; hybrid environmental LCA (consumables, building energy incl. HVAC and water pumping, capital equipment, food, staff travel)"
+    verified_from: "Paper text (open-access PDF), abstract: '45 kg CO2-e per hospitalization day'"
+  high:
+    value: 125
+    source: "Tennison I, et al. Health care's response to climate change: a carbon footprint assessment of the NHS in England. Lancet Planet Health 2021;5:e84-92; as cited in Desmond S, et al. Aust Health Rev 2023;47:634-640 (doi:10.1071/AH23129)"
+    setting: "Whole-NHS footprint per occupied bed-day: attributes ALL system emissions (incl. supply chain, primary care) to bed-days, so an upper bound, not a ward-level marginal factor"
+    verified_from: "Desmond et al. 2023 article text: '... compared to 125 kgCO2-e in the NHS'; Tennison 2021 not read directly"
+solid_waste_kg_per_bed_day:
+  central:
+    value: 5.5
+    source: "Prasad et al. 2022 (as above)"
+    verified_from: "Paper abstract: '5.5 kg of solid waste ... per hospitalization day'"
+hazardous_waste_kg_per_bed_per_day:
+  low:
+    value: 0.2
+    source: "WHO fact sheet 'Health-care waste', 24 October 2024 (https://www.who.int/news-room/fact-sheets/detail/health-care-waste)"
+    note: "Low-income country average; WHO notes poor segregation makes the real hazardous quantity higher. Per hospital bed per day (not per occupied bed-day)."
+  high:
+    value: 0.5
+    source: "WHO fact sheet 'Health-care waste', 24 October 2024"
+    note: "High-income countries 'up to 0.5 kg'. Per hospital bed per day."
+not_estimated:
+  water: "No primary source could be read (HSE Ireland benchmark 404; MDPI review 403). Brief: if no source, bed-days only."
+  energy: "No separately verified per-bed-day energy factor."
+assumptions_not_sourced:
+  general_bed_occupancy: {low: 0.70, central: 0.80, high: 0.90, note: "Not in the dataset and not sourced: an explicit scenario assumption"}
+cost_per_bed_day:
+  united_kingdom:
+    value: 346
+    currency: GBP
+    basis: "Average cost of an excess bed day (days beyond the trim point), NHS reference costs 2017/18; close to a marginal cost"
+    source: "HFMA, 'NHS in numbers: service costs', 29 May 2019 (https://hfma.org.uk/articles/nhs-numbers-service-costs)"
+    verified_from: "Page read: 'Days beyond this trim point then cost an average of £346 per day' (2017/18 reference costs)"
+  united_states:
+    value: 3297.26
+    currency: USD
+    basis: "Hospital expenses per adjusted inpatient day, 2024, AHA Annual Survey; full average incl. outpatient adjustment (upper bound on marginal saving)"
+    source: "KFF State Health Facts, 'Hospital Expenses per Adjusted Inpatient Day' (https://www.kff.org/health-costs/state-indicator/expenses-per-inpatient-day/)"
+    verified_from: "Page read: United States 2024 = 3297.26"
+  other_countries: "No cited factor for these settings: spend not estimated (bed-days only)"

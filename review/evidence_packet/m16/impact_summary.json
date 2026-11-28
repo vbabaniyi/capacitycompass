@@ -1,0 +1,128 @@
+{
+  "method": "Bed-days from readmission and LOS gaps vs national peers (pooled best-quartile benchmark, shrinkage-adjusted); combined without double counting",
+  "all_212_regions": {
+    "share_of_occupied_bed_days_pct": {
+      "p10": 0.33,
+      "median": 4.95,
+      "p90": 12.14
+    },
+    "bed_days_per_100k": {
+      "p10": 219.5,
+      "median": 3515.17,
+      "p90": 11939.15
+    },
+    "readm_gap_pts": {
+      "p10": 0.0,
+      "median": 0.89,
+      "p90": 2.54
+    },
+    "los_gap_days": {
+      "p10": 0.0,
+      "median": 0.25,
+      "p90": 0.86
+    }
+  },
+  "share_of_bed_days_from_los_lever": 0.836,
+  "share_of_bed_days_from_readm_lever": 0.164,
+  "sensitivity_median_share_pct": {
+    "best_quartile|occ=low": 4.95,
+    "best_quartile|occ=central": 4.95,
+    "best_quartile|occ=high": 4.95,
+    "median|occ=low": 1.22,
+    "median|occ=central": 1.22,
+    "median|occ=high": 1.22
+  },
+  "share_by_regions_per_country": {
+    "4": 0.0632,
+    "8": 0.0533,
+    "12": 0.0599
+  },
+  "reliability_shrinkage": {
+    "readm": 0.9232,
+    "los": 0.9191
+  },
+  "shrinkage_effect_median_share_pct": {
+    "shrunk": 4.95,
+    "unshrunk": 5.38
+  },
+  "uk_median_example": {
+    "system_code": "GBR-R10",
+    "readm": 12.57,
+    "readm_bench": 12.09,
+    "readm_gap_pts": 0.49,
+    "los": 7.1,
+    "los_bench": 6.72,
+    "share_of_occupied_bed_days_pct": 5.8,
+    "bed_days_central": 295590,
+    "bed_days_readm": 23477,
+    "bed_days_los": 272113,
+    "bed_days_low_case": 66740,
+    "bed_days_high_case": 332539,
+    "beds_equiv_freed": 1012.3,
+    "readmissions_avoided": 3491,
+    "extra_admissions_if_refilled": 43960,
+    "if_beds_closed_tco2e_low_central_high": [
+      11203,
+      13302,
+      36949
+    ],
+    "if_beds_closed_solid_waste_t": 1626,
+    "if_beds_closed_hazardous_waste_t": [
+      184.7,
+      184.7
+    ],
+    "cost_value": [
+      23092000,
+      102274112,
+      115058376
+    ],
+    "cost_currency_basis": {
+      "value": 346.0,
+      "currency": "GBP",
+      "basis": "marginal (excess bed day), NHS reference costs 2017/18 prices"
+    }
+  },
+  "uk_largest_example": {
+    "system_code": "GBR-R11",
+    "readm": 12.39,
+    "readm_bench": 12.09,
+    "readm_gap_pts": 0.3,
+    "los": 7.64,
+    "los_bench": 6.72,
+    "share_of_occupied_bed_days_pct": 12.29,
+    "bed_days_central": 392973,
+    "bed_days_readm": 8490,
+    "bed_days_los": 384483,
+    "bed_days_low_case": 236547,
+    "bed_days_high_case": 442094,
+    "beds_equiv_freed": 1345.8,
+    "readmissions_avoided": 1263,
+    "extra_admissions_if_refilled": 58443,
+    "if_beds_closed_tco2e_low_central_high": [
+      14894,
+      17684,
+      49122
+    ],
+    "if_beds_closed_solid_waste_t": 2161,
+    "if_beds_closed_hazardous_waste_t": [
+      245.6,
+      245.6
+    ],
+    "cost_value": [
+      81845246,
+      135968506,
+      152964569
+    ],
+    "cost_currency_basis": {
+      "value": 346.0,
+      "currency": "GBP",
+      "basis": "marginal (excess bed day), NHS reference costs 2017/18 prices"
+    }
+  },
+  "factors_note": "Carbon factors are three published settings (English trust 2022-23; US acute unit FY2017; whole-NHS average), not a probability range. They are average footprints and apply only if the released capacity is taken out of use.",
+  "cost_note": "Cited cost per bed-day only for UK (GBP 346, marginal, 2017/18) and US (USD 3,297, full average, 2024); not estimated elsewhere.",
+  "not_estimated": {
+    "water": "No primary source could be read (HSE Ireland benchmark 404; MDPI review 403). Brief: if no source, bed-days only.",
+    "energy": "No separately verified per-bed-day energy factor."
+  }
+}

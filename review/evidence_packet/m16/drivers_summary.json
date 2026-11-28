@@ -1,0 +1,48 @@
+{
+  "associations_surviving_fdr": [],
+  "n_tests": 33,
+  "complexity_dividend": {
+    "strain": {
+      "linear": {
+        "oof_r2": 0.327,
+        "fold_r2_mean": 0.254,
+        "fold_r2_sd": 0.426
+      },
+      "gbm": {
+        "oof_r2": -0.008,
+        "fold_r2_mean": -0.249,
+        "fold_r2_sd": 0.897
+      },
+      "gbm_minus_linear_oof_r2": -0.335,
+      "gbm_adds_value": false
+    },
+    "lost_ground_recovered": {
+      "linear": {
+        "oof_r2": -0.482,
+        "fold_r2_mean": -1.122,
+        "fold_r2_sd": 0.545
+      },
+      "gbm": {
+        "oof_r2": -0.345,
+        "fold_r2_mean": -1.002,
+        "fold_r2_sd": 0.606
+      },
+      "gbm_minus_linear_oof_r2": 0.137,
+      "gbm_adds_value": false
+    },
+    "efficiency_resid": {
+      "linear": {
+        "oof_r2": 0.166,
+        "fold_r2_mean": -0.327,
+        "fold_r2_sd": 0.746
+      },
+      "gbm": {
+        "oof_r2": 0.244,
+        "fold_r2_mean": -0.191,
+        "fold_r2_sd": 0.723
+      },
+      "gbm_minus_linear_oof_r2": 0.078,
+      "gbm_adds_value": false
+    }
+  }
+}

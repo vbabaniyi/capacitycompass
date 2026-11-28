@@ -1,0 +1,112 @@
+{
+ "ed_4hr_pct": {
+  "scale": "raw",
+  "level_2024": {
+   "sd_country": 7.3265,
+   "sd_region_within": 2.8361,
+   "sd_quarter_noise": 2.449,
+   "regional_share": 0.13,
+   "ci95": [
+    0.078,
+    0.219
+   ]
+  },
+  "gap_vs_2018_19": {
+   "sd_country": 2.2294,
+   "sd_region_within": 0.3151,
+   "regional_share": 0.02,
+   "ci95": [
+    0.0,
+    0.121
+   ]
+  }
+ },
+ "elective_wait_weeks": {
+  "scale": "log",
+  "level_2024": {
+   "sd_country": 0.2598,
+   "sd_region_within": 0.1029,
+   "sd_quarter_noise": 0.0852,
+   "regional_share": 0.136,
+   "ci95": [
+    0.095,
+    0.209
+   ]
+  },
+  "gap_vs_2018_19": {
+   "sd_country": 0.1742,
+   "sd_region_within": 0.0,
+   "regional_share": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "icu_occupancy_pct": {
+  "scale": "raw",
+  "level_2024": {
+   "sd_country": 6.0278,
+   "sd_region_within": 2.4068,
+   "sd_quarter_noise": 3.1072,
+   "regional_share": 0.138,
+   "ci95": [
+    0.078,
+    0.26
+   ]
+  },
+  "gap_vs_2018_19": {
+   "sd_country": 0.0,
+   "sd_region_within": 0.6742,
+   "regional_share": 1.0,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "readmission_30d_pct": {
+  "scale": "raw",
+  "level_2024": {
+   "sd_country": 0.4716,
+   "sd_region_within": 1.4582,
+   "sd_quarter_noise": 1.159,
+   "regional_share": 0.905,
+   "ci95": [
+    0.807,
+    1.0
+   ]
+  },
+  "gap_vs_2018_19": {
+   "sd_country": 0.0,
+   "sd_region_within": 0.1521,
+   "regional_share": 1.0,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "avg_length_of_stay_days": {
+  "scale": "log",
+  "level_2024": {
+   "sd_country": 0.3465,
+   "sd_region_within": 0.0612,
+   "sd_quarter_noise": 0.0514,
+   "regional_share": 0.03,
+   "ci95": [
+    0.017,
+    0.079
+   ]
+  },
+  "gap_vs_2018_19": {
+   "sd_country": 0.0,
+   "sd_region_within": 0.0,
+   "regional_share": null,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}
