@@ -254,6 +254,33 @@ def fdr_all(res):
     return {"n_tests": len(ps), "survive_fdr_0.05": [(n, round(p, 4), round(qq, 4)) for (n, p), qq, rj in zip(ps, q, rej) if rj]}
 
 
+def flagship_robustness(pp) -> dict:
+    """Regional share of 2024-style LEVEL variance for 2022, 2023, 2024 (point estimates), and the effect of
+    population weighting isolated on raw (not noise-corrected) within-country shares (critic M12 #15)."""
+    out = {}
+    for yr in [2022, 2023, 2024]:
+        L = pp[pp.year == yr]
+        row = {}
+        for m, lg in [("ed_4hr_pct", 0), ("elective_wait_weeks", 1), ("icu_occupancy_pct", 0), ("readmission_30d_pct", 0), ("avg_length_of_stay_days", 1)]:
+            d = L[["country_id", "system_id"]].assign(v=np.log(L[m]) if lg else L[m])
+            c, r, e = _nested_components(d, "v")
+            row[m] = round(r / (c + r), 3)
+        out[str(yr)] = row
+    L = pp[pp.year == 2024]
+    rm = L.groupby(["country_id", "system_id"]).agg(ed=("ed_4hr_pct", "mean"), readm=("readmission_30d_pct", "mean"),
+                                                    waits=("elective_wait_weeks", "mean"), icu=("icu_occupancy_pct", "mean"),
+                                                    los=("avg_length_of_stay_days", "mean"), w=("population_thousands", "first")).reset_index()
+    iso = {}
+    for m in ["ed", "readm", "waits", "icu", "los"]:
+        x = np.log(rm[m]) if m in ("waits", "los") else rm[m]
+        for lab, w in [("unweighted", np.ones(len(rm))), ("population_weighted", rm.w.to_numpy())]:
+            gm = np.average(x, weights=w)
+            cm = pd.Series(x).groupby(rm.country_id).transform(lambda s_: np.average(s_, weights=w[s_.index]))
+            iso.setdefault(m, {})[lab] = round(float(np.average((x - cm) ** 2, weights=w) / np.average((x - gm) ** 2, weights=w)), 3)
+    out["raw_within_share_2024_weighting_isolated"] = iso
+    return out
+
+
 def run():
     pp, ww = performance_panel(), workforce_panel()
     r = region_table(pp, ww)
@@ -267,6 +294,9 @@ def run():
 def main():
     res = run()
     (ARTIFACTS / "strategy_checks.json").write_text(json.dumps(res, indent=2, default=str))
+    # artifacts that reports and the app read directly (previously produced ad hoc; now part of the pipeline)
+    (ARTIFACTS / "variance_components.json").write_text(json.dumps(res["variance_components"], indent=1, default=str))
+    (ARTIFACTS / "flagship_robustness.json").write_text(json.dumps(flagship_robustness(performance_panel()), indent=1, default=str))
     print(json.dumps({k: res[k] for k in ["los_readmission", "workforce_between", "fdr_all"]}, indent=1, default=str))
 
 

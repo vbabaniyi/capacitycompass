@@ -20,11 +20,6 @@
   "readmission_30d_pct": 0.905,
   "avg_length_of_stay_days": 0.03
  },
- "pop_weighted_raw_within_share_2024 (no noise correction)": {
-  "ed_4hr_pct": 0.242,
-  "readmission_30d_pct": 0.415,
-  "elective_wait_weeks": 0.174
- },
  "raw_within_share_2024_weighting_isolated": {
   "ed": {
    "unweighted": 0.132,

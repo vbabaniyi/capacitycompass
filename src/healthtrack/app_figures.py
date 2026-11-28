@@ -115,7 +115,7 @@ def recovery_distribution(board: pd.DataFrame, system_id: int | None = None, wid
         v = (board[f"{g}_recovered_share"] * 100).clip(-50, 150)
         fig.add_trace(go.Histogram(x=v, name=name, marker_color=col, opacity=0.75, xbins=dict(start=-50, end=150, size=10)))
     fig.add_vline(x=100, line=dict(color=INK2, dash="dot"))
-    fig.add_annotation(x=100, y=1, yref="paper", text="all lost ground recovered", showarrow=False, yanchor="bottom", font=dict(color=INK2))
+    fig.add_annotation(x=100, y=0.92, yref="paper", text="all lost ground<br>recovered", showarrow=False, xanchor="left", xshift=6, align="left", font=dict(color=INK2))
     if system_id is not None:
         r = board.set_index("system_id").loc[system_id]
         fig.add_vline(x=float(np.clip(r.ed_recovered_share * 100, -50, 150)), line=dict(color=BLUE, width=3))
@@ -125,4 +125,5 @@ def recovery_distribution(board: pd.DataFrame, system_id: int | None = None, wid
     fig.update_yaxes(title="Regions")
     return finish(fig, "No region's throughput is back; ED has recovered about 40% of its lost ground",
                   "Per region: (worst phase − 2024) ÷ (worst phase − 2018–19 baseline); ED and elective waits",
-                  note="Worst phase = the worse of the Acute and Recovery phase means. Lines mark the selected region.", height=420, width=width)
+                  note="Worst phase = the worse of the Acute and Recovery phase means." + (" Solid lines mark the selected region." if system_id is not None else ""),
+                  height=420, width=width)

@@ -21,7 +21,7 @@ def figure(reg: pd.DataFrame) -> str:
                          hovertemplate="%{y}: %{x:.1f}% of occupied bed-days (readmissions)<extra></extra>"))
     fig.update_layout(barmode="stack", bargap=0.25)
     fig.update_xaxes(title="Bed-days releasable, % of occupied bed-days (mean of the country's regions)", ticksuffix="%")
-    finish(fig, "Matching the best regions in its own country would release about 5% of a typical region's bed-days, mostly through length of stay",
+    finish(fig, "Matching its country's best regions releases about 5% of a typical region's bed-days",
            "ESTIMATE per region, averaged by country; 2023–24; benchmark = country mean + pooled 25th-percentile offset; shrinkage-adjusted",
            note="Length of stay supplies 84% of releasable bed-days; no case-mix data, so part of a length-of-stay gap may be case mix. Against the country mean "
                 "instead of the best-quartile benchmark the typical share is about 1.2%. The share does not depend on occupancy. Released bed-days are capacity.",

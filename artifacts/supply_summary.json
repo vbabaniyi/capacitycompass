@@ -1,0 +1,42 @@
+{
+ "icu_over_90_at_peak_regions": 43,
+ "icu_over_85_at_peak_regions": 114,
+ "icu_over_85_at_peak_by_income": {
+  "High income": 92,
+  "Upper middle income": 9,
+  "Lower middle income": 9,
+  "Low income": 4
+ },
+ "icu_over_85_2024_regions": 1,
+ "icu_headroom_2024_mean_pts": 28.2,
+ "beds_2018_2024": [
+  3.86,
+  3.64
+ ],
+ "beds_by_income_2024": {
+  "High income": 4.36,
+  "Low income": 0.63,
+  "Lower middle income": 1.08,
+  "Upper middle income": 2.33
+ },
+ "vacancy_over_15_in_2022": 31,
+ "vacancy_over_15_2022_by_country": {
+  "United Kingdom": 9,
+  "China": 4,
+  "Malawi": 3,
+  "Mexico": 2,
+  "India": 2
+ },
+ "vacancy_over_15_in_2024": 4,
+ "staff_per_1000_by_income_2024": {
+  "High income": 15.5,
+  "Low income": 1.2,
+  "Lower middle income": 2.1,
+  "Upper middle income": 6.1
+ },
+ "vacancy_2018_2022_2024": [
+  6.77,
+  11.07,
+  7.99
+ ]
+}

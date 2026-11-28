@@ -18,6 +18,7 @@ STEPS = [
     ("drivers", "Mission 6: drivers"),
     ("impact", "Mission 10: SDG 12 impact"),
     ("report_impact", "Mission 10: report + chart"),
+    ("supply", "Mission 13: supply availability figures"),
     ("board", "Mission 14: per-region board table"),
     ("figures", "Mission 13: signature and model charts"),
 ]
