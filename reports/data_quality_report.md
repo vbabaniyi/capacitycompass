@@ -72,4 +72,14 @@ quarters), and all French regions roughly tripled their waits (e.g. 12.1 → 45.
 | Causal claims | No (brief RULE) |
 
 ## Transformation ledger
-No transformations yet; raw data unchanged. Derived tables will be written to `data/processed/` from Mission 4 and logged here.
+Raw data unchanged (read-only, hashes in manifest). Built by `python -m healthtrack.prep`; tested in `tests/test_prep.py`.
+
+| Step | Output | Transformation | Rows |
+|---|---|---|---|
+| T1 | `panel.parquet` | Performance joined to health_system (minus its country_id), country (via fact country_id), date; all many-to-one | 5,936 |
+| T2 | `panel.parquet` | `wf_*` = same-year survey (Q4 fieldwork; measured after Q1-Q3); `wf_prev_*` = previous-year survey (null for 2018, 848 rows) | 5,936 |
+| T3 | `panel.parquet` | `period` = baseline (2018-19) / latest (2024) / other; `total_beds` = beds_per_1000 × population_thousands | 5,936 |
+| T4 | `workforce.parquet` | Workforce joined to dimensions | 1,484 |
+| T5 | `regions.parquet` | Per-region means for base (2018-19), acute, recovery, post phases and 2024; workforce base, peak (2021-22), 2024 | 212 |
+
+No values imputed, winsorised or removed.
