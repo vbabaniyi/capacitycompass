@@ -1,0 +1,12 @@
+[project]
+name = "healthtrack"
+version = "0.1.0"
+description = "Health Track (SDG 12): capacity strain, recovery and efficiency for regional health authorities"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

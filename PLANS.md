@@ -1,0 +1,41 @@
+# Mission tracker
+
+Deadline: 2026-11-29 ~04:30 local. Start: 2026-11-28 ~04:30. Hour plan from brief §10.
+Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
+
+| # | Mission | Applies | Status | Acceptance criteria (evidence required) |
+|---|---|---|---|---|
+| 0 | Competition intelligence & environment | Yes | DONE | `reports/competition_brief.md` with VERIFIED/ASSUMED; raw data read-only + hashes; venv, git, config |
+| 1 | Dataset intelligence & paradigm selection | Yes | DONE | `artifacts/dataset_manifest.json` + `reports/dataset_intelligence.md`; paradigm = descriptive/diagnostic + composite indices + rule classification; keys and join cardinalities checked by code |
+| 2 | Data forensics & quality | Yes | DONE | `reports/data_quality_report.md` from executed checks: nulls, duplicates, ranges, join integrity, panel completeness, simulation artefacts |
+| 3 | Research question discovery (★ lock story) | Yes | TODO | `reports/research_strategy.md`: ≥10 candidates scored, flagship thesis tying Q1-Q3; differentiation matrix; scientific-critic review |
+| 4 | Harmonisation & analytical prep | Yes | TODO | `data/processed/panel.parquet` (region×quarter with workforce aligned), tests for joins |
+| 5 | Discovery EDA + ★ 14 required analyses | Yes | TODO | `reports/required_analyses.md`: all 14 items, each a number + footer chart in `reports/figures/` |
+| 6 | Statistical investigation (drivers) | Yes | TODO | Associations with CIs (bootstrap/cluster-robust), within- vs between-region decomposition |
+| 7 | Predictive baselines | Partial | TODO | Only if a drivers model is attempted: baseline vs model on grouped CV |
+| 8 | ML benchmarking | N/A (brief) | N/A | Brief §10: "extended ML benchmarking" skip. Optional drivers GBM vs linear only |
+| 9 | Feature ablation | N/A (brief) | N/A | Brief §10: "extensive feature ablation" skip |
+| 10 | Uncertainty & decision intelligence (★ SDG12 impact) | Yes | TODO | Bed-days released, readmissions above benchmark, low/central/high environmental ranges with cited factors |
+| 11 | Differentiators (★ strain, recovery, efficiency) | Yes | TODO | Saved models in `artifacts/`; strain weight-robustness (rank stability); recovery classes; efficiency frontier |
+| 12 | Robustness & responsible AI | Yes | TODO | Sensitivity of rankings to benchmarks/weights; crude-rate guards; scientific-critic review |
+| 13 | Visualisation & storytelling | Yes | TODO | Signature board view; every figure has footer (tested) |
+| 14 | Streamlit app (★) | Yes | TODO | Overview, region explorer, strain/recovery/efficiency, impact; runs locally headless |
+| 15 | Integration & deployment (★) | Yes | TODO | App smoke test passes; deploy instructions; public URL needs user's GitHub/Streamlit account |
+| 16 | Adversarial review (★) | Yes | TODO | Evidence packet; scientific-critic review; resolution ledger |
+| 17 | Presentation (★) | Yes | TODO | 12-slide PDF, script 8-9 min, judges' Q&A sheet |
+| 18 | Final improvements | Yes | TODO | Improvement register |
+| 19 | Submission verification (★) | Yes | TODO | Fresh-clone pipeline + tests pass; README; checklist |
+
+## Not applicable (with justification)
+- Causal inference designs, survival analysis: synthetic data, no identification; brief §10 says skip.
+- Extended ML benchmarking (M8) and extensive feature ablation (M9): brief §10 says skip.
+
+## User-only actions
+- Create public GitHub repo and push; deploy on Streamlit Community Cloud; record demo video (< 10 MB).
+
+## Carry-forward findings from Missions 1-2 (shape Mission 3)
+- Region effects within country are persistent (split-half r 0.83-0.94): within-country rankings are signal.
+- ICU/ED shock size does not vary by region beyond noise; only elective waits do. Q2 must account for this.
+- ED trough is 2022 Q3 (Recovery phase), not Acute; ED improved in 2020 Q2. Still -9 pts in 2024 Q4.
+- LOS and readmissions do not respond to the pandemic: structural efficiency metrics. Readmission is the most regional metric (49% of variance).
+- Beds, LOS, spend, staffing are ~97-98% country-level; within-country benchmarks are what a regional board can act on.

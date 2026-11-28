@@ -1,0 +1,976 @@
+{
+  "extremes": {
+    "beds_per_1000": {
+      "lowest_country": [
+        "Ethiopia",
+        0.27
+      ],
+      "highest_country": [
+        "Japan",
+        12.92
+      ],
+      "max_row": [
+        "JPN-R04",
+        "2018 Q2",
+        "14.6"
+      ]
+    },
+    "icu_occupancy_pct": {
+      "lowest_country": [
+        "Egypt",
+        57.37
+      ],
+      "highest_country": [
+        "Spain",
+        83.79
+      ],
+      "max_row": [
+        "GBR-R11",
+        "2021 Q1",
+        "94.2"
+      ]
+    },
+    "ed_4hr_pct": {
+      "lowest_country": [
+        "Rwanda",
+        55.02
+      ],
+      "highest_country": [
+        "Finland",
+        84.48
+      ],
+      "max_row": [
+        "CAN-R03",
+        "2020 Q2",
+        "92.6"
+      ]
+    },
+    "elective_wait_weeks": {
+      "lowest_country": [
+        "New Zealand",
+        6.99
+      ],
+      "highest_country": [
+        "South Africa",
+        20.02
+      ],
+      "max_row": [
+        "FRA-R05",
+        "2021 Q1",
+        "45.2"
+      ]
+    },
+    "excess_mortality_per_100k": {
+      "lowest_country": [
+        "New Zealand",
+        1.76
+      ],
+      "highest_country": [
+        "Italy",
+        19.82
+      ],
+      "max_row": [
+        "MEX-R01",
+        "2021 Q1",
+        "100.1"
+      ]
+    },
+    "mortality_per_1000": {
+      "lowest_country": [
+        "Egypt",
+        5.78
+      ],
+      "highest_country": [
+        "Nigeria",
+        12.95
+      ],
+      "max_row": [
+        "NGA-R04",
+        "2020 Q2",
+        "14.64"
+      ]
+    },
+    "readmission_30d_pct": {
+      "lowest_country": [
+        "South Africa",
+        11.33
+      ],
+      "highest_country": [
+        "China",
+        15.46
+      ],
+      "max_row": [
+        "ITA-R07",
+        "2020 Q2",
+        "21.2"
+      ]
+    },
+    "avg_length_of_stay_days": {
+      "lowest_country": [
+        "Egypt",
+        3.99
+      ],
+      "highest_country": [
+        "South Korea",
+        17.85
+      ],
+      "max_row": [
+        "KOR-R02",
+        "2023 Q1",
+        "21.7"
+      ]
+    },
+    "cardiovascular_prevalence_pct": {
+      "lowest_country": [
+        "Malawi",
+        2.3
+      ],
+      "highest_country": [
+        "Finland",
+        13.36
+      ],
+      "max_row": [
+        "FIN-R04",
+        "2024 Q3",
+        "14.45"
+      ]
+    },
+    "diabetes_prevalence_pct": {
+      "lowest_country": [
+        "Uganda",
+        1.59
+      ],
+      "highest_country": [
+        "Egypt",
+        21.1
+      ],
+      "max_row": [
+        "EGY-R04",
+        "2024 Q2",
+        "21.77"
+      ]
+    },
+    "cancer_incidence_per_100k": {
+      "lowest_country": [
+        "Uganda",
+        50.25
+      ],
+      "highest_country": [
+        "Japan",
+        841.85
+      ],
+      "max_row": [
+        "JPN-R03",
+        "2022 Q4",
+        "895.7"
+      ]
+    },
+    "respiratory_illness_pct": {
+      "lowest_country": [
+        "Egypt",
+        5.36
+      ],
+      "highest_country": [
+        "South Korea",
+        11.17
+      ],
+      "max_row": [
+        "KOR-R08",
+        "2020 Q4",
+        "14.69"
+      ]
+    },
+    "health_spend_per_capita_usd": {
+      "lowest_country": [
+        "Ethiopia",
+        26.86
+      ],
+      "highest_country": [
+        "United States",
+        11615.23
+      ],
+      "max_row": [
+        "USA-R10",
+        "2024 Q4",
+        "13988"
+      ]
+    },
+    "doctors_per_1000": {
+      "lowest_country": [
+        "Malawi",
+        0.05
+      ],
+      "highest_country": [
+        "Austria",
+        5.41
+      ]
+    },
+    "nurses_per_1000": {
+      "lowest_country": [
+        "Malawi",
+        0.63
+      ],
+      "highest_country": [
+        "Norway",
+        18.6
+      ]
+    },
+    "vacancy_rate_pct": {
+      "lowest_country": [
+        "Denmark",
+        6.2
+      ],
+      "highest_country": [
+        "China",
+        13.76
+      ]
+    },
+    "burnout_index": {
+      "lowest_country": [
+        "South Korea",
+        60.06
+      ],
+      "highest_country": [
+        "Sweden",
+        70.11
+      ]
+    },
+    "international_recruit_pct": {
+      "lowest_country": [
+        "South Korea",
+        0.46
+      ],
+      "highest_country": [
+        "New Zealand",
+        43.23
+      ]
+    }
+  },
+  "peer_outliers_k5": {
+    "beds_per_1000": {
+      "raw": {
+        "n_flagged": 175,
+        "max_abs_z": 15.19,
+        "max_row": [
+          "KOR-R03",
+          "2020 Q3"
+        ]
+      },
+      "log": {
+        "n_flagged": 0,
+        "max_abs_z": 4.13,
+        "max_row": [
+          "DEU-R05",
+          "2024 Q2"
+        ]
+      },
+      "noise_scale": "log",
+      "n_flagged_on_noise_scale": 0
+    },
+    "icu_occupancy_pct": {
+      "raw": {
+        "n_flagged": 0,
+        "max_abs_z": 4.68,
+        "max_row": [
+          "ITA-R01",
+          "2019 Q1"
+        ]
+      },
+      "log": {
+        "n_flagged": 3,
+        "max_abs_z": 5.42,
+        "max_row": [
+          "EGY-R02",
+          "2022 Q1"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 0
+    },
+    "ed_4hr_pct": {
+      "raw": {
+        "n_flagged": 0,
+        "max_abs_z": 4.24,
+        "max_row": [
+          "ITA-R04",
+          "2022 Q1"
+        ]
+      },
+      "log": {
+        "n_flagged": 6,
+        "max_abs_z": 6.07,
+        "max_row": [
+          "AUT-R04",
+          "2021 Q4"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 0
+    },
+    "elective_wait_weeks": {
+      "raw": {
+        "n_flagged": 12,
+        "max_abs_z": 11.05,
+        "max_row": [
+          "FRA-R05",
+          "2021 Q1"
+        ]
+      },
+      "log": {
+        "n_flagged": 0,
+        "max_abs_z": 4.04,
+        "max_row": [
+          "FIN-R04",
+          "2021 Q3"
+        ]
+      },
+      "noise_scale": "log",
+      "n_flagged_on_noise_scale": 0
+    },
+    "excess_mortality_per_100k": {
+      "raw": {
+        "n_flagged": 0,
+        "max_abs_z": 4.08,
+        "max_row": [
+          "FRA-R04",
+          "2018 Q3"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 0
+    },
+    "mortality_per_1000": {
+      "raw": {
+        "n_flagged": 0,
+        "max_abs_z": 3.78,
+        "max_row": [
+          "CAN-R07",
+          "2020 Q1"
+        ]
+      },
+      "log": {
+        "n_flagged": 0,
+        "max_abs_z": 4.25,
+        "max_row": [
+          "MWI-R02",
+          "2023 Q2"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 0
+    },
+    "readmission_30d_pct": {
+      "raw": {
+        "n_flagged": 0,
+        "max_abs_z": 4.19,
+        "max_row": [
+          "ITA-R05",
+          "2024 Q4"
+        ]
+      },
+      "log": {
+        "n_flagged": 0,
+        "max_abs_z": 4.01,
+        "max_row": [
+          "IRL-R06",
+          "2018 Q4"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 0
+    },
+    "avg_length_of_stay_days": {
+      "raw": {
+        "n_flagged": 25,
+        "max_abs_z": 8.26,
+        "max_row": [
+          "KOR-R05",
+          "2021 Q4"
+        ]
+      },
+      "log": {
+        "n_flagged": 0,
+        "max_abs_z": 4.1,
+        "max_row": [
+          "ZAF-R03",
+          "2024 Q4"
+        ]
+      },
+      "noise_scale": "log",
+      "n_flagged_on_noise_scale": 0
+    },
+    "cardiovascular_prevalence_pct": {
+      "raw": {
+        "n_flagged": 1,
+        "max_abs_z": 5.18,
+        "max_row": [
+          "SWE-R04",
+          "2023 Q3"
+        ]
+      },
+      "log": {
+        "n_flagged": 3,
+        "max_abs_z": 5.15,
+        "max_row": [
+          "UGA-R04",
+          "2018 Q3"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 1
+    },
+    "diabetes_prevalence_pct": {
+      "raw": {
+        "n_flagged": 0,
+        "max_abs_z": 4.27,
+        "max_row": [
+          "NOR-R05",
+          "2022 Q2"
+        ]
+      },
+      "log": {
+        "n_flagged": 10,
+        "max_abs_z": 6.19,
+        "max_row": [
+          "NOR-R05",
+          "2022 Q2"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 0
+    },
+    "cancer_incidence_per_100k": {
+      "raw": {
+        "n_flagged": 1,
+        "max_abs_z": 5.0,
+        "max_row": [
+          "JPN-R03",
+          "2018 Q3"
+        ]
+      },
+      "log": {
+        "n_flagged": 84,
+        "max_abs_z": 12.9,
+        "max_row": [
+          "UGA-R04",
+          "2022 Q1"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 1
+    },
+    "respiratory_illness_pct": {
+      "raw": {
+        "n_flagged": 0,
+        "max_abs_z": 3.84,
+        "max_row": [
+          "ESP-R05",
+          "2018 Q2"
+        ]
+      },
+      "log": {
+        "n_flagged": 0,
+        "max_abs_z": 4.64,
+        "max_row": [
+          "USA-R10",
+          "2018 Q3"
+        ]
+      },
+      "noise_scale": "raw",
+      "n_flagged_on_noise_scale": 0
+    },
+    "health_spend_per_capita_usd": {
+      "raw": {
+        "n_flagged": 89,
+        "max_abs_z": 11.46,
+        "max_row": [
+          "USA-R09",
+          "2022 Q2"
+        ]
+      },
+      "log": {
+        "n_flagged": 0,
+        "max_abs_z": 3.97,
+        "max_row": [
+          "CAN-R06",
+          "2022 Q3"
+        ]
+      },
+      "noise_scale": "log",
+      "n_flagged_on_noise_scale": 0
+    }
+  },
+  "noise_and_persistence": {
+    "icu_occupancy_pct": {
+      "pre_quarterly_noise_sd": 2.95,
+      "region_effect_sd_within_country": 2.474,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.834,
+      "split_half_r_raw_region_level": 0.968
+    },
+    "ed_4hr_pct": {
+      "pre_quarterly_noise_sd": 1.721,
+      "region_effect_sd_within_country": 2.149,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.929,
+      "split_half_r_raw_region_level": 0.946
+    },
+    "elective_wait_weeks": {
+      "pre_quarterly_noise_sd": 0.819,
+      "region_effect_sd_within_country": 0.925,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.918,
+      "split_half_r_raw_region_level": 0.758
+    },
+    "readmission_30d_pct": {
+      "pre_quarterly_noise_sd": 1.089,
+      "region_effect_sd_within_country": 1.443,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.931,
+      "split_half_r_raw_region_level": 0.941
+    },
+    "avg_length_of_stay_days": {
+      "pre_quarterly_noise_sd": 0.361,
+      "region_effect_sd_within_country": 0.457,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.935,
+      "split_half_r_raw_region_level": 0.998
+    },
+    "beds_per_1000": {
+      "pre_quarterly_noise_sd": 0.103,
+      "region_effect_sd_within_country": 0.393,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.993,
+      "split_half_r_raw_region_level": 1.0
+    },
+    "health_spend_per_capita_usd": {
+      "pre_quarterly_noise_sd": 157.406,
+      "region_effect_sd_within_country": 181.151,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.962,
+      "split_half_r_raw_region_level": 1.0
+    },
+    "vacancy_rate_pct": {
+      "region_effect_sd_within_country": 1.285,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.559,
+      "split_half_r_raw_region_level": 0.768
+    },
+    "burnout_index": {
+      "region_effect_sd_within_country": 2.806,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.725,
+      "split_half_r_raw_region_level": 0.777
+    }
+  },
+  "shock_timing": {
+    "by_quarter": {
+      "2018 Q1": {
+        "icu_occupancy_pct": 71.66,
+        "ed_4hr_pct": 80.99,
+        "elective_wait_weeks": 9.03,
+        "respiratory_illness_pct": 8.85,
+        "excess_mortality_per_100k": -0.13,
+        "readmission_30d_pct": 13.18,
+        "avg_length_of_stay_days": 7.34,
+        "beds_per_1000": 3.87,
+        "health_spend_per_capita_usd": 4230.97
+      },
+      "2018 Q2": {
+        "icu_occupancy_pct": 72.12,
+        "ed_4hr_pct": 81.27,
+        "elective_wait_weeks": 8.98,
+        "respiratory_illness_pct": 8.81,
+        "excess_mortality_per_100k": -0.47,
+        "readmission_30d_pct": 13.38,
+        "avg_length_of_stay_days": 7.36,
+        "beds_per_1000": 3.86,
+        "health_spend_per_capita_usd": 4251.23
+      },
+      "2018 Q3": {
+        "icu_occupancy_pct": 71.96,
+        "ed_4hr_pct": 81.19,
+        "elective_wait_weeks": 9.02,
+        "respiratory_illness_pct": 8.89,
+        "excess_mortality_per_100k": -0.04,
+        "readmission_30d_pct": 13.17,
+        "avg_length_of_stay_days": 7.3,
+        "beds_per_1000": 3.86,
+        "health_spend_per_capita_usd": 4293.64
+      },
+      "2018 Q4": {
+        "icu_occupancy_pct": 71.96,
+        "ed_4hr_pct": 81.23,
+        "elective_wait_weeks": 9.06,
+        "respiratory_illness_pct": 8.82,
+        "excess_mortality_per_100k": -0.33,
+        "readmission_30d_pct": 13.45,
+        "avg_length_of_stay_days": 7.3,
+        "beds_per_1000": 3.85,
+        "health_spend_per_capita_usd": 4336.22
+      },
+      "2019 Q1": {
+        "icu_occupancy_pct": 72.14,
+        "ed_4hr_pct": 81.19,
+        "elective_wait_weeks": 9.03,
+        "respiratory_illness_pct": 8.83,
+        "excess_mortality_per_100k": -0.08,
+        "readmission_30d_pct": 13.28,
+        "avg_length_of_stay_days": 7.31,
+        "beds_per_1000": 3.84,
+        "health_spend_per_capita_usd": 4370.94
+      },
+      "2019 Q2": {
+        "icu_occupancy_pct": 71.81,
+        "ed_4hr_pct": 81.05,
+        "elective_wait_weeks": 8.97,
+        "respiratory_illness_pct": 8.85,
+        "excess_mortality_per_100k": -0.28,
+        "readmission_30d_pct": 13.26,
+        "avg_length_of_stay_days": 7.33,
+        "beds_per_1000": 3.82,
+        "health_spend_per_capita_usd": 4408.27
+      },
+      "2019 Q3": {
+        "icu_occupancy_pct": 72.18,
+        "ed_4hr_pct": 81.24,
+        "elective_wait_weeks": 8.97,
+        "respiratory_illness_pct": 8.87,
+        "excess_mortality_per_100k": -0.16,
+        "readmission_30d_pct": 13.23,
+        "avg_length_of_stay_days": 7.34,
+        "beds_per_1000": 3.82,
+        "health_spend_per_capita_usd": 4451.21
+      },
+      "2019 Q4": {
+        "icu_occupancy_pct": 71.93,
+        "ed_4hr_pct": 81.27,
+        "elective_wait_weeks": 9.1,
+        "respiratory_illness_pct": 8.86,
+        "excess_mortality_per_100k": -0.35,
+        "readmission_30d_pct": 13.11,
+        "avg_length_of_stay_days": 7.29,
+        "beds_per_1000": 3.8,
+        "health_spend_per_capita_usd": 4489.15
+      },
+      "2020 Q1": {
+        "icu_occupancy_pct": 75.03,
+        "ed_4hr_pct": 80.41,
+        "elective_wait_weeks": 10.22,
+        "respiratory_illness_pct": 9.17,
+        "excess_mortality_per_100k": 2.52,
+        "readmission_30d_pct": 13.32,
+        "avg_length_of_stay_days": 7.34,
+        "beds_per_1000": 3.79,
+        "health_spend_per_capita_usd": 4528.37
+      },
+      "2020 Q2": {
+        "icu_occupancy_pct": 83.58,
+        "ed_4hr_pct": 83.5,
+        "elective_wait_weeks": 11.73,
+        "respiratory_illness_pct": 11.0,
+        "excess_mortality_per_100k": 30.54,
+        "readmission_30d_pct": 13.15,
+        "avg_length_of_stay_days": 7.34,
+        "beds_per_1000": 3.79,
+        "health_spend_per_capita_usd": 4569.63
+      },
+      "2020 Q3": {
+        "icu_occupancy_pct": 79.16,
+        "ed_4hr_pct": 81.35,
+        "elective_wait_weeks": 13.18,
+        "respiratory_illness_pct": 10.07,
+        "excess_mortality_per_100k": 9.85,
+        "readmission_30d_pct": 13.2,
+        "avg_length_of_stay_days": 7.4,
+        "beds_per_1000": 3.79,
+        "health_spend_per_capita_usd": 4607.39
+      },
+      "2020 Q4": {
+        "icu_occupancy_pct": 83.31,
+        "ed_4hr_pct": 77.83,
+        "elective_wait_weeks": 14.95,
+        "respiratory_illness_pct": 10.91,
+        "excess_mortality_per_100k": 26.59,
+        "readmission_30d_pct": 13.17,
+        "avg_length_of_stay_days": 7.33,
+        "beds_per_1000": 3.78,
+        "health_spend_per_capita_usd": 4642.52
+      },
+      "2021 Q1": {
+        "icu_occupancy_pct": 84.36,
+        "ed_4hr_pct": 76.94,
+        "elective_wait_weeks": 17.11,
+        "respiratory_illness_pct": 11.2,
+        "excess_mortality_per_100k": 31.71,
+        "readmission_30d_pct": 13.16,
+        "avg_length_of_stay_days": 7.34,
+        "beds_per_1000": 3.75,
+        "health_spend_per_capita_usd": 4680.28
+      },
+      "2021 Q2": {
+        "icu_occupancy_pct": 79.86,
+        "ed_4hr_pct": 74.44,
+        "elective_wait_weeks": 16.97,
+        "respiratory_illness_pct": 10.44,
+        "excess_mortality_per_100k": 17.44,
+        "readmission_30d_pct": 13.25,
+        "avg_length_of_stay_days": 7.35,
+        "beds_per_1000": 3.74,
+        "health_spend_per_capita_usd": 4729.35
+      },
+      "2021 Q3": {
+        "icu_occupancy_pct": 80.62,
+        "ed_4hr_pct": 70.49,
+        "elective_wait_weeks": 17.03,
+        "respiratory_illness_pct": 10.52,
+        "excess_mortality_per_100k": 18.88,
+        "readmission_30d_pct": 13.24,
+        "avg_length_of_stay_days": 7.34,
+        "beds_per_1000": 3.74,
+        "health_spend_per_capita_usd": 4776.41
+      },
+      "2021 Q4": {
+        "icu_occupancy_pct": 78.01,
+        "ed_4hr_pct": 65.88,
+        "elective_wait_weeks": 16.79,
+        "respiratory_illness_pct": 9.73,
+        "excess_mortality_per_100k": 14.17,
+        "readmission_30d_pct": 13.16,
+        "avg_length_of_stay_days": 7.29,
+        "beds_per_1000": 3.72,
+        "health_spend_per_capita_usd": 4812.33
+      },
+      "2022 Q1": {
+        "icu_occupancy_pct": 77.27,
+        "ed_4hr_pct": 65.26,
+        "elective_wait_weeks": 15.75,
+        "respiratory_illness_pct": 9.53,
+        "excess_mortality_per_100k": 24.39,
+        "readmission_30d_pct": 13.3,
+        "avg_length_of_stay_days": 7.34,
+        "beds_per_1000": 3.73,
+        "health_spend_per_capita_usd": 4859.91
+      },
+      "2022 Q2": {
+        "icu_occupancy_pct": 76.47,
+        "ed_4hr_pct": 64.89,
+        "elective_wait_weeks": 14.87,
+        "respiratory_illness_pct": 9.32,
+        "excess_mortality_per_100k": 18.49,
+        "readmission_30d_pct": 13.15,
+        "avg_length_of_stay_days": 7.3,
+        "beds_per_1000": 3.72,
+        "health_spend_per_capita_usd": 4893.65
+      },
+      "2022 Q3": {
+        "icu_occupancy_pct": 75.42,
+        "ed_4hr_pct": 64.64,
+        "elective_wait_weeks": 14.19,
+        "respiratory_illness_pct": 9.24,
+        "excess_mortality_per_100k": 20.27,
+        "readmission_30d_pct": 13.28,
+        "avg_length_of_stay_days": 7.35,
+        "beds_per_1000": 3.7,
+        "health_spend_per_capita_usd": 4954.32
+      },
+      "2022 Q4": {
+        "icu_occupancy_pct": 74.22,
+        "ed_4hr_pct": 64.8,
+        "elective_wait_weeks": 13.55,
+        "respiratory_illness_pct": 9.09,
+        "excess_mortality_per_100k": 21.87,
+        "readmission_30d_pct": 13.36,
+        "avg_length_of_stay_days": 7.29,
+        "beds_per_1000": 3.69,
+        "health_spend_per_capita_usd": 4990.19
+      },
+      "2023 Q1": {
+        "icu_occupancy_pct": 73.12,
+        "ed_4hr_pct": 66.95,
+        "elective_wait_weeks": 13.28,
+        "respiratory_illness_pct": 8.8,
+        "excess_mortality_per_100k": 16.8,
+        "readmission_30d_pct": 13.3,
+        "avg_length_of_stay_days": 7.35,
+        "beds_per_1000": 3.69,
+        "health_spend_per_capita_usd": 5026.48
+      },
+      "2023 Q2": {
+        "icu_occupancy_pct": 72.7,
+        "ed_4hr_pct": 69.12,
+        "elective_wait_weeks": 12.97,
+        "respiratory_illness_pct": 8.85,
+        "excess_mortality_per_100k": 12.96,
+        "readmission_30d_pct": 13.25,
+        "avg_length_of_stay_days": 7.33,
+        "beds_per_1000": 3.68,
+        "health_spend_per_capita_usd": 5062.99
+      },
+      "2023 Q3": {
+        "icu_occupancy_pct": 72.15,
+        "ed_4hr_pct": 69.83,
+        "elective_wait_weeks": 12.63,
+        "respiratory_illness_pct": 8.89,
+        "excess_mortality_per_100k": 11.7,
+        "readmission_30d_pct": 13.24,
+        "avg_length_of_stay_days": 7.3,
+        "beds_per_1000": 3.65,
+        "health_spend_per_capita_usd": 5105.02
+      },
+      "2023 Q4": {
+        "icu_occupancy_pct": 72.1,
+        "ed_4hr_pct": 70.32,
+        "elective_wait_weeks": 12.28,
+        "respiratory_illness_pct": 8.88,
+        "excess_mortality_per_100k": 12.53,
+        "readmission_30d_pct": 13.2,
+        "avg_length_of_stay_days": 7.34,
+        "beds_per_1000": 3.65,
+        "health_spend_per_capita_usd": 5156.7
+      },
+      "2024 Q1": {
+        "icu_occupancy_pct": 71.65,
+        "ed_4hr_pct": 70.76,
+        "elective_wait_weeks": 12.05,
+        "respiratory_illness_pct": 8.88,
+        "excess_mortality_per_100k": 9.03,
+        "readmission_30d_pct": 13.29,
+        "avg_length_of_stay_days": 7.32,
+        "beds_per_1000": 3.65,
+        "health_spend_per_capita_usd": 5203.8
+      },
+      "2024 Q2": {
+        "icu_occupancy_pct": 71.63,
+        "ed_4hr_pct": 71.4,
+        "elective_wait_weeks": 11.86,
+        "respiratory_illness_pct": 8.84,
+        "excess_mortality_per_100k": 6.9,
+        "readmission_30d_pct": 13.21,
+        "avg_length_of_stay_days": 7.29,
+        "beds_per_1000": 3.64,
+        "health_spend_per_capita_usd": 5257.6
+      },
+      "2024 Q3": {
+        "icu_occupancy_pct": 71.81,
+        "ed_4hr_pct": 71.63,
+        "elective_wait_weeks": 11.53,
+        "respiratory_illness_pct": 8.9,
+        "excess_mortality_per_100k": 6.78,
+        "readmission_30d_pct": 13.31,
+        "avg_length_of_stay_days": 7.32,
+        "beds_per_1000": 3.64,
+        "health_spend_per_capita_usd": 5291.11
+      },
+      "2024 Q4": {
+        "icu_occupancy_pct": 72.04,
+        "ed_4hr_pct": 72.2,
+        "elective_wait_weeks": 11.32,
+        "respiratory_illness_pct": 8.83,
+        "excess_mortality_per_100k": 5.89,
+        "readmission_30d_pct": 13.22,
+        "avg_length_of_stay_days": 7.31,
+        "beds_per_1000": 3.62,
+        "health_spend_per_capita_usd": 5341.65
+      }
+    },
+    "worst_quarter_overall": {
+      "icu_occupancy_pct": "2021 Q1",
+      "ed_4hr_pct": "2022 Q3",
+      "elective_wait_weeks": "2021 Q1",
+      "respiratory_illness_pct": "2021 Q1",
+      "excess_mortality_per_100k": "2021 Q1"
+    },
+    "worst_ed_quarter_count_by_country": {
+      "2022 Q3": 12,
+      "2022 Q4": 9,
+      "2022 Q2": 6,
+      "2022 Q1": 3,
+      "2023 Q1": 1,
+      "2021 Q4": 1
+    }
+  },
+  "shock_heterogeneity": {
+    "icu_occupancy_pct": {
+      "mean_shock": 9.51,
+      "within_country_sd_of_region_shock": 1.341,
+      "sd_expected_from_noise_alone": 1.555,
+      "between_country_sd_of_shock": 4.685,
+      "within_country_sd_of_post_vs_pre": 1.358,
+      "sd_expected_post_vs_pre_noise": 1.434
+    },
+    "ed_4hr_pct": {
+      "mean_shock": -3.67,
+      "within_country_sd_of_region_shock": 0.977,
+      "sd_expected_from_noise_alone": 0.907,
+      "between_country_sd_of_shock": 1.041,
+      "within_country_sd_of_post_vs_pre": 1.121,
+      "sd_expected_post_vs_pre_noise": 0.836
+    },
+    "elective_wait_weeks": {
+      "mean_shock": 6.01,
+      "within_country_sd_of_region_shock": 0.89,
+      "sd_expected_from_noise_alone": 0.432,
+      "between_country_sd_of_shock": 2.993,
+      "within_country_sd_of_post_vs_pre": 0.567,
+      "sd_expected_post_vs_pre_noise": 0.398
+    }
+  },
+  "artefacts": {
+    "beds_per_1000_by_year": {
+      "2018": 3.86,
+      "2019": 3.82,
+      "2020": 3.79,
+      "2021": 3.74,
+      "2022": 3.71,
+      "2023": 3.67,
+      "2024": 3.64
+    },
+    "health_spend_per_capita_usd_by_year": {
+      "2018": 4278.01,
+      "2019": 4429.89,
+      "2020": 4586.98,
+      "2021": 4749.59,
+      "2022": 4924.52,
+      "2023": 5087.8,
+      "2024": 5273.54
+    },
+    "avg_length_of_stay_days_by_year": {
+      "2018": 7.32,
+      "2019": 7.32,
+      "2020": 7.35,
+      "2021": 7.33,
+      "2022": 7.32,
+      "2023": 7.33,
+      "2024": 7.31
+    },
+    "corr_region_pop_vs_wait": 0.082,
+    "hospitals_per_100k_range_within_country_max": 0.126,
+    "region_level_corr_workforce_vs_perf": {
+      "elective_wait_weeks": {
+        "vacancy_rate_pct": 0.18,
+        "burnout_index": -0.14,
+        "doctors_per_1000": -0.32,
+        "nurses_per_1000": -0.43
+      },
+      "ed_4hr_pct": {
+        "vacancy_rate_pct": -0.32,
+        "burnout_index": 0.03,
+        "doctors_per_1000": 0.53,
+        "nurses_per_1000": 0.56
+      },
+      "icu_occupancy_pct": {
+        "vacancy_rate_pct": -0.14,
+        "burnout_index": 0.04,
+        "doctors_per_1000": 0.47,
+        "nurses_per_1000": 0.21
+      },
+      "readmission_30d_pct": {
+        "vacancy_rate_pct": 0.05,
+        "burnout_index": -0.07,
+        "doctors_per_1000": 0.01,
+        "nurses_per_1000": -0.09
+      }
+    },
+    "excess_mortality_by_year": {
+      "2018": -0.24,
+      "2019": -0.22,
+      "2020": 17.38,
+      "2021": 20.55,
+      "2022": 21.26,
+      "2023": 13.5,
+      "2024": 7.15
+    }
+  }
+}

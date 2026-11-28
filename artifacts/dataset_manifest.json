@@ -1,0 +1,328 @@
+{
+  "domain": "Healthcare operations; regional health authority capacity, recovery, efficiency (SDG 12 lens)",
+  "provenance": {
+    "nature": "SYNTHETIC. Real country attributes (WHO region, income group, OECD/EU, population); all performance, workforce and spend values simulated, some centred on published country figures.",
+    "files": {
+      "country": {
+        "file": "country.csv",
+        "sha256": "b8d0a64643400aa30d0538449f68bdeae9a8b40ad5b582d488afff21cf6539d8",
+        "rows": 32
+      },
+      "date": {
+        "file": "date.csv",
+        "sha256": "d96c5d6a5518e914524ebf38224da8b103be3e5b897731707117d7696cc0c03e",
+        "rows": 28
+      },
+      "health_system": {
+        "file": "health_system.csv",
+        "sha256": "32053d23b0f5b6accbcc7392625f5056d1a76295d2bf2b78f271c5196e97fffa",
+        "rows": 212
+      },
+      "performance": {
+        "file": "fact_health_performance.csv",
+        "sha256": "817086491231664e70d518a7fc14448d24d48ba2db3cd3e0afc5f66be5c9399c",
+        "rows": 5936
+      },
+      "workforce": {
+        "file": "workforce.csv",
+        "sha256": "6fed8883645e343959c2d0bd24464ab4699400f566eaa264577f3666e32c8308",
+        "rows": 1484
+      }
+    },
+    "missing_reference": "DATA_DICTIONARY refers to README.md (sources, licence); not supplied."
+  },
+  "format": "5 CSV, UTF-8 BOM, star schema; ~0.6 MB total",
+  "structure_type": [
+    "balanced panel (region x quarter, 212 x 28)",
+    "annual panel (region x survey year, 212 x 7)",
+    "hierarchical: region within country (4, 8 or 12 regions per country)",
+    "interrupted time series around a common shock (pandemic phases)"
+  ],
+  "observation_units": {
+    "performance": "region-quarter",
+    "workforce": "region-survey-year (Q4 fieldwork)"
+  },
+  "keys": {
+    "performance": [
+      "perf_id",
+      "natural: system_id+date_id"
+    ],
+    "workforce": [
+      "workforce_id",
+      "natural: system_id+survey_year"
+    ],
+    "joins": "facts -> health_system (system_id), country (country_id, from FACT row), date (date_id); all many-to-one, 0 orphans, 0 country mismatches"
+  },
+  "variables": {
+    "capacity_supply": [
+      "beds_per_1000",
+      "icu_occupancy_pct",
+      "doctors_per_1000",
+      "nurses_per_1000",
+      "vacancy_rate_pct"
+    ],
+    "access_flow": [
+      "ed_4hr_pct",
+      "elective_wait_weeks"
+    ],
+    "efficiency_wastage_proxies": [
+      "avg_length_of_stay_days",
+      "readmission_30d_pct"
+    ],
+    "spend": [
+      "health_spend_per_capita_usd"
+    ],
+    "workforce_wellbeing": [
+      "burnout_index",
+      "international_recruit_pct"
+    ],
+    "population_health_context": [
+      "cardiovascular_prevalence_pct",
+      "diabetes_prevalence_pct",
+      "cancer_incidence_per_100k",
+      "respiratory_illness_pct",
+      "mortality_per_1000",
+      "excess_mortality_per_100k"
+    ],
+    "crude_not_comparable_across_countries": [
+      "mortality_per_1000",
+      "cardiovascular_prevalence_pct",
+      "cancer_incidence_per_100k",
+      "excess_mortality_per_100k"
+    ],
+    "grouping": [
+      "country",
+      "who_region",
+      "income_group",
+      "is_eu_member",
+      "is_oecd_member",
+      "healthcare_model",
+      "area_type"
+    ],
+    "weights": [
+      "population_thousands"
+    ]
+  },
+  "time": {
+    "start": "2018 Q1",
+    "end": "2024 Q4",
+    "quarters": 28,
+    "phases": {
+      "Pre-Pandemic": "2018Q1-2020Q1 (9q)",
+      "Acute Pandemic": "2020Q2-2021Q3 (6q)",
+      "Recovery": "2021Q4-2022Q4 (5q)",
+      "Post-Pandemic": "2023Q1-2024Q4 (8q)"
+    },
+    "seasonality": "none by design (verified: pre-pandemic ICU quarter means within 1 pt)",
+    "note": "2020 Q1 labelled Pre-Pandemic but already shows shock onset (ICU +3 pts)"
+  },
+  "missingness": "none (0 nulls in all tables)",
+  "variance_decomposition": {
+    "beds_per_1000": {
+      "share_between_country": 0.982159346798733,
+      "share_region_within_country": 0.015800033296579783,
+      "share_within_region_over_time": 0.0020406199046871256
+    },
+    "icu_occupancy_pct": {
+      "share_between_country": 0.4573983433898296,
+      "share_region_within_country": 0.07275373832829084,
+      "share_within_region_over_time": 0.46984791828187955
+    },
+    "ed_4hr_pct": {
+      "share_between_country": 0.4544860085486295,
+      "share_region_within_country": 0.05974962717867643,
+      "share_within_region_over_time": 0.48576436427269426
+    },
+    "elective_wait_weeks": {
+      "share_between_country": 0.3821272808527094,
+      "share_region_within_country": 0.07370113105393182,
+      "share_within_region_over_time": 0.5441715880933587
+    },
+    "excess_mortality_per_100k": {
+      "share_between_country": 0.08957626993498097,
+      "share_region_within_country": 0.004741447086526252,
+      "share_within_region_over_time": 0.9056822829784928
+    },
+    "mortality_per_1000": {
+      "share_between_country": 0.8870486997864874,
+      "share_region_within_country": 0.026943367905748118,
+      "share_within_region_over_time": 0.08600793230776431
+    },
+    "readmission_30d_pct": {
+      "share_between_country": 0.17004679968745917,
+      "share_region_within_country": 0.49268732409569643,
+      "share_within_region_over_time": 0.3372658762168443
+    },
+    "avg_length_of_stay_days": {
+      "share_between_country": 0.9663954564475721,
+      "share_region_within_country": 0.018997428910051933,
+      "share_within_region_over_time": 0.014607114642376396
+    },
+    "cardiovascular_prevalence_pct": {
+      "share_between_country": 0.9742137371515234,
+      "share_region_within_country": 0.012506477527401217,
+      "share_within_region_over_time": 0.013279785321075613
+    },
+    "diabetes_prevalence_pct": {
+      "share_between_country": 0.9831051697209116,
+      "share_region_within_country": 0.009261706628267983,
+      "share_within_region_over_time": 0.0076331236508207605
+    },
+    "cancer_incidence_per_100k": {
+      "share_between_country": 0.9906884840009912,
+      "share_region_within_country": 0.007568271067607496,
+      "share_within_region_over_time": 0.0017432449314013325
+    },
+    "respiratory_illness_pct": {
+      "share_between_country": 0.61333364647952,
+      "share_region_within_country": 0.08607132379506317,
+      "share_within_region_over_time": 0.30059502972541685
+    },
+    "health_spend_per_capita_usd": {
+      "share_between_country": 0.9804746829676471,
+      "share_region_within_country": 0.0033511923316202983,
+      "share_within_region_over_time": 0.016174124700732696
+    },
+    "doctors_per_1000": {
+      "share_between_country": 0.9774283850757581,
+      "share_region_within_country": 0.016211790979543502,
+      "share_within_region_over_time": 0.006359823944698448
+    },
+    "nurses_per_1000": {
+      "share_between_country": 0.9791272165435906,
+      "share_region_within_country": 0.016124114745371624,
+      "share_within_region_over_time": 0.004748668711037381
+    },
+    "vacancy_rate_pct": {
+      "share_between_country": 0.3668331156096056,
+      "share_region_within_country": 0.1731927676545828,
+      "share_within_region_over_time": 0.45997411673581146
+    },
+    "burnout_index": {
+      "share_between_country": 0.14341871027712483,
+      "share_region_within_country": 0.15958195331227695,
+      "share_within_region_over_time": 0.696999336410598
+    },
+    "international_recruit_pct": {
+      "share_between_country": 0.9718710082015768,
+      "share_region_within_country": 0.020708953938467913,
+      "share_within_region_over_time": 0.0074200378599551696
+    }
+  },
+  "region_signal_reliability": {
+    "icu_occupancy_pct": {
+      "pre_quarterly_noise_sd": 2.95,
+      "region_effect_sd_within_country": 2.474,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.834,
+      "split_half_r_raw_region_level": 0.968
+    },
+    "ed_4hr_pct": {
+      "pre_quarterly_noise_sd": 1.721,
+      "region_effect_sd_within_country": 2.149,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.929,
+      "split_half_r_raw_region_level": 0.946
+    },
+    "elective_wait_weeks": {
+      "pre_quarterly_noise_sd": 0.819,
+      "region_effect_sd_within_country": 0.925,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.918,
+      "split_half_r_raw_region_level": 0.758
+    },
+    "readmission_30d_pct": {
+      "pre_quarterly_noise_sd": 1.089,
+      "region_effect_sd_within_country": 1.443,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.931,
+      "split_half_r_raw_region_level": 0.941
+    },
+    "avg_length_of_stay_days": {
+      "pre_quarterly_noise_sd": 0.361,
+      "region_effect_sd_within_country": 0.457,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.935,
+      "split_half_r_raw_region_level": 0.998
+    },
+    "beds_per_1000": {
+      "pre_quarterly_noise_sd": 0.103,
+      "region_effect_sd_within_country": 0.393,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.993,
+      "split_half_r_raw_region_level": 1.0
+    },
+    "health_spend_per_capita_usd": {
+      "pre_quarterly_noise_sd": 157.406,
+      "region_effect_sd_within_country": 181.151,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.962,
+      "split_half_r_raw_region_level": 1.0
+    },
+    "vacancy_rate_pct": {
+      "region_effect_sd_within_country": 1.285,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.559,
+      "split_half_r_raw_region_level": 0.768
+    },
+    "burnout_index": {
+      "region_effect_sd_within_country": 2.806,
+      "split_half_r_region_within_country_2018_19_vs_2023_24": 0.725,
+      "split_half_r_raw_region_level": 0.777
+    }
+  },
+  "shock_heterogeneity": {
+    "icu_occupancy_pct": {
+      "mean_shock": 9.51,
+      "within_country_sd_of_region_shock": 1.341,
+      "sd_expected_from_noise_alone": 1.555,
+      "between_country_sd_of_shock": 4.685,
+      "within_country_sd_of_post_vs_pre": 1.358,
+      "sd_expected_post_vs_pre_noise": 1.434
+    },
+    "ed_4hr_pct": {
+      "mean_shock": -3.67,
+      "within_country_sd_of_region_shock": 0.977,
+      "sd_expected_from_noise_alone": 0.907,
+      "between_country_sd_of_shock": 1.041,
+      "within_country_sd_of_post_vs_pre": 1.121,
+      "sd_expected_post_vs_pre_noise": 0.836
+    },
+    "elective_wait_weeks": {
+      "mean_shock": 6.01,
+      "within_country_sd_of_region_shock": 0.89,
+      "sd_expected_from_noise_alone": 0.432,
+      "between_country_sd_of_shock": 2.993,
+      "within_country_sd_of_post_vs_pre": 0.567,
+      "sd_expected_post_vs_pre_noise": 0.398
+    }
+  },
+  "target_variables": "No prediction target given; brief asks for indices, classification and frontier (unsupervised/descriptive).",
+  "sensitive_attributes": "None at person level; regions fictional. Country-level attributes are public.",
+  "leakage_risks": [
+    "Composite indices built from the same metrics they are later 'explained' by (circularity)",
+    "Recovery classified on post-period values then 'predicted' by post-period workforce",
+    "Using workforce Q4 survey to explain Q1-Q3 of the same year (timing)"
+  ],
+  "validation_strategy": "Rankings: weight-perturbation and split-half (period) stability. Any model: grouped CV by country (regions within a country are not independent).",
+  "feasible_methods": [
+    "descriptive panel summaries with phase contrasts",
+    "composite index with sensitivity",
+    "rule-based classification vs own baseline",
+    "DEA/regression-residual efficiency",
+    "within-country (fixed-effects) association",
+    "bootstrap by country for CIs"
+  ],
+  "infeasible_methods": [
+    "causal inference (synthetic, no identification; brief RULE)",
+    "survival",
+    "seasonal models (no seasonality)",
+    "area_type gradients (none by design)",
+    "cross-country ranking on crude rates"
+  ],
+  "stakeholders": [
+    "regional health authority board (procurement, capacity, sustainability)",
+    "operations directors",
+    "workforce/HR leads",
+    "sustainability officers"
+  ],
+  "decision_problems": [
+    "where to add or release capacity",
+    "which regions need recovery support",
+    "which regions spend more for worse outcomes",
+    "how much bed capacity excess LOS ties up"
+  ],
+  "competition_constraints": "24 h; judged; associations only; chart footer on every chart; cite environmental factors."
+}

@@ -1,0 +1,479 @@
+{
+  "tables": {
+    "country": {
+      "rows": 32,
+      "cols": 9,
+      "nulls": 0,
+      "dup_rows": 0
+    },
+    "date": {
+      "rows": 28,
+      "cols": 9,
+      "nulls": 0,
+      "dup_rows": 0
+    },
+    "health_system": {
+      "rows": 212,
+      "cols": 7,
+      "nulls": 0,
+      "dup_rows": 0
+    },
+    "performance": {
+      "rows": 5936,
+      "cols": 17,
+      "nulls": 0,
+      "dup_rows": 0
+    },
+    "workforce": {
+      "rows": 1484,
+      "cols": 10,
+      "nulls": 0,
+      "dup_rows": 0
+    }
+  },
+  "keys": {
+    "country": {
+      "pk": "country_id",
+      "unique": true
+    },
+    "date": {
+      "pk": "date_id",
+      "unique": true
+    },
+    "health_system": {
+      "pk": "system_id",
+      "unique": true
+    },
+    "performance": {
+      "pk": "perf_id",
+      "unique": true
+    },
+    "workforce": {
+      "pk": "workforce_id",
+      "unique": true
+    },
+    "perf_natural_unique": true,
+    "wf_natural_unique": true
+  },
+  "joins": {
+    "performance": {
+      "orphan_system": 0,
+      "orphan_country": 0,
+      "orphan_date": 0,
+      "country_mismatch_vs_health_system": 0
+    },
+    "workforce": {
+      "orphan_system": 0,
+      "orphan_country": 0,
+      "orphan_date": 0,
+      "country_mismatch_vs_health_system": 0,
+      "date_not_q4_of_survey_year": 0
+    }
+  },
+  "ranges": {
+    "beds_per_1000": {
+      "min": 0.24,
+      "p01": 0.27,
+      "median": 2.855,
+      "p99": 13.476499999999996,
+      "max": 14.6,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "icu_occupancy_pct": {
+      "min": 42.8,
+      "p01": 53.2,
+      "median": 75.5,
+      "p99": 91.2,
+      "max": 94.2,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "ed_4hr_pct": {
+      "min": 31.8,
+      "p01": 46.135000000000005,
+      "median": 75.6,
+      "p99": 89.8,
+      "max": 92.6,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "elective_wait_weeks": {
+      "min": 4.2,
+      "p01": 5.7,
+      "median": 11.5,
+      "p99": 27.3,
+      "max": 45.2,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "excess_mortality_per_100k": {
+      "min": -15.5,
+      "p01": -5.865,
+      "median": 7.7,
+      "p99": 65.58999999999978,
+      "max": 100.1,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "mortality_per_1000": {
+      "min": 4.53,
+      "p01": 5.25,
+      "median": 8.78,
+      "p99": 13.206499999999997,
+      "max": 14.64,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "readmission_30d_pct": {
+      "min": 7.8,
+      "p01": 9.4,
+      "median": 13.1,
+      "p99": 18.564999999999966,
+      "max": 21.2,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "avg_length_of_stay_days": {
+      "min": 3.4,
+      "p01": 3.9,
+      "median": 6.4,
+      "p99": 18.8,
+      "max": 21.7,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "cardiovascular_prevalence_pct": {
+      "min": 1.72,
+      "p01": 2.14,
+      "median": 9.77,
+      "p99": 13.696499999999995,
+      "max": 14.45,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "diabetes_prevalence_pct": {
+      "min": 1.15,
+      "p01": 1.61,
+      "median": 6.66,
+      "p99": 21.04,
+      "max": 21.77,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "cancer_incidence_per_100k": {
+      "min": 34.9,
+      "p01": 49.835,
+      "median": 642.3,
+      "p99": 858.4649999999999,
+      "max": 895.7,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "respiratory_illness_pct": {
+      "min": 3.76,
+      "p01": 5.007,
+      "median": 9.445,
+      "p99": 12.766499999999995,
+      "max": 14.69,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "health_spend_per_capita_usd": {
+      "min": 23.0,
+      "p01": 27.0,
+      "median": 5125.5,
+      "p99": 12545.249999999998,
+      "max": 13988.0,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "doctors_per_1000": {
+      "min": 0.05,
+      "p01": 0.05,
+      "median": 3.32,
+      "p99": 5.693400000000001,
+      "max": 6.17,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "nurses_per_1000": {
+      "min": 0.54,
+      "p01": 0.63,
+      "median": 9.915,
+      "p99": 19.58550000000001,
+      "max": 21.06,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "vacancy_rate_pct": {
+      "min": 2.8,
+      "p01": 3.983,
+      "median": 8.0,
+      "p99": 18.534000000000013,
+      "max": 25.6,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "burnout_index": {
+      "min": 48.1,
+      "p01": 51.583,
+      "median": 65.3,
+      "p99": 78.71700000000001,
+      "max": 86.2,
+      "nulls": 0,
+      "impossible": 0
+    },
+    "international_recruit_pct": {
+      "min": 0.3,
+      "p01": 0.4,
+      "median": 10.6,
+      "p99": 47.91700000000001,
+      "max": 51.5,
+      "nulls": 0,
+      "impossible": 0
+    }
+  },
+  "panel": {
+    "perf_quarters_per_system": {
+      "count": 212.0,
+      "mean": 28.0,
+      "std": 0.0,
+      "min": 28.0,
+      "25%": 28.0,
+      "50%": 28.0,
+      "75%": 28.0,
+      "max": 28.0
+    },
+    "wf_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "wf_years_per_system": {
+      "count": 212.0,
+      "mean": 7.0,
+      "std": 0.0,
+      "min": 7.0,
+      "25%": 7.0,
+      "50%": 7.0,
+      "75%": 7.0,
+      "max": 7.0
+    },
+    "regions_per_country": {
+      "8": 17,
+      "4": 13,
+      "12": 2
+    },
+    "region_pop_sum_vs_country_max_abs_diff_m": 0.0010000000000047748
+  },
+  "structure": {
+    "variance_decomposition_perf": {
+      "beds_per_1000": {
+        "share_between_country": 0.982159346798733,
+        "share_region_within_country": 0.015800033296579783,
+        "share_within_region_over_time": 0.0020406199046871256
+      },
+      "icu_occupancy_pct": {
+        "share_between_country": 0.4573983433898296,
+        "share_region_within_country": 0.07275373832829084,
+        "share_within_region_over_time": 0.46984791828187955
+      },
+      "ed_4hr_pct": {
+        "share_between_country": 0.4544860085486295,
+        "share_region_within_country": 0.05974962717867643,
+        "share_within_region_over_time": 0.48576436427269426
+      },
+      "elective_wait_weeks": {
+        "share_between_country": 0.3821272808527094,
+        "share_region_within_country": 0.07370113105393182,
+        "share_within_region_over_time": 0.5441715880933587
+      },
+      "excess_mortality_per_100k": {
+        "share_between_country": 0.08957626993498097,
+        "share_region_within_country": 0.004741447086526252,
+        "share_within_region_over_time": 0.9056822829784928
+      },
+      "mortality_per_1000": {
+        "share_between_country": 0.8870486997864874,
+        "share_region_within_country": 0.026943367905748118,
+        "share_within_region_over_time": 0.08600793230776431
+      },
+      "readmission_30d_pct": {
+        "share_between_country": 0.17004679968745917,
+        "share_region_within_country": 0.49268732409569643,
+        "share_within_region_over_time": 0.3372658762168443
+      },
+      "avg_length_of_stay_days": {
+        "share_between_country": 0.9663954564475721,
+        "share_region_within_country": 0.018997428910051933,
+        "share_within_region_over_time": 0.014607114642376396
+      },
+      "cardiovascular_prevalence_pct": {
+        "share_between_country": 0.9742137371515234,
+        "share_region_within_country": 0.012506477527401217,
+        "share_within_region_over_time": 0.013279785321075613
+      },
+      "diabetes_prevalence_pct": {
+        "share_between_country": 0.9831051697209116,
+        "share_region_within_country": 0.009261706628267983,
+        "share_within_region_over_time": 0.0076331236508207605
+      },
+      "cancer_incidence_per_100k": {
+        "share_between_country": 0.9906884840009912,
+        "share_region_within_country": 0.007568271067607496,
+        "share_within_region_over_time": 0.0017432449314013325
+      },
+      "respiratory_illness_pct": {
+        "share_between_country": 0.61333364647952,
+        "share_region_within_country": 0.08607132379506317,
+        "share_within_region_over_time": 0.30059502972541685
+      },
+      "health_spend_per_capita_usd": {
+        "share_between_country": 0.9804746829676471,
+        "share_region_within_country": 0.0033511923316202983,
+        "share_within_region_over_time": 0.016174124700732696
+      }
+    },
+    "variance_decomposition_wf": {
+      "doctors_per_1000": {
+        "share_between_country": 0.9774283850757581,
+        "share_region_within_country": 0.016211790979543502,
+        "share_within_region_over_time": 0.006359823944698448
+      },
+      "nurses_per_1000": {
+        "share_between_country": 0.9791272165435906,
+        "share_region_within_country": 0.016124114745371624,
+        "share_within_region_over_time": 0.004748668711037381
+      },
+      "vacancy_rate_pct": {
+        "share_between_country": 0.3668331156096056,
+        "share_region_within_country": 0.1731927676545828,
+        "share_within_region_over_time": 0.45997411673581146
+      },
+      "burnout_index": {
+        "share_between_country": 0.14341871027712483,
+        "share_region_within_country": 0.15958195331227695,
+        "share_within_region_over_time": 0.696999336410598
+      },
+      "international_recruit_pct": {
+        "share_between_country": 0.9718710082015768,
+        "share_region_within_country": 0.020708953938467913,
+        "share_within_region_over_time": 0.0074200378599551696
+      }
+    },
+    "area_type_means": {
+      "icu_occupancy_pct": {
+        "Metropolitan": 74.65,
+        "Mixed": 75.16,
+        "Rural": 75.19,
+        "Urban": 75.04
+      },
+      "elective_wait_weeks": {
+        "Metropolitan": 12.52,
+        "Mixed": 12.47,
+        "Rural": 12.2,
+        "Urban": 12.3
+      },
+      "ed_4hr_pct": {
+        "Metropolitan": 74.49,
+        "Mixed": 74.15,
+        "Rural": 73.9,
+        "Urban": 74.9
+      },
+      "avg_length_of_stay_days": {
+        "Metropolitan": 7.29,
+        "Mixed": 7.39,
+        "Rural": 7.33,
+        "Urban": 7.3
+      }
+    },
+    "pre_pandemic_quarter_means_icu": {
+      "1": 72.95,
+      "2": 71.96,
+      "3": 72.07,
+      "4": 71.94
+    },
+    "share_regions_constant_over_time": {
+      "beds_per_1000": 0.0,
+      "icu_occupancy_pct": 0.0,
+      "ed_4hr_pct": 0.0,
+      "elective_wait_weeks": 0.0,
+      "excess_mortality_per_100k": 0.0,
+      "mortality_per_1000": 0.0,
+      "readmission_30d_pct": 0.0,
+      "avg_length_of_stay_days": 0.0,
+      "cardiovascular_prevalence_pct": 0.0,
+      "diabetes_prevalence_pct": 0.0,
+      "cancer_incidence_per_100k": 0.0,
+      "respiratory_illness_pct": 0.0,
+      "health_spend_per_capita_usd": 0.0
+    },
+    "top_abs_correlations_perf": [
+      {
+        "a": "beds_per_1000",
+        "b": "avg_length_of_stay_days",
+        "r": 0.88
+      },
+      {
+        "a": "cardiovascular_prevalence_pct",
+        "b": "cancer_incidence_per_100k",
+        "r": 0.87
+      },
+      {
+        "a": "cancer_incidence_per_100k",
+        "b": "health_spend_per_capita_usd",
+        "r": 0.73
+      },
+      {
+        "a": "cardiovascular_prevalence_pct",
+        "b": "health_spend_per_capita_usd",
+        "r": 0.65
+      },
+      {
+        "a": "icu_occupancy_pct",
+        "b": "respiratory_illness_pct",
+        "r": 0.59
+      },
+      {
+        "a": "mortality_per_1000",
+        "b": "cardiovascular_prevalence_pct",
+        "r": 0.57
+      },
+      {
+        "a": "ed_4hr_pct",
+        "b": "cancer_incidence_per_100k",
+        "r": 0.44
+      },
+      {
+        "a": "elective_wait_weeks",
+        "b": "excess_mortality_per_100k",
+        "r": 0.44
+      },
+      {
+        "a": "beds_per_1000",
+        "b": "cancer_incidence_per_100k",
+        "r": 0.44
+      },
+      {
+        "a": "beds_per_1000",
+        "b": "cardiovascular_prevalence_pct",
+        "r": 0.43
+      },
+      {
+        "a": "mortality_per_1000",
+        "b": "cancer_incidence_per_100k",
+        "r": 0.42
+      },
+      {
+        "a": "ed_4hr_pct",
+        "b": "cardiovascular_prevalence_pct",
+        "r": 0.4
+      }
+    ]
+  }
+}
