@@ -1,5 +1,7 @@
 # CapacityCompass
 
+[![tests](https://github.com/vbabaniyi/capacitycompass/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/vbabaniyi/capacitycompass/actions/workflows/ci.yml)
+
 **Find the strain. Free the capacity.**
 
 CapacityCompass shows a regional health authority board which part of each performance gap it owns and which part it
