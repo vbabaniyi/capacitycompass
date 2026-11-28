@@ -1,0 +1,15 @@
+{
+ "rule_counts": {
+  "Monitor: Recovery: throughput has not returned to 2018\u201319": 212,
+  "Coordinate nationally: Part of your gap is your country's, not your region's": 103,
+  "Maintain: No locally owned gap beyond noise": 69,
+  "Ambition: Optional ambition: match the best regions in your country on length of stay": 67,
+  "Act locally: Set a readmission target against the best regions in your country": 56,
+  "Act locally: Review length of stay against the best regions in your country": 51,
+  "Act locally: Worse than your national peers beyond noise: elective waits": 47,
+  "Act locally: Worse than your national peers beyond noise: ED 4-hour performance": 40,
+  "Act locally: Worse than your national peers beyond noise: ICU occupancy": 25,
+  "Priority: Robustly high capacity strain": 5
+ },
+ "n_regions": 212
+}

@@ -76,8 +76,8 @@ def quarter_axis(fig: go.Figure, first: int = 1, last: int = 28, title: str = ""
 def phase_bands(fig: go.Figure, label_y: float = 1.0) -> None:
     for a, b, lab in PHASE_BANDS:
         fig.add_vrect(x0=a - 0.5, x1=b + 0.5, fillcolor="#f2f2f2", opacity=0.8, line_width=0, layer="below")
-        fig.add_annotation(x=(a + b) / 2, y=label_y, yref="paper", text=lab, showarrow=False, yanchor="bottom",
-                           font=dict(color=INK2, size=11))
+        fig.add_annotation(x=(a + b) / 2, y=label_y, yref="paper", text=lab, showarrow=False, yanchor="top",
+                           font=dict(color=INK2, size=11))  # inside the plot area, clear of the legend
 
 
 def has_footer(fig: go.Figure) -> bool:

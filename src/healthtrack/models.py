@@ -343,6 +343,22 @@ def efficiency_country(eff: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         for g, d in a.groupby("inc"):
             hits[d.index] += (fdh_gap(np.log(d.s.to_numpy()), d.o.to_numpy()) <= 1e-9)
     agg["frontier_membership_share"] = hits / reps
+    ms_ = smf.ols("outcome_nolos ~ log_staff + C(income_group)", agg).fit(cov_type="HC3")
+    agg["resid_staff_nolos"] = ms_.resid
+    # residual rank intervals: resample regions within countries, refit, rank
+    rk = []
+    for _ in range(300):
+        rows = []
+        for c, d in groups.items():
+            idx = rng.integers(0, len(d), len(d))
+            rows.append((c, d.outcome_score_no_los.to_numpy()[idx].mean(), d.health_spend_per_capita_usd.to_numpy()[idx].mean()))
+        a = pd.DataFrame(rows, columns=["c", "o", "s"]).set_index("c").join(agg[["income_group"]])
+        a["ls"] = np.log(a.s)
+        f = smf.ols("o ~ ls + C(income_group)", a).fit()
+        rk.append(f.resid.rank(ascending=False))
+    rk = pd.concat(rk, axis=1)
+    agg["resid_rank"] = agg.resid_nolos.rank(ascending=False)
+    agg["resid_rank_p05"], agg["resid_rank_p95"] = rk.quantile(0.05, axis=1), rk.quantile(0.95, axis=1)
     lo, hi = m.conf_int().loc["log_spend"]
     hi_inc = agg[agg.income_group == "High income"]
     r_hi = float(hi_inc[["log_spend", "outcome_nolos"]].corr().iloc[0, 1])
@@ -353,6 +369,12 @@ def efficiency_country(eff: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
                "robust_frontier_countries_share_ge_0.8": agg[agg.frontier_membership_share >= 0.8].index.tolist(),
                "best_resid_nolos": agg.resid_nolos.nlargest(5).round(3).to_dict(), "worst_resid_nolos": agg.resid_nolos.nsmallest(5).round(3).to_dict(),
                "rank_corr_with_vs_without_los": round(float(agg.resid_nolos.rank().corr(agg.resid_all.rank())), 3),
+               "staff_coef_within_income_group": {"coef_per_log_staff": round(ms_.params.log_staff, 3),
+                                                  "ci95": [round(v, 3) for v in ms_.conf_int().loc["log_staff"]], "p": round(ms_.pvalues.log_staff, 4), "n": 32},
+               "clearly_best_rank_p95_le_8": agg[agg.resid_rank_p95 <= 8].index.tolist(),
+               "clearly_worst_rank_p05_ge_25": agg[agg.resid_rank_p05 >= 25].index.tolist(),
+               "rank_intervals": agg[["resid_rank", "resid_rank_p05", "resid_rank_p95"]].round(0).astype(int).sort_values("resid_rank").to_dict("index"),
+               "south_korea_note": "On its income group's spend frontier only because it is the lowest high-income spender (frontier by construction); its outcome residual is among the worst",
                "caveats": ["nominal USD, not PPP", "lowest spender in each income group is on its frontier by construction",
                            "within-country efficiency is read from readmission/LOS vs national peers (impact module)"]}
     agg.reset_index().to_parquet(PROCESSED / "country_efficiency.parquet", index=False)
@@ -370,6 +392,13 @@ def run():
     _, s3c = efficiency_country(eff)
     s3 = {"country_level_primary": s3c, "region_level_superseded": s3}
     s2["per_gauge_counts_primary"] = {g: rec[f"{g}_class"].value_counts().to_dict() for g in ["ed", "waits", "icu"]}
+    cw = rec.groupby("country_name").waits_recovered_share.mean()
+    cwc = rec.groupby("country_name").waits_class.agg(lambda s: s.value_counts().idxmax())
+    s2["waits_by_country"] = {"country_majority_class_counts": cwc.value_counts().to_dict(),
+                              "country_mean_share_recovered_quantiles": cw.quantile([.1, .5, .9]).round(3).tolist(),
+                              "within_country_sd_of_share_recovered": round(float((rec.waits_recovered_share - rec.groupby("country_name").waits_recovered_share.transform("mean")).std()), 3),
+                              "between_country_sd_of_share_recovered": round(float(cw.std()), 3),
+                              "note": "Waits recovery differs between countries, not between regions within a country (regional share of the gap 0%): region counts repeat country membership."}
     s2["grid_note"] = ("noise_k (1.5/2/3) changes no count because no region is within noise on ED; "
                        "the grid is effectively one-dimensional in the partial-share threshold")
     s2["design_note"] = ("No region recovered ED; the ED gap since 2019 is national by scenario design (regional share 2%). "

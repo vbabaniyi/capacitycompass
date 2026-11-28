@@ -5,11 +5,11 @@ import streamlit as st
 
 from healthtrack.advice import recommendations
 from healthtrack.app_figures import region_trajectory, strain_components
-from healthtrack.impact import COST, environmental, estimate, factors
+from healthtrack.impact import COST, environmental, estimate, estimate_owned, factors
 
 b = lib.board()
 ids = b.sort_values(["country_name", "system_code"]).system_id.tolist()
-default = int(b.loc[b.system_code == "GBR-R10", "system_id"].iloc[0])
+default = int(b.loc[b.system_code == "GBR-R07", "system_id"].iloc[0])
 sid = st.selectbox("Region", ids, index=ids.index(default), format_func=lambda i: lib.region_label(b, i), key="region",
                    bind="query-params", persist_state="session", help="Type to search by code or country.")
 r = b.set_index("system_id").loc[sid]
@@ -66,13 +66,17 @@ for rec in recommendations(r.to_dict()):
         st.caption(rec["caveat"])
 
 # ---------------------------------------------------------------- impact (live scenario)
-st.subheader("If you matched the best regions in your country (estimate)", anchor=False)
+st.subheader("Capacity your region could release (estimate)", anchor=False)
 with st.container(horizontal=True, vertical_alignment="bottom"):
     occ = st.slider("Bed occupancy (assumption, not in the data)", 0.70, 0.90, 0.80, 0.05, format="%.2f", key="occ")
-    bench = st.segmented_control("Benchmark", ["Best regions (25th percentile)", "National average"], default="Best regions (25th percentile)",
-                                 key="bench", required=True)
+    bench = st.segmented_control("Case", ["Owned gaps only (to national average)", "Ambition: best regions (25th percentile)", "All gaps to national average"],
+                                 default="Owned gaps only (to national average)", key="bench", required=True,
+                                 help="Owned: only gaps above the national average beyond noise. Ambition: every gap to the country's best quartile.")
 inp = lib.impact_inputs()
-est = estimate(inp, "best_quartile" if bench.startswith("Best") else "median", occ).loc[sid]
+if bench.startswith("Owned"):
+    est = estimate_owned(inp, occ).loc[sid]
+else:
+    est = estimate(inp, "best_quartile" if bench.startswith("Ambition") else "median", occ).loc[sid]
 env = environmental(est.bed_days_total, factors(), r.income_group, occ)
 with st.container(horizontal=True):
     st.metric("Bed-days released a year", lib.fmt_int(est.bed_days_total), border=True,

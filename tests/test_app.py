@@ -28,7 +28,7 @@ def test_region_page_changes_with_selection(app):
     from healthtrack.config import PROCESSED
     b = pd.read_parquet(PROCESSED / "region_board.parquet")
     app.switch_page("app_pages/region.py").run()
-    assert app.title[0].value == "GBR-R10"
+    assert app.title[0].value == "GBR-R07"
     sid = int(b.loc[b.system_code == "SWE-R06", "system_id"].iloc[0])
     app.selectbox(key="region").set_value(sid).run()
     assert not app.exception, app.exception
@@ -37,3 +37,5 @@ def test_region_page_changes_with_selection(app):
     app.slider(key="occ").set_value(0.9).run()
     assert not app.exception, app.exception
     assert any(m.label == "Bed-days released a year" for m in app.metric)
+    app.segmented_control(key="bench").set_value("Ambition: best regions (25th percentile)").run()
+    assert not app.exception, app.exception

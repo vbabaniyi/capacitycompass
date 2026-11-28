@@ -38,7 +38,7 @@ stated (D010). 95% CIs bootstrap over the 32 countries, because regions within a
 
 ### A1. ICU occupancy, Pre-Pandemic vs Acute Pandemic
 **In this scenario, ICU occupancy rose from {A1['pre']}% to {A1['acute']}% (+{A1['change']} pts, 95% CI {A1['change_ci95'][0]} to {A1['change_ci95'][1]}),
-and it rose in all {A1['countries_rising']} countries.** Country rises range from +{A1['country_change_min'][1]} pts ({A1['country_change_min'][0]})
+and it rose in all {A1['countries_rising']} countries**, though the smallest rise ({A1['country_change_min'][0]}, +{A1['country_change_min'][1]} pts) is within quarterly noise (SD about 2.8 pts). Country rises range from +{A1['country_change_min'][1]} pts ({A1['country_change_min'][0]})
 to +{A1['country_change_max'][1]} pts ({A1['country_change_max'][0]}); median +{A1['country_change_median']}. Against a 2018–19 baseline
 (excluding 2020 Q1's onset) the rise is +{A1['change_vs_2018_19']} pts.
 Measure: mean `icu_occupancy_pct` over region-quarters in each phase. ![A1](figures/A1_icu_by_country.png)
@@ -61,7 +61,7 @@ Phase means: """ + ", ".join(f"{k} {v}%" for k, v in A3["by_phase"].items()) + "
 ## B. Elective backlog and recovery
 
 ### B4. Elective waits, 2019 vs 2021
-""" + f"""**Median elective waits rose from {B4['overall_2019']} to {B4['overall_2021']} weeks (+{B4['change']} wk, 95% CI {B4['change_ci95'][0]} to {B4['change_ci95'][1]}; ×{B4['ratio']}).**
+""" + f"""**Elective waits (mean over regions of each region's median wait) rose from {B4['overall_2019']} to {B4['overall_2021']} weeks (+{B4['change']} wk, 95% CI {B4['change_ci95'][0]} to {B4['change_ci95'][1]}; ×{B4['ratio']}).**
 Country changes range from +{B4['country_change_range'][0][1]} wk ({B4['country_change_range'][0][0]}) to +{B4['country_change_range'][1][1]} wk ({B4['country_change_range'][1][0]}).
 **Countries that moved by a similar amount:** {B4['countries_within_1wk_of_median_change']} of 32 are within ±1 week of the median change (+{B4['median_country_change']} wk):
 {', '.join(B4['countries_within_1wk_of_median'])}. In relative terms, {B4['countries_within_10pct_of_median_ratio']} of 32 are within ±10% of the median ratio (×{B4['median_country_ratio']}).
@@ -113,7 +113,7 @@ countries fell {abs(D11['changes']['Other high income']['change_2022_24'])} ({D1
 ## E. Long-running disease trends
 
 ### E12. Cardiovascular prevalence by WHO region (crude)
-**Recorded cardiovascular prevalence rose in {E12['n_rising']} of 6 WHO regions, by a similar absolute amount everywhere
+**Recorded cardiovascular prevalence rose in {E12['n_rising']} of 6 WHO regions, by between +{min(E12['change_2018_24'].values()):.2f} and +{max(E12['change_2018_24'].values()):.2f} points
 (""" + ", ".join(f"{k.replace(' Region', '').replace('Region of the ', '')} +{v:.2f}" for k, v in E12["change_2018_24"].items()) + """ pts, 2018→2024).**
 Because starting levels differ, the relative rise differs: """ + ", ".join(f"{k.replace(' Region', '').replace('Region of the ', '')} +{v*100:.0f}%" for k, v in E12["relative_change"].items()) + """.
 Crude, not age-standardised: compare trends, not levels. ![E12](figures/E12_cardiovascular_who.png)

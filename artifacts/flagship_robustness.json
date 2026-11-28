@@ -41,5 +41,19 @@
    "unweighted": 0.031,
    "population_weighted": 0.017
   }
+ },
+ "placebo_shuffled_countries_2024": {
+  "ed_4hr_pct": {
+   "placebo_regional_share_mean": 0.981,
+   "placebo_min": 0.917
+  },
+  "readmission_30d_pct": {
+   "placebo_regional_share_mean": 0.984,
+   "placebo_min": 0.887
+  },
+  "avg_length_of_stay_days": {
+   "placebo_regional_share_mean": 0.982,
+   "placebo_min": 0.878
+  }
  }
 }

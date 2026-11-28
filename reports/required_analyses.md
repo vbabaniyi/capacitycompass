@@ -13,7 +13,7 @@ stated (D010). 95% CIs bootstrap over the 32 countries, because regions within a
 
 ### A1. ICU occupancy, Pre-Pandemic vs Acute Pandemic
 **In this scenario, ICU occupancy rose from 72.3% to 81.8% (+9.5 pts, 95% CI 8.11 to 11.09),
-and it rose in all 32 countries.** Country rises range from +0.5 pts (Australia)
+and it rose in all 32 countries**, though the smallest rise (Australia, +0.5 pts) is within quarterly noise (SD about 2.8 pts). Country rises range from +0.5 pts (Australia)
 to +19.9 pts (Egypt); median +9.8. Against a 2018–19 baseline
 (excluding 2020 Q1's onset) the rise is +9.8 pts.
 Measure: mean `icu_occupancy_pct` over region-quarters in each phase. ![A1](figures/A1_icu_by_country.png)
@@ -36,7 +36,7 @@ Phase means: Pre-Pandemic 8.88%, Acute Pandemic 10.69%, Recovery 9.38%, Post-Pan
 ## B. Elective backlog and recovery
 
 ### B4. Elective waits, 2019 vs 2021
-**Median elective waits rose from 9.0 to 17.0 weeks (+8.0 wk, 95% CI 6.53 to 9.53; ×1.88).**
+**Elective waits (mean over regions of each region's median wait) rose from 9.0 to 17.0 weeks (+8.0 wk, 95% CI 6.53 to 9.53; ×1.88).**
 Country changes range from +1.2 wk (New Zealand) to +21.6 wk (France).
 **Countries that moved by a similar amount:** 6 of 32 are within ±1 week of the median change (+7.8 wk):
 Austria, Switzerland, Nigeria, Canada, Spain, Mexico. In relative terms, 15 of 32 are within ±10% of the median ratio (×1.87).
@@ -104,7 +104,7 @@ countries fell 8.8 (72.2 → 63.4).** The UK's fall is
 ## E. Long-running disease trends
 
 ### E12. Cardiovascular prevalence by WHO region (crude)
-**Recorded cardiovascular prevalence rose in 6 of 6 WHO regions, by a similar absolute amount everywhere
+**Recorded cardiovascular prevalence rose in 6 of 6 WHO regions, by between +0.80 and +1.15 points
 (African +0.84, Eastern Mediterranean +0.80, European +0.90, Americas +0.90, South-East Asia +1.15, Western Pacific +0.84 pts, 2018→2024).**
 Because starting levels differ, the relative rise differs: African +32%, Eastern Mediterranean +13%, European +9%, Americas +11%, South-East Asia +26%, Western Pacific +10%.
 Crude, not age-standardised: compare trends, not levels. ![E12](figures/E12_cardiovascular_who.png)

@@ -35,7 +35,17 @@ typ = imp["all_212_regions"]["share_of_occupied_bed_days_pct"]["median"]
 b6 = {r["year"]: r for r in req["B6"]["table"]}
 eff = ms["Q3_efficiency"]["country_level_primary"]
 robust = ms["Q1_strain"]["robust_high_regions"]
-n_fdr = sum(1 for _ in dr["associations_surviving_fdr"])
+n_fdr = len(dr["associations_surviving_fdr"])
+_rc = j("advice_counts.json")["rule_counts"]
+ac = {"los": _rc.get("Act locally: Review length of stay against the best regions in your country", 0),
+      "readm": _rc.get("Act locally: Set a readmission target against the best regions in your country", 0),
+      "maintain": _rc.get("Maintain: No locally owned gap beyond noise", 0),
+      "nat": _rc.get("Coordinate nationally: Part of your gap is your country's, not your region's", 0)}
+
+
+def r2(x):
+    from math import floor, log10
+    return 0 if x == 0 else round(x, -int(floor(log10(abs(x)))) + 1)
 
 
 class Deck:
@@ -125,94 +135,95 @@ def build(out: Path):
     ], size=14, width=860, gap=10)
 
     # 3 hook
-    d.slide(f"Demand has normalised. Throughput has not: ED 4-hour is below its 2018–19 level in all 32 countries.", "Finding 1")
+    d.slide("ICU occupancy is back. ED timeliness is not: below its 2018–19 level in all 32 countries.", "Finding 1")
     d.image("A2_ed_quarterly", 40, 40, 600, 400)
-    d.callout(660, 340, 260, "0 of 32", "countries have ED 4-hour back to 2018–19 (tolerance ±2 to ±5 pts)")
+    d.callout(660, 340, 260, "0 of 32", "countries have ED 4-hour back to 2018–19 at any tolerance from ±2 to ±5 pts (4 of 212 regions at ±5)")
     d.callout(660, 245, 260, f"{ed_gap:.1f} pts", f"mean 2024 gap; 95% CI {ed_ci[0]:.1f} to {ed_ci[1]:.1f}; countries {ed_rng[1]:.1f} to {ed_rng[0]:.1f}")
-    d.callout(660, 150, 260, "2022 Q3", "ED's worst quarter (64.6%), in the Recovery phase; ICU occupancy is back near baseline", ORANGE)
+    d.callout(660, 150, 260, "2022 Q3", "ED's worst quarter (64.6%), in the Recovery phase; ICU occupancy (utilisation) within ±2 pts of baseline in all 32 countries", ORANGE)
 
     # 4 flagship
     nat = sorted(100 - own[m] for m in ("ed_4hr_pct", "elective_wait_weeks", "icu_occupancy_pct"))
-    d.slide(f"For ED, waits and ICU {nat[0]}–{nat[-1]}% of the difference between regions is national. Readmissions are {own['readmission_30d_pct']}% the region's own.", "Finding 2 · the flagship")
+    d.slide(f"For ED, waits and ICU {nat[0]}–{nat[-1]}% of the difference between regions is national. Readmissions are the most regional gauge.", "Finding 2 · the flagship")
     d.image("S1_signature_ownership", 40, 40, 620, 400)
     d.bullets(680, H - 130, [
-        "Nested variance components: country / region / quarterly noise, noise removed.",
-        "Validated on simulated panels (recovers known components).",
-        "Stable in 2022, 2023 and 2024.",
-        f"Weighted by population, readmissions fall to 42% regional: still the highest of the five.",
-        "The recovery gap since 2019 is national by scenario design: context, not a discovery.",
+        "Split of each gauge into country, region and noise, validated on simulated data.",
+        "Placebo: shuffle regions across countries and the method finds ~98% regional: the national structure is real.",
+        "Counting people instead of regions: readmissions 78% → 42%, ED 13% → 24%. Readmissions stay the most regional.",
+        "These shares describe this synthetic scenario. The method is what transfers.",
     ], size=12, width=250, gap=6)
 
     # 5 region example
-    d.slide(f"In two minutes a board member sees what their region owns: {ex['system_code']}, the median UK region.", "The product")
-    d.image("R_trajectory_ed_GBR-R10", 40, 60, 520, 360)
+    ow = imp["uk_owned_example"]
+    d.slide(f"In two minutes a board member sees what their region owns: {ow['system_code']} owns gaps on readmissions and length of stay.", "The product")
+    d.image("R_trajectory_ed_GBR-R07", 40, 60, 520, 360)
     d.bullets(580, H - 130, [
-        f"Readmissions {ex['readm']:.1f}% vs {ex['readm_bench']:.1f}% for the best regions in the UK.",
-        f"Length of stay {ex['los']:.2f} vs {ex['los_bench']:.2f} days.",
-        "ED and waits: the gap is the UK's, not the region's. Coordinate nationally.",
-        "App: pick a region; see the three dials (strain, recovery, efficiency), own vs shared on every gauge, rule-based advice, and a live impact estimate.",
+        f"Readmissions {ow['readm']:.1f}% and stay {ow['los']:.2f} days: both above the UK average beyond noise. The app says: act locally on both.",
+        "ED and waits: the gap is the UK's, not the region's. The app says: coordinate nationally.",
+        "Every card says whether a difference is beyond measurement noise; every recommendation cites its number and caveat.",
+        f"Across 212 regions the rules fire: length of stay {ac['los']}, readmissions {ac['readm']}, no owned gap {ac['maintain']}.",
     ], size=13, width=340, gap=8)
 
     # 6 Q1 strain
     ck = ms["Q1_strain"]["checks_m12"]
-    d.slide(f"Q1 Strain: {100 * ck['nested_share_between_countries']:.0f}% is national, and only {len(robust)} regions are high-strain under every weighting.", "Q1 · capacity strain")
-    d.image("Q1_strain_components_GBR-R10", 40, 50, 560, 380)
+    d.slide(f"Q1 Strain: {100 * ck['nested_share_between_countries']:.0f}% is national. {len(robust)} regions stay in the top quarter in ≥95% of weightings.", "Q1 · capacity strain")
+    d.image("Q1_strain_components_GBR-R07", 40, 50, 560, 380)
     d.bullets(620, H - 130, [
         "Index: ICU occupancy, ED shortfall, waits, bed shortage, vacancy; equal weights, shown.",
         f"2,000 random weightings: median rank band {ms['Q1_strain']['rank_robustness']['median_rank_interval_width_90']} places (noise alone: {ck['noise_rank_interval_width_90_median']}).",
-        f"Robustly high: {', '.join(robust)}.",
-        "Most strained countries: Uganda, Ethiopia, UK, Brazil, Malawi.",
-        "Components partly offset (ICU opposes ED and beds): a ranking summary, not one quantity.",
+        f"Robustly high: {', '.join(robust)} (3–7 regions as the cut-off moves ±5 ranks).",
+        "Most strained countries: Uganda and Ethiopia (tied), UK, Brazil, Malawi.",
+        "Components partly offset (ICU opposes ED and beds): a ranking summary.",
     ], size=12, width=300, gap=6)
 
     # 7 Q2 recovery
-    d.slide(f"Q2 Recovery: ED has recovered about 40% of its lost ground. The UK's waits are ×{b6[2024]['UK_vs_own_2019']:.2f} its 2019 level.", "Q2 · recovery")
+    wb = ms["Q2_recovery"]["waits_by_country"]["country_majority_class_counts"]
+    d.slide(f"Q2 Recovery: ED has recovered about 40% of its lost ground. Waits recovery differs by country, not by region.", "Q2 · recovery")
     d.image("Q2_recovery_distribution", 40, 70, 560, 360)
-    d.callout(620, 340, 300, f"×{b6[2024]['UK_vs_own_2019']:.2f} vs ×{b6[2024]['EU_vs_own_2019']:.2f}", "UK vs EU elective waits, 2024 ÷ own 2019: furthest of 32 countries")
-    d.callout(620, 245, 300, "5 of 5", "Sweden, Norway, Denmark, Finland, Germany back within 5% of 2019 waits by 2024 Q4", ORANGE)
-    d.callout(620, 150, 300, "53 / 63 / 96", "regions recovered / partial / not on waits: the gauge that tells regions apart")
+    d.callout(620, 340, 300, f"×{b6[2024]['UK_vs_own_2019']:.2f} vs ×{b6[2024]['EU_vs_own_2019']:.2f}", "UK vs EU elective waits, 2024 ÷ own 2019 (the UK is the furthest of 32)")
+    d.callout(620, 245, 300, f"{wb.get('Recovered', 0)} / {wb.get('Partial', 0)} / {wb.get('Not recovered', 0)}", "countries recovered / partly / not on elective waits", ORANGE)
+    d.callout(620, 150, 300, "5 of 5", "Sweden, Norway, Denmark, Finland, Germany back within 5% of 2019 waits by 2024 Q4")
 
     # 8 Q3 efficiency
-    sl = eff["spend_coef_within_income_group"]
-    d.slide("Q3 Efficiency: within each income group, more spending is only weakly associated with better waits and readmissions.", "Q3 · efficiency")
+    sl = eff["spend_coef_within_income_group"]; st_ = eff["staff_coef_within_income_group"]
+    d.slide("Q3 Efficiency: within each income group, more spend and staff go with somewhat better outcomes, but the evidence is inconclusive.", "Q3 · efficiency")
     d.image("Q3_efficiency_frontier", 40, 40, 600, 400)
     d.bullets(660, H - 130, [
-        f"+{sl['coef_per_log_usd']} SD per log-USD (95% CI {sl['ci95'][0]} to {sl['ci95'][1]}; 32 countries).",
-        "Best for their spend: New Zealand, Finland, Sweden. Worst: France, Italy, Brazil.",
-        "Judged between countries: regional spend barely differs within a country (CV 3.6%).",
-        "Spend was not associated with recovery. Nominal USD, not PPP.",
+        f"Per dollar: +{sl['coef_per_log_usd']} SD per log-USD (95% CI {sl['ci95'][0]} to {sl['ci95'][1]}).",
+        f"Per staff member: +{st_['coef_per_log_staff']} SD (95% CI {st_['ci95'][0]} to {st_['ci95'][1]}).",
+        f"Clearly best for their spend: {' and '.join(eff['clearly_best_rank_p95_le_8'])}. Clearly worst: {', '.join(eff['clearly_worst_rank_p05_ge_25'])}.",
+        "Judged between countries: regional spend barely differs within a country. Nominal USD, not PPP.",
     ], size=12, width=260, gap=8)
 
     # 9 SDG 12 impact
-    cv = ex["cost_value"]
-    d.slide(f"Matching the best regions in its own country releases about {typ:.0f}% of a typical region's bed-days, mostly via length of stay.", "SDG 12 · impact (estimate)")
+    oc = imp["owned_case"]
+    d.slide(f"{oc['regions_with_any_owned_gap']} of 212 regions own a gap. Closing it releases about {oc['share_pct_among_owned_regions']['median']:.1f}% of their bed-days, mostly via length of stay.", "SDG 12 · impact (estimate)")
     d.image("M10_impact_bed_days_by_country", 40, 40, 400, 400)
-    d.callout(460, 350, 220, f"{ex['bed_days_central'] / 1000:,.0f}k bed-days", f"a year for {ex['system_code']} (range {ex['bed_days_low_case'] / 1000:,.0f}k–{ex['bed_days_high_case'] / 1000:,.0f}k)")
-    d.callout(700, 350, 220, f"≈{ex['beds_equiv_freed']:,.0f} beds", "worth of capacity at 80% occupancy")
-    d.callout(460, 255, 220, f"{ex['extra_admissions_if_refilled'] / 1000:,.0f}k patients", "more admissions a year if the capacity is reused", ORANGE)
-    d.callout(700, 255, 220, f"£{cv[1] / 1e6:,.0f}m", f"capacity value at £346 NHS marginal bed-day (£{cv[0] / 1e6:,.0f}m–£{cv[2] / 1e6:,.0f}m)")
-    d.callout(460, 160, 460, f"{ex['if_beds_closed_tco2e_low_central_high'][0] / 1000:,.0f}k–{ex['if_beds_closed_tco2e_low_central_high'][2] / 1000:,.0f}k tCO2e",
-              f"a year, only if ≈{ex['beds_equiv_freed']:,.0f} beds were taken out of use: three published per-bed-day footprints (cited)", GREY)
-    d.text(460, 130, f"{100 * imp['share_of_bed_days_from_los_lever']:.0f}% from length of stay; no case-mix data. Against the national average: {imp['sensitivity_median_share_pct']['median|occ=central']:.1f}%.", 10, INK2, width=460)
+    d.callout(460, 350, 220, f"≈{r2(ow['owned_bed_days']) / 1000:,.0f}k bed-days", f"a year for {ow['system_code']}, owned gaps closed to the UK average")
+    d.callout(700, 350, 220, f"≈{r2(ow['owned_beds_equiv']):,.0f} beds", "worth of capacity at 80% occupancy")
+    d.callout(460, 255, 220, f"≈{r2(ow['owned_admissions_if_refilled']) / 1000:,.0f}k patients", "more admissions a year if the capacity is reused", ORANGE)
+    d.callout(700, 255, 220, f"≈£{r2(ow['cost_owned_gbp']) / 1e6:,.0f}m", "capacity value at £346 NHS marginal excess bed day (2017/18)")
+    d.callout(460, 160, 460, f"{r2(ow['tco2e_owned_low_high'][0]) / 1000:,.1f}k–{r2(ow['tco2e_owned_low_high'][1]) / 1000:,.0f}k tCO2e",
+              "a year, only if that capacity were taken out of use (published per-bed-day footprints; two of three from secondary sources)", GREY)
+    d.text(460, 130, f"Ambition case (every region to its country's best quartile): about {imp['all_212_regions']['share_of_occupied_bed_days_pct']['median']:.0f}% for a typical region. 84% via length of stay; no case-mix data.", 10, INK2, width=460)
 
     # 10 nulls
-    d.slide("What does not explain it: nothing we measured predicts recovery, and machine learning added nothing.", "Honest nulls")
+    d.slide("What does not explain it: no pre-pandemic, spending or workforce measure explains recovery or strain within a country.", "Honest nulls")
     d.bullets(40, H - 130, [
-        f"{n_fdr} of 32 tested associations survive multiple-testing correction: pre-pandemic load, spend, vacancies and burnout, within and between countries (income-adjusted).",
-        "A tempting story failed: burnout and ED both hit their worst in 2022, but countries whose burnout rose more saw smaller ED falls. Calendar coincidence.",
+        f"Confirmatory driver tests: {n_fdr} of 32 survive correction for multiple testing (income-adjusted between countries).",
+        "Exploratory tests: 5 of 35 survived. Regions hit harder by the shock still carry a small part of it (0.25 weeks per week of shock: the same gauge, partly mechanical).",
+        "A tempting story failed: burnout and ED were both worst in 2022, but countries whose burnout rose more saw smaller ED falls. Unexplained, and opposite to the story.",
         "An apparent burnout-strain link (+0.36 SD) was circular: it vanished once vacancy, a strain component, was removed (−0.03).",
-        "Gradient boosting never beat a linear model under country-grouped cross-validation; recovery was unpredictable for both (out-of-fold R² below 0). So the product uses no ML model.",
-        "Board implication: there is no measured early-warning signal for recovery here. Monitor the gauges directly, against national peers.",
+        "Gradient boosting was not reliably better than a linear model; neither predicted recovery (out-of-fold R² below 0). The product uses no ML model.",
     ], size=14, width=880, gap=10)
 
     # 11 recommendations
     d.slide("Act where you own the gap. Coordinate where you share it.", "Recommendations for the board")
-    rows = [("1", "Benchmark every gauge against national peers before funding a programme", "Immediate"),
-            ("2", "Length-of-stay target vs the best regions in your country, after a case-mix review", "Reversible"),
-            ("3", "Readmission target where your gap is beyond noise", "Reversible"),
-            ("4", "Coordinate nationally on ED and waits; regional action only where beyond noise", "Medium term"),
-            ("5", "Before buying capacity, release your own; require outcome evidence for spend", "Procurement"),
-            ("6", "Collect admissions, case mix, occupancy, cost per bed-day, waste and energy data", "Long term")]
+    rows = [("1", "Benchmark every gauge against national peers before funding a programme", "All regions"),
+            ("2", f"Length-of-stay target to the national average, after a case-mix review", f"{ac['los']} regions"),
+            ("3", "Readmission target where above the national average beyond noise", f"{ac['readm']} regions"),
+            ("4", "Propose a joint national ED and waits programme; act regionally only beyond noise", f"{ac['nat']} regions"),
+            ("5", "Treat spend increases as unproven for recovery; release owned capacity first", "Procurement"),
+            ("6", "Collect admissions, case mix, occupancy, cost, waste and energy data", "Long term")]
     y = H - 125
     for num, act, kind in rows:
         c.setFillColor(LIGHT); c.roundRect(40, y - 14, 880, 40, 5, fill=1, stroke=0)
@@ -224,11 +235,11 @@ def build(out: Path):
     # 12 trust
     d.slide("Why you can trust these numbers, and where they stop.", "Method, limits, reproducibility")
     d.bullets(40, H - 125, [
-        "Every number regenerates from raw data with one command; 33 automated tests, including chart footers and app pages.",
-        "Two independent methodological reviews (40 findings). They caught a one-sided test, a circular driver and a cherry-picked example; all fixed.",
-        "Data: synthetic. Supply, waste and emissions are proxies; occupancy and case mix are assumptions; crude rates never ranked across countries.",
-        "Fragile: exact strain ranks (weights), the size of the readmission share (weighting), and bed-days (benchmark choice, about 4×).",
-        f"Robust: ED not recovered anywhere; ~86% of ED, waits and ICU differences national; readmissions the most regional gauge.",
+        "Every number regenerates from raw data with one command (verified on a fresh clone); 35 automated tests, including chart footers and app pages.",
+        "Independent reviews at three stages, two reviewers at the end (one on a different model). They caught a one-sided test, a circular driver and inconsistent claims; all fixed.",
+        "Data: synthetic, so the shares describe the scenario; supply, waste and emissions are proxies; occupancy and case mix are assumptions; crude rates never ranked across countries.",
+        "Fragile: exact strain ranks (weights), the size of the readmission share (weighting), bed-days (benchmark: about 4×).",
+        "Robust: ED not recovered in any country; 86–87% of ED, waits and ICU differences national (region-weighted); readmissions the most regional gauge.",
     ], size=13, width=880, gap=10)
     d.text(40, 70, f"App: {APP_URL}  ·  Code and data: public GitHub repository (see README)", 12, BLUE, "Helvetica-Bold")
     d.save()

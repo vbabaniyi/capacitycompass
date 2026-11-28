@@ -51,6 +51,10 @@ def region_inputs(panel: pd.DataFrame) -> pd.DataFrame:
         d[col + "_raw"] = d[col]
         d[col] = d.groupby("country_id")[col].transform("mean") + lam * dev
         d[f"reliability_{col}"] = round(lam, 4)
+        # owned gap: above the national average by more than 2 standard errors of an 8-quarter mean
+        se = (s2_noise / 8) ** 0.5
+        d[f"{col}_se"] = se
+        d[f"{col}_owned"] = (d[col + "_raw"] - d.groupby("country_id")[col + "_raw"].transform("mean")) > 2 * se
     d["beds"] = d.beds_per_1000 * d.pop_k
     d["n_regions_in_country"] = d.groupby("country_id").system_code.transform("size")
     return d
@@ -90,6 +94,26 @@ def estimate(d: pd.DataFrame, benchmark: str = "best_quartile", occupancy: float
     return out
 
 
+def estimate_owned(d: pd.DataFrame, occupancy: float = 0.80) -> pd.DataFrame:
+    """Conservative case: only gaps a region owns (above its national average beyond noise) are closed, and only to
+    the national average. Regions with no owned gap contribute nothing."""
+    e = estimate(d, "median", occupancy)
+    g = np.where(d.readm_owned, e.readm_gap_pts / 100, 0.0)
+    lb = np.where(d.los_owned, np.minimum(d.los, e.los_bench), d.los)
+    obd = e.occupied_bed_days
+    e["readm_gap_pts"] = g * 100
+    e["los_gap_days"] = d.los - lb
+    e["readmissions_avoided"] = e.admissions * g
+    e["bed_days_total"] = obd * (1 - (1 - g) * lb / d.los)
+    e["bed_days_readm"] = obd * g * lb / d.los
+    e["bed_days_los"] = e.bed_days_total - e.bed_days_readm
+    e["beds_equiv_freed"] = e.bed_days_total / (365 * occupancy)
+    e["share_of_occupied_bed_days"] = e.bed_days_total / obd
+    e["extra_admissions_if_refilled"] = e.bed_days_total / pd.Series(lb, index=d.index)
+    e["benchmark"] = "owned gaps only, to national average"
+    return e
+
+
 def environmental(bed_days: float, f: dict, income_group: str = "High income", occupancy: float = 0.80) -> dict:
     c = f["carbon_kgco2e_per_bed_day"]
     hz = f["hazardous_waste_kg_per_bed_per_day"]
@@ -125,6 +149,13 @@ def run():
     reg["cost_value_low_case"] = reg.apply(lambda r: r.bed_days_low_case * COST[r.country_name]["value"] if r.country_name in COST else np.nan, axis=1)
     reg["cost_value_high_case"] = reg.apply(lambda r: r.bed_days_high_case * COST[r.country_name]["value"] if r.country_name in COST else np.nan, axis=1)
     reg["cost_currency"] = reg.country_name.map(lambda c: COST[c]["currency"] if c in COST else None)
+    owned = estimate_owned(d, OCC["central"])
+    reg["owned_bed_days"] = owned.bed_days_total
+    reg["owned_share"] = owned.share_of_occupied_bed_days
+    reg["owned_readmissions"] = owned.readmissions_avoided
+    reg["owned_admissions_if_refilled"] = owned.extra_admissions_if_refilled
+    reg["owned_beds_equiv"] = owned.beds_equiv_freed
+    reg["readm_owned"], reg["los_owned"] = d.readm_owned, d.los_owned
     reg.reset_index().to_parquet(PROCESSED / "region_impact.parquet", index=False)
 
     unshrunk = estimate(d.assign(readm=d.readm_raw, los=d.los_raw), "best_quartile", OCC["central"])
@@ -143,6 +174,8 @@ def run():
                 "cost_currency_basis": COST.get(row.country_name)}
 
     uk = reg[reg.country_name == "United Kingdom"].sort_values("share_of_occupied_bed_days")
+    has_owned = reg[(reg.readm_owned | reg.los_owned)]
+    uk_owned = has_owned[has_owned.country_name == "United Kingdom"].sort_values("owned_bed_days")
     summary = {
         "method": "Bed-days from readmission and LOS gaps vs national peers (pooled best-quartile benchmark, shrinkage-adjusted); combined without double counting",
         "all_212_regions": {"share_of_occupied_bed_days_pct": dist(reg.share_of_occupied_bed_days * 100), "bed_days_per_100k": dist(reg.bed_days_per_100k),
@@ -154,6 +187,19 @@ def run():
         "reliability_shrinkage": {"readm": float(reg.reliability_readm.iloc[0]), "los": float(reg.reliability_los.iloc[0])},
         "shrinkage_effect_median_share_pct": {"shrunk": round(float(reg.share_of_occupied_bed_days.median() * 100), 2),
                                               "unshrunk": round(float(unshrunk.share_of_occupied_bed_days.median() * 100), 2)},
+        "owned_case": {"regions_with_owned_los_gap": int(reg.los_owned.sum()), "regions_with_owned_readm_gap": int(reg.readm_owned.sum()),
+                       "regions_with_any_owned_gap": int(len(has_owned)),
+                       "share_pct_among_owned_regions": dist(has_owned.owned_share * 100),
+                       "share_pct_all_212": dist(reg.owned_share * 100),
+                       "note": "Close only gaps above the national average beyond 2 SE (8-quarter mean), to the national average"},
+        "uk_owned_example": (lambda r: {"system_code": r.system_code, "readm_owned": bool(r.readm_owned), "los_owned": bool(r.los_owned),
+                                        "readm": round(r.readm, 2), "los": round(r.los, 2),
+                                        "owned_bed_days": round(r.owned_bed_days), "owned_share_pct": round(100 * r.owned_share, 2),
+                                        "owned_readmissions": round(r.owned_readmissions), "owned_beds_equiv": round(r.owned_beds_equiv),
+                                        "owned_admissions_if_refilled": round(r.owned_admissions_if_refilled),
+                                        "ambition_bed_days": round(r.bed_days_total), "ambition_share_pct": round(100 * r.share_of_occupied_bed_days, 2),
+                                        "cost_owned_gbp": round(r.owned_bed_days * COST["United Kingdom"]["value"]),
+                                        "tco2e_owned_low_high": [round(r.owned_bed_days * 37.9 / 1000), round(r.owned_bed_days * 125 / 1000)]})(uk_owned.iloc[len(uk_owned) // 2]) if len(uk_owned) else None,
         "uk_median_example": example(uk.iloc[len(uk) // 2]),
         "uk_largest_example": example(uk.iloc[-1]),
         "factors_note": "Carbon factors are three published settings (English trust 2022-23; US acute unit FY2017; whole-NHS average), not a probability range. They are average footprints and apply only if the released capacity is taken out of use.",

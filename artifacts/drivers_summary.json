@@ -1,6 +1,7 @@
 {
   "associations_surviving_fdr": [],
-  "n_tests": 33,
+  "n_tests": 32,
+  "n_tests_note": "excludes the circularity demonstration row (not a test of a driver)",
   "complexity_dividend": {
     "strain": {
       "linear": {

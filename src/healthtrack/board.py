@@ -49,7 +49,8 @@ def build() -> pd.DataFrame:
     impact = pd.read_parquet(PROCESSED / "region_impact.parquet").set_index("system_id")
     ovs = own_vs_shared(panel)
     impact = impact.rename(columns={"readm": "readm_2324", "los": "los_2324"})  # shrinkage-adjusted 2023-24 inputs of the gaps
-    keep_imp = ["readm_2324", "los_2324", "readm_bench", "los_bench", "readm_gap_pts", "los_gap_days", "readmissions_avoided", "bed_days_readm", "bed_days_los",
+    keep_imp = ["readm_owned", "los_owned", "owned_bed_days", "owned_share", "owned_readmissions", "owned_beds_equiv",
+                "owned_admissions_if_refilled", "readm_2324", "los_2324", "readm_bench", "los_bench", "readm_gap_pts", "los_gap_days", "readmissions_avoided", "bed_days_readm", "bed_days_los",
                 "bed_days_total", "bed_days_low_case", "bed_days_high_case", "beds_equiv_freed", "extra_admissions_if_refilled",
                 "tco2e_low", "tco2e_central", "tco2e_high", "solid_waste_t_central", "hazardous_waste_t_low", "hazardous_waste_t_high",
                 "share_of_occupied_bed_days", "beds", "cost_value_central", "cost_value_low_case", "cost_value_high_case", "cost_currency"]
@@ -58,8 +59,20 @@ def build() -> pd.DataFrame:
     return b
 
 
+def advice_counts(b: pd.DataFrame) -> dict:
+    """How many regions each recommendation rule fires for (authority-level view; Mission 16 review)."""
+    from .advice import recommendations
+    counts = {}
+    for r in b.reset_index().to_dict("records"):
+        for x in recommendations(r):
+            k = f"{x['kind']}: {x['headline']}"
+            counts[k] = counts.get(k, 0) + 1
+    return {"rule_counts": dict(sorted(counts.items(), key=lambda kv: -kv[1])), "n_regions": int(len(b))}
+
+
 def main():
     b = build()
+    (ARTIFACTS / "advice_counts.json").write_text(json.dumps(advice_counts(b), indent=1))
     print(b.shape, int(b.filter(like="_own_beyond_noise").sum().sum()), "own-part flags beyond noise")
     print(b.filter(like="_own_beyond_noise").mean().round(3).to_dict())
 

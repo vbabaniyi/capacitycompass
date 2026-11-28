@@ -2,7 +2,7 @@
 
 ## Before the session
 1. Open the deployed app URL in a fresh browser tab; check the Board briefing loads (it is cached after first load).
-2. Pre-open `Your region` with GBR-R10 (URL `.../region?region=...` is shareable after selecting it once).
+2. Pre-open `Your region` with GBR-R07 (URL `.../region?region=...` is shareable after selecting it once).
 3. Have the deck PDF open in a second window as the fallback.
 4. Offline fallback: `.venv/Scripts/python.exe -m streamlit run app/Home.py` locally (no internet needed; data is in the repo).
 
@@ -10,7 +10,7 @@
 | Time | Action | Say |
 |---|---|---|
 | 0:00 | **Board briefing**: point at the five metric cards, then the signature chart | "ED is back in 0 of 32 countries; readmissions are 91% the region's own." |
-| 0:20 | Click **Your region** (GBR-R10 preselected) | "A board member picks their region." |
+| 0:20 | Click **Your region** (GBR-R07 preselected) | "A board member picks their region." |
 | 0:30 | Point at the three dials, then the own-vs-shared cards (grey = within noise) | "Coloured arrows are differences the region owns; grey ones are noise." |
 | 0:45 | Scroll to **What to do** | "Each recommendation cites its number and its caveat." |
 | 0:60 | Move the **occupancy** slider to 0.90, switch benchmark to **National average** | "The estimate is live: the benchmark is the board's choice." |

@@ -14,9 +14,9 @@ Deadline: 2026-11-29 ~04:30 local. The portal locks at the deadline hour: submit
 | Impact assessment: bed-days, readmissions, spend (UK/US), environmental ranges | `reports/impact_assessment.md` | `tests/test_impact.py`; cited factors in `configs/environmental_factors.yaml` |
 | Raw and processed data | `data/raw/` (read-only), `data/processed/` | SHA-256 hashes in `artifacts/dataset_manifest.json` |
 | Pitch deck: single PDF, 12 slides, name and team on title | `presentation/HealthTrack_Snickers_deck.pdf` | Page count 12; built by `presentation/build_deck.py` |
-| Script, Q&A sheet, demo guide | `presentation/` | Script ≈ 8.5 min with pauses |
+| Script, Q&A sheet, demo guide | `presentation/` | Script ≈ 8 min with pauses (917 words) |
 | Chart footer on every chart | `src/healthtrack/charts.py::finish` | Enforced in code + test |
-| Tests | `pytest` | 33 passing |
+| Tests | `pytest` | 35 passing |
 
 ## Only you can do these (they need your accounts)
 - [ ] **Create a public GitHub repository** and push: `git remote add origin <url>` then `git push -u origin master`

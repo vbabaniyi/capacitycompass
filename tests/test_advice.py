@@ -28,4 +28,17 @@ def test_readmission_rule_fires_only_with_real_gap(board):
     for r in board.to_dict("records"):
         kinds = [x["headline"] for x in recommendations(r)]
         has = any("readmission target" in k for k in kinds)
-        assert has == (r["readm_gap_pts"] >= 0.5 and r["readm_own_beyond_noise"] and r["readm_own_part"] > 0)
+        assert has == (bool(r["readm_owned"]) and r["readm_gap_pts"] >= 0.5)
+
+
+def test_advice_and_impact_agree_on_owned_gaps(board):
+    """The app must never say 'no owned gap' for a region the impact estimate credits with an owned gap."""
+    for r in board.to_dict("records"):
+        kinds = {x["kind"] for x in recommendations(r)}
+        if r["owned_bed_days"] > 0 and (r["readm_gap_pts"] >= 0.5 or r["los_gap_days"] >= 0.2):
+            assert "Maintain" not in kinds, r["system_code"]
+
+
+def test_no_every_weighting_claim(board):
+    for r in board.to_dict("records"):
+        assert all("every one of" not in x["evidence"] for x in recommendations(r))

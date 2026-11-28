@@ -416,6 +416,21 @@
         "Partial": 5
       }
     },
+    "waits_by_country": {
+      "country_majority_class_counts": {
+        "Not recovered": 16,
+        "Recovered": 9,
+        "Partial": 7
+      },
+      "country_mean_share_recovered_quantiles": [
+        0.442,
+        0.498,
+        0.941
+      ],
+      "within_country_sd_of_share_recovered": 0.09,
+      "between_country_sd_of_share_recovered": 0.213,
+      "note": "Waits recovery differs between countries, not between regions within a country (regional share of the gap 0%): region counts repeat country membership."
+    },
     "grid_note": "noise_k (1.5/2/3) changes no count because no region is within noise on ED; the grid is effectively one-dimensional in the partial-share threshold",
     "design_note": "No region recovered ED; the ED gap since 2019 is national by scenario design (regional share 2%). Waits is the discriminating gauge."
   },
@@ -472,6 +487,187 @@
         "Switzerland": -0.526
       },
       "rank_corr_with_vs_without_los": 0.772,
+      "staff_coef_within_income_group": {
+        "coef_per_log_staff": 0.682,
+        "ci95": [
+          -0.098,
+          1.462
+        ],
+        "p": 0.0864,
+        "n": 32
+      },
+      "clearly_best_rank_p95_le_8": [
+        "Finland",
+        "New Zealand"
+      ],
+      "clearly_worst_rank_p05_ge_25": [
+        "Brazil",
+        "France",
+        "South Korea"
+      ],
+      "rank_intervals": {
+        "New Zealand": {
+          "resid_rank": 1,
+          "resid_rank_p05": 1,
+          "resid_rank_p95": 1
+        },
+        "Finland": {
+          "resid_rank": 2,
+          "resid_rank_p05": 2,
+          "resid_rank_p95": 5
+        },
+        "Sweden": {
+          "resid_rank": 3,
+          "resid_rank_p05": 2,
+          "resid_rank_p95": 10
+        },
+        "T\u00fcrkiye": {
+          "resid_rank": 4,
+          "resid_rank_p05": 2,
+          "resid_rank_p95": 12
+        },
+        "Mexico": {
+          "resid_rank": 5,
+          "resid_rank_p05": 3,
+          "resid_rank_p95": 15
+        },
+        "Japan": {
+          "resid_rank": 6,
+          "resid_rank_p05": 3,
+          "resid_rank_p95": 15
+        },
+        "India": {
+          "resid_rank": 7,
+          "resid_rank_p05": 3,
+          "resid_rank_p95": 14
+        },
+        "Germany": {
+          "resid_rank": 8,
+          "resid_rank_p05": 5,
+          "resid_rank_p95": 16
+        },
+        "Rwanda": {
+          "resid_rank": 9,
+          "resid_rank_p05": 5,
+          "resid_rank_p95": 17
+        },
+        "Norway": {
+          "resid_rank": 10,
+          "resid_rank_p05": 6,
+          "resid_rank_p95": 17
+        },
+        "Canada": {
+          "resid_rank": 11,
+          "resid_rank_p05": 6,
+          "resid_rank_p95": 19
+        },
+        "United States": {
+          "resid_rank": 12,
+          "resid_rank_p05": 6,
+          "resid_rank_p95": 20
+        },
+        "Egypt": {
+          "resid_rank": 13,
+          "resid_rank_p05": 5,
+          "resid_rank_p95": 21
+        },
+        "Spain": {
+          "resid_rank": 14,
+          "resid_rank_p05": 7,
+          "resid_rank_p95": 19
+        },
+        "South Africa": {
+          "resid_rank": 15,
+          "resid_rank_p05": 9,
+          "resid_rank_p95": 19
+        },
+        "Uganda": {
+          "resid_rank": 16,
+          "resid_rank_p05": 8,
+          "resid_rank_p95": 25
+        },
+        "Ireland": {
+          "resid_rank": 17,
+          "resid_rank_p05": 10,
+          "resid_rank_p95": 22
+        },
+        "Denmark": {
+          "resid_rank": 18,
+          "resid_rank_p05": 13,
+          "resid_rank_p95": 21
+        },
+        "Austria": {
+          "resid_rank": 19,
+          "resid_rank_p05": 15,
+          "resid_rank_p95": 22
+        },
+        "Malawi": {
+          "resid_rank": 20,
+          "resid_rank_p05": 8,
+          "resid_rank_p95": 27
+        },
+        "Kenya": {
+          "resid_rank": 21,
+          "resid_rank_p05": 15,
+          "resid_rank_p95": 25
+        },
+        "Australia": {
+          "resid_rank": 22,
+          "resid_rank_p05": 16,
+          "resid_rank_p95": 26
+        },
+        "Ethiopia": {
+          "resid_rank": 23,
+          "resid_rank_p05": 11,
+          "resid_rank_p95": 29
+        },
+        "China": {
+          "resid_rank": 24,
+          "resid_rank_p05": 22,
+          "resid_rank_p95": 27
+        },
+        "Nigeria": {
+          "resid_rank": 25,
+          "resid_rank_p05": 21,
+          "resid_rank_p95": 29
+        },
+        "United Kingdom": {
+          "resid_rank": 26,
+          "resid_rank_p05": 23,
+          "resid_rank_p95": 29
+        },
+        "Netherlands": {
+          "resid_rank": 27,
+          "resid_rank_p05": 21,
+          "resid_rank_p95": 30
+        },
+        "Switzerland": {
+          "resid_rank": 28,
+          "resid_rank_p05": 22,
+          "resid_rank_p95": 32
+        },
+        "South Korea": {
+          "resid_rank": 29,
+          "resid_rank_p05": 25,
+          "resid_rank_p95": 31
+        },
+        "Brazil": {
+          "resid_rank": 30,
+          "resid_rank_p05": 28,
+          "resid_rank_p95": 32
+        },
+        "Italy": {
+          "resid_rank": 31,
+          "resid_rank_p05": 24,
+          "resid_rank_p95": 32
+        },
+        "France": {
+          "resid_rank": 32,
+          "resid_rank_p05": 27,
+          "resid_rank_p95": 32
+        }
+      },
+      "south_korea_note": "On its income group's spend frontier only because it is the lowest high-income spender (frontier by construction); its outcome residual is among the worst",
       "caveats": [
         "nominal USD, not PPP",
         "lowest spender in each income group is on its frontier by construction",

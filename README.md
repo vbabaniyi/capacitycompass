@@ -34,7 +34,7 @@ bed-days, patients, money and environmental impact.
 1. **An own-vs-shared decomposition** of every gauge into the part shared with the region's country and the part the
    region owns, with noise removed (nested variance components, validated on simulated data, bootstrap CIs).
 2. **Three transparent board models:** a strain index (weights shown, tested under 2,000 weightings), a per-gauge recovery
-   classification against each region's own 2018–19 baseline, and an efficiency frontier within income groups.
+   classification against each region's own 2018–19 baseline, and outcomes per dollar and per staff member within income groups.
 3. **An SDG 12 impact estimate:** bed-days released by matching the best regions in the same country on length of stay
    and readmissions, converted to patients, cited costs and cited environmental factors (stated as ranges and as
    conditional where they depend on taking capacity out of use).
@@ -42,8 +42,22 @@ bed-days, patients, money and environmental impact.
    what to do, and what closing its gaps would release.
 
 ### Key findings (in this scenario)
+The numbers describe how this synthetic scenario was generated; the method is what transfers to real data.
+
 | # | Finding | Number | How measured |
 |---|---|---|---|
+| 1 | ICU occupancy is back; ED timeliness is not | ED 4-hour below 2018–19 in **all 32 countries** at every tolerance (gaps 5.8–16.1 pts; mean −9.7, CI −10.5 to −8.9); ICU occupancy within ±2 pts in all 32 | 2024 vs each region's 2018–19 mean; bootstrap over countries |
+| 2 | Most of a region's position is shared with its country; readmissions are the most its own | Own share of between-region differences: ED 13%, waits 14%, ICU 14%, stay 3%, **readmissions 91%** (78% → 42% raw when people, not regions, are counted) | Nested variance components; permutation placebo; stable 2022–24 |
+| 3 | Owned gaps release capacity, mostly through length of stay | **90 of 212** regions own a gap; closing it to the national average releases a median **4.5%** of their bed-days (84% via length of stay) | Shrinkage-adjusted rates; beyond-noise rule; occupancy assumed 70–90% |
+| 4 | No pre-pandemic, spending or workforce measure explains recovery or strain within a country | **0 of 32** confirmatory driver tests survive FDR; a gradient-boosted model is not reliably better than a linear one | Country-clustered, income-adjusted regressions; grouped CV |
+
+**Headline recommendation:** read every gauge against national peers and act where the region owns the gap: set
+length-of-stay and readmission targets where the region is above its national average beyond noise, and coordinate
+nationally on ED and waits. For GBR-R07, a UK region with both gaps, that is about **210,000 bed-days a year (≈710
+beds, ≈30,000 more admissions, ≈£72m of capacity at the NHS marginal excess-bed-day cost)**: an estimate, with ranges
+and caveats in [`reports/impact_assessment.md`](reports/impact_assessment.md).
+
+---|---|---|---|
 | 1 | Demand has normalised; throughput has not | ED 4-hour back to 2018–19 in **0 of 32** countries (gaps 5.8–16.1 pts; mean −9.7, CI −10.5 to −8.9); ICU occupancy back near baseline | 2024 vs each region's 2018–19 mean; bootstrap over countries |
 | 2 | Most of a region's position is national; readmissions are its own | Region's own share of between-region differences: ED 13%, waits 14%, ICU 14%, length of stay 3%, **readmissions 91%** (42% if regions are population-weighted) | Nested variance components, 2024 levels; stable 2022–24 |
 | 3 | Matching the best regions in the same country releases capacity, mostly via length of stay | Typical region **~5% of occupied bed-days** (1.2% against the national average); 84% from length of stay | Shrinkage-adjusted benchmarks; occupancy assumed 70–90% |
@@ -67,7 +81,8 @@ admissions, ≈£102m of capacity at the NHS marginal excess-bed-day cost)**: an
 | Trained models, saved with code to reproduce | [`artifacts/models/`](artifacts/models) (JSON parameters) + `src/healthtrack/models.py` |
 | Interactive dashboard | [`app/`](app) (Streamlit) |
 | Dataset, raw and processed | [`data/raw/`](data/raw) (read-only), [`data/processed/`](data/processed) |
-| Pitch deck (PDF, ≤12 slides) | [`presentation/`](presentation) |
+| Pitch deck (PDF, ≤12 slides) | [`presentation/HealthTrack_Snickers_deck.pdf`](presentation/HealthTrack_Snickers_deck.pdf) |
+| Demo video (< 10 MB) | `<add link or file once recorded>` (plan: [`presentation/demo_guide.md`](presentation/demo_guide.md)) |
 | Method, robustness, responsible use | [`reports/robustness_responsible_ai.md`](reports/robustness_responsible_ai.md), [`reports/data_quality_report.md`](reports/data_quality_report.md) |
 | Independent reviews and how they were resolved | [`review/`](review) |
 | Decisions and assumptions | [`DECISIONS.md`](DECISIONS.md) |
@@ -88,7 +103,7 @@ python -m venv .venv
 # regenerate every artifact from data/raw (about 5-10 minutes; chart export needs Chrome for kaleido)
 PYTHONPATH=src .venv/Scripts/python.exe -m healthtrack.pipeline      # PowerShell: $env:PYTHONPATH="src"
 
-# tests (33): data integrity, models, impact arithmetic, advice wording, figure footers, app pages (AppTest)
+# tests (35): data integrity, models, impact arithmetic, advice wording, figure footers, app pages (AppTest)
 .venv/Scripts/python.exe -m pytest
 
 # app

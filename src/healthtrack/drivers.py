@@ -125,7 +125,8 @@ def run():
     t = associations(d)
     cd = complexity_dividend(d)
     t.to_csv(ARTIFACTS / "drivers_associations.csv", index=False)
-    res = {"associations_surviving_fdr": t[t.survives_fdr].to_dict("records"), "n_tests": len(t),
+    res = {"associations_surviving_fdr": t[t.survives_fdr].to_dict("records"), "n_tests": int((~t.outcome.str.contains("circularity demo")).sum()),
+           "n_tests_note": "excludes the circularity demonstration row (not a test of a driver)",
            "complexity_dividend": cd}
     (ARTIFACTS / "drivers_summary.json").write_text(json.dumps(res, indent=2, default=str))
     return t, res

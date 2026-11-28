@@ -20,11 +20,11 @@ Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
 | 12 | Robustness & responsible AI | Yes | DONE (critic: 18 findings resolved, review/m12_review_resolution.md) | Sensitivity of rankings to benchmarks/weights; crude-rate guards; scientific-critic review |
 | 13 | Visualisation & storytelling | Yes | DONE (analytical_report.md; signature chart S1) | Signature board view; every figure has footer (tested) |
 | 14 | Streamlit app (★) | Yes | DONE (6 pages; AppTest 7 tests; agent API verified) | Overview, region explorer, strain/recovery/efficiency, impact; runs locally headless |
-| 15 | Integration & deployment (★) | Yes | IN PROGRESS (fresh-clone rerun; public deploy needs user's GitHub/Streamlit account) | App smoke test passes; deploy instructions; public URL needs user's GitHub/Streamlit account |
-| 16 | Adversarial review (★) | Yes | IN PROGRESS (Claude critic + second-model reviewer running) | Evidence packet; scientific-critic review; resolution ledger |
+| 15 | Integration & deployment (★) | Yes | DONE locally (fresh clone: pipeline + 33 tests pass, outputs identical); public deploy = user action | App smoke test passes; deploy instructions; public URL needs user's GitHub/Streamlit account |
+| 16 | Adversarial review (★) | Yes | DONE (2 reviewers incl. second model; 25 findings resolved/answered: review/m16_review_resolution.md) | Evidence packet; scientific-critic review; resolution ledger |
 | 17 | Presentation (★) | Yes | DONE (12-slide PDF, script ~8.5 min, judges Q&A, demo guide) | 12-slide PDF, script 8-9 min, judges' Q&A sheet |
-| 18 | Final improvements | Yes | TODO | Improvement register |
-| 19 | Submission verification (★) | Yes | TODO | Fresh-clone pipeline + tests pass; README; checklist |
+| 18 | Final improvements | Yes | DONE (owned vs ambition impact; placebo; staff efficiency; cache fix) | Improvement register |
+| 19 | Submission verification (★) | Yes | DONE locally (full pipeline from code, 35 tests, numbers spot-checked); remaining = user actions in SUBMISSION_CHECKLIST.md | Fresh-clone pipeline + tests pass; README; checklist |
 
 ## Not applicable (with justification)
 - Causal inference designs, survival analysis: synthetic data, no identification; brief §10 says skip.
@@ -65,3 +65,9 @@ Throughput not recovered: ED below baseline in 0/32 countries recovered (-5.8 to
 - Efficiency: country level within income group, LOS-free: spend +0.58 [-0.04, 1.20]; best NZ/Finland/Sweden; worst France/Italy/Brazil.
 - Strain: 5 robust-high (3-7 by cut-off); noise intervals 18 vs weight 93; PC1 41%, ICU opposes others.
 - Readmission regional share population-weighted raw 42% (unweighted 78%); still highest.
+
+## Mission 16 revisions
+- Impact: owned case (90 regions own a gap; median 4.5%) vs ambition (5.0% typical). Example GBR-R07: ~210k bed-days, ~710 beds, ~30k admissions, ~GBP 72m.
+- Placebo: shuffled countries -> ~98% regional: national structure is real.
+- Q3: spend +0.58 [-0.04,1.20], staff +0.68 [-0.10,1.46]; clearly best Finland/NZ; worst Brazil/France/South Korea.
+- Waits recovery by country 9/7/16. Tests: confirmatory 0/32; exploratory 5/35.

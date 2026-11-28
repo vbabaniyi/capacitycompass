@@ -45,6 +45,41 @@
     "shrunk": 4.95,
     "unshrunk": 5.38
   },
+  "owned_case": {
+    "regions_with_owned_los_gap": 51,
+    "regions_with_owned_readm_gap": 56,
+    "regions_with_any_owned_gap": 90,
+    "share_pct_among_owned_regions": {
+      "p10": 1.14,
+      "median": 4.46,
+      "p90": 10.03
+    },
+    "share_pct_all_212": {
+      "p10": 0.0,
+      "median": 0.0,
+      "p90": 7.23
+    },
+    "note": "Close only gaps above the national average beyond 2 SE (8-quarter mean), to the national average"
+  },
+  "uk_owned_example": {
+    "system_code": "GBR-R07",
+    "readm_owned": true,
+    "los_owned": true,
+    "readm": 15.11,
+    "los": 7.28,
+    "owned_bed_days": 207363,
+    "owned_share_pct": 5.87,
+    "owned_readmissions": 10295,
+    "owned_beds_equiv": 710,
+    "owned_admissions_if_refilled": 29637,
+    "ambition_bed_days": 366677,
+    "ambition_share_pct": 10.38,
+    "cost_owned_gbp": 71747642,
+    "tco2e_owned_low_high": [
+      7859,
+      25920
+    ]
+  },
   "uk_median_example": {
     "system_code": "GBR-R10",
     "readm": 12.57,

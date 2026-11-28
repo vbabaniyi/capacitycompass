@@ -278,6 +278,20 @@ def flagship_robustness(pp) -> dict:
             cm = pd.Series(x).groupby(rm.country_id).transform(lambda s_: np.average(s_, weights=w[s_.index]))
             iso.setdefault(m, {})[lab] = round(float(np.average((x - cm) ** 2, weights=w) / np.average((x - gm) ** 2, weights=w)), 3)
     out["raw_within_share_2024_weighting_isolated"] = iso
+    # placebo: shuffle regions across countries (keeping country sizes); a method that only restated the labels
+    # would still find national structure. Expect the regional share to jump towards 1 for every gauge.
+    rng = np.random.default_rng(3)
+    regions = L.drop_duplicates("system_id")[["system_id", "country_id"]]
+    plac = {}
+    for m, lg in [("ed_4hr_pct", 0), ("readmission_30d_pct", 0), ("avg_length_of_stay_days", 1)]:
+        vals = []
+        for _ in range(50):
+            perm = dict(zip(regions.system_id, rng.permutation(regions.country_id.to_numpy())))
+            d = L[["system_id"]].assign(country_id=L.system_id.map(perm), v=np.log(L[m]) if lg else L[m])
+            c, r, e = _nested_components(d, "v")
+            vals.append(r / (c + r) if c + r > 0 else np.nan)
+        plac[m] = {"placebo_regional_share_mean": round(float(np.nanmean(vals)), 3), "placebo_min": round(float(np.nanmin(vals)), 3)}
+    out["placebo_shuffled_countries_2024"] = plac
     return out
 
 

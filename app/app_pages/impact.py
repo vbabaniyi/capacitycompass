@@ -13,7 +13,7 @@ st.warning("The dataset has no supply, waste, procurement or emissions data. Eve
 
 a = imp["all_212_regions"]
 with st.container(horizontal=True):
-    st.metric("Typical region: bed-days releasable", f"{a['share_of_occupied_bed_days_pct']['median']:.1f}%", border=True,
+    st.metric("Ambition case: typical region, bed-days releasable", f"{a['share_of_occupied_bed_days_pct']['median']:.1f}%", border=True,
               delta_description=f"10th–90th percentile {a['share_of_occupied_bed_days_pct']['p10']:.1f}–{a['share_of_occupied_bed_days_pct']['p90']:.1f}%",
               help="Median over 212 regions, best-regions benchmark.")
     st.metric("Against the national average instead", f"{imp['sensitivity_median_share_pct']['median|occ=central']:.1f}%", border=True,
@@ -24,18 +24,22 @@ with st.container(horizontal=True):
 
 st.plotly_chart(lib.saved_figure("M10_impact_bed_days_by_country"), width="stretch", alt="Releasable bed-days by country, split by lever")
 
-ex = imp["uk_median_example"]
+oc = imp["owned_case"]
+ex = imp["uk_owned_example"]
 with st.container(border=True):
-    st.markdown(f"**Worked example: {ex['system_code']}, the median UK region.** Readmissions {ex['readm']:.1f}% vs {ex['readm_bench']:.1f}%; "
-                f"length of stay {ex['los']:.2f} vs {ex['los_bench']:.2f} days. About **{ex['bed_days_central']:,} bed-days a year** "
-                f"(range {ex['bed_days_low_case']:,}–{ex['bed_days_high_case']:,}), **{ex['extra_admissions_if_refilled']:,} more admissions** if reused, "
-                f"capacity worth **£{ex['cost_value'][1] / 1e6:,.0f}m** (£{ex['cost_value'][0] / 1e6:,.0f}m–£{ex['cost_value'][2] / 1e6:,.0f}m) at the NHS "
-                f"marginal excess-bed-day cost. Only if ~{ex['beds_equiv_freed']:,.0f} beds were taken out of use: "
-                f"{ex['if_beds_closed_tco2e_low_central_high'][0]:,}–{ex['if_beds_closed_tco2e_low_central_high'][2]:,} tCO2e a year.")
+    st.markdown(f"**Owned case (conservative).** {oc['regions_with_any_owned_gap']} of 212 regions are above their national average beyond noise "
+                f"on length of stay ({oc['regions_with_owned_los_gap']}) or readmissions ({oc['regions_with_owned_readm_gap']}). Closing only that gap, "
+                f"to the national average, releases a median **{oc['share_pct_among_owned_regions']['median']:.1f}%** of their occupied bed-days. "
+                f"The figures above are the **ambition case**: every region to its country's best quartile.")
+    st.markdown(f"**Worked example: {ex['system_code']}**, a UK region with both gaps (readmissions {ex['readm']:.1f}%, stay {ex['los']:.2f} days). "
+                f"Owned case: about **{ex['owned_bed_days']:,.0f} bed-days a year**, ≈{ex['owned_beds_equiv']:,.0f} beds, **{ex['owned_admissions_if_refilled']:,.0f} "
+                f"more admissions** if reused, capacity worth about **£{ex['cost_owned_gbp'] / 1e6:,.0f}m** at the NHS marginal excess-bed-day cost. "
+                f"Only if that capacity were taken out of use: {ex['tco2e_owned_low_high'][0]:,}–{ex['tco2e_owned_low_high'][1]:,} tCO2e a year. "
+                f"Ambition case: about {ex['ambition_bed_days']:,.0f} bed-days.")
 
 st.subheader("Factors and their sources", anchor=False)
 c = f["carbon_kgco2e_per_bed_day"]; cost = f["cost_per_bed_day"]
-rows = [("Carbon", f"{c[k]['value']} kg CO2e per bed-day", c[k]["setting"], c[k]["source"]) for k in ("low", "central", "high")]
+rows = [("Carbon", f"{c[k]['value']} kg CO2e per bed-day", c[k]["setting"], c[k]["source"] + (" (secondary: " + c[k]["verified_from"] + ")" if k != "central" else " (paper read)")) for k in ("low", "central", "high")]
 rows += [("Solid waste", "5.5 kg per hospitalisation day", "US acute unit", f["solid_waste_kg_per_bed_day"]["central"]["source"]),
          ("Hazardous waste", "0.5 (high income) / 0.2 (low income) kg per bed per day", "WHO averages", f["hazardous_waste_kg_per_bed_per_day"]["high"]["source"]),
          ("Cost (UK)", f"£{cost['united_kingdom']['value']} per excess bed day", cost["united_kingdom"]["basis"], cost["united_kingdom"]["source"]),
