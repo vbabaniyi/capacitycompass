@@ -24,7 +24,8 @@ def r2(x):
     return 0 if x == 0 else round(x, -int(floor(log10(abs(x)))) + 1)
 
 
-st.title("What your region owns", anchor=False)
+st.title("CapacityCompass", anchor=False)
+st.subheader("Find the strain. Free the capacity. What your region owns vs what it shares with its country.", anchor=False)
 st.caption("Healthcare operations analysis for a regional health authority board · 212 regions in 32 countries, 2018–2024 · "
            "synthetic Health Track scenario: the numbers describe this scenario; the method transfers")
 

@@ -1,4 +1,6 @@
-# Health Track analytical report: what your region owns
+# CapacityCompass analytical report: what your region owns
+
+**Find the strain. Free the capacity.**
 
 *For the board of a regional health authority (procurement, capacity and sustainability decisions).*
 *Team Snickers · Victor Babaniyi · Health Track (SDG 12)*
@@ -9,6 +11,9 @@
 > method notes are at the end, and every figure regenerates with `python -m healthtrack.pipeline`.
 
 ## Executive summary
+
+CapacityCompass separates each gauge into the part a region owns and the part it shares with its country, then
+estimates what closing the owned gaps would release. Four findings follow.
 
 **1. ICU occupancy is back; ED timeliness is not.** In 2024 ICU occupancy (a utilisation measure) is back near its
 2018–19 level (mean gap −0.2 points, 95% CI −0.4 to 0.03; within ±2 points in all 32 countries). ED 4-hour performance

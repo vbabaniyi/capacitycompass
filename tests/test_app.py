@@ -14,7 +14,7 @@ def app():
 
 def test_home_renders(app):
     assert not app.exception, app.exception
-    assert any("What your region owns" in t.value for t in app.title)
+    assert any("CapacityCompass" in t.value for t in app.title)
 
 
 @pytest.mark.parametrize("page", PAGES[1:])

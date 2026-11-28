@@ -51,7 +51,7 @@ def r2(x):
 class Deck:
     def __init__(self, path):
         self.c = canvas.Canvas(str(path), pagesize=(W, H))
-        self.c.setTitle("Health Track: what your region owns · Team Snickers")
+        self.c.setTitle("CapacityCompass: Find the strain. Free the capacity. · Team Snickers")
         self.c.setAuthor("Victor Babaniyi, Team Snickers")
         self.n = 0
 
@@ -85,7 +85,7 @@ class Deck:
         self.text(40, y, headline, 22, INK, "Helvetica-Bold", width=W - 80, leading=27)
         c.setFillColor(INK2); c.setFont("Helvetica", 7.5)
         c.drawString(40, 14, FOOTER + "  All results in this scenario; associations, not causes.")
-        c.drawRightString(W - 40, 14, f"Team Snickers · {self.n}/12")
+        c.drawRightString(W - 40, 14, f"CapacityCompass · Team Snickers · {self.n}/12")
 
     def image(self, name, x, y, w, h):
         im = Image.open(F / f"{name}.png")
@@ -115,8 +115,9 @@ def build(out: Path):
     # 1 title
     d.slide("")
     c = d.c
-    d.text(40, H - 150, "What your region owns", 44, INK, "Helvetica-Bold")
-    d.text(40, H - 190, "Separating what a regional health board can fix from what it shares with its country", 18, INK2)
+    d.text(40, H - 150, "CapacityCompass", 44, INK, "Helvetica-Bold")
+    d.text(40, H - 190, "Find the strain. Free the capacity.", 22, BLUE, "Helvetica-Bold")
+    d.text(40, H - 218, "Separating what a regional health board can fix from what it shares with its country", 16, INK2)
     d.text(40, H - 250, "Health Track · Healthcare Capacity, Supplies and Waste (SDG 12)", 14, INK)
     d.text(40, H - 272, "212 regions · 32 countries · 2018–2024", 14, INK)
     d.text(40, H - 340, "Victor Babaniyi", 20, INK, "Helvetica-Bold")

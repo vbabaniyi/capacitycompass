@@ -1,6 +1,11 @@
-# Health Track: what your region owns
+# CapacityCompass
 
-**Healthcare Capacity, Supplies and Waste (SDG 12) · Team Snickers · Victor Babaniyi**
+**Find the strain. Free the capacity.**
+
+CapacityCompass shows a regional health authority board which part of each performance gap it owns and which part it
+shares with its country, and what closing the owned gaps would release in bed-days, patients, money and environmental impact.
+
+**Health Track: Healthcare Capacity, Supplies and Waste (SDG 12) · Team Snickers · Victor Babaniyi**
 
 > **Synthetic data.** Every performance, workforce and spending figure in this project is simulated for the Health Track
 > scenario. It is not real health system performance. All results are *in this scenario*; associations, not causes.
@@ -30,7 +35,9 @@ Answer the brief's three questions for all 212 regions in 32 countries (2018–2
 Then: what links spending, workforce pressure, waits and length of stay to these, and what a board can release in
 bed-days, patients, money and environmental impact.
 
-### Proposed solution
+### Proposed solution: CapacityCompass
+*Find the strain. Free the capacity.* CapacityCompass has four parts:
+
 1. **An own-vs-shared decomposition** of every gauge into the part shared with the region's country and the part the
    region owns, with noise removed (nested variance components, validated on simulated data, bootstrap CIs).
 2. **Three transparent board models:** a strain index (weights shown, tested under 2,000 weightings), a per-gauge recovery
@@ -56,18 +63,6 @@ length-of-stay and readmission targets where the region is above its national av
 nationally on ED and waits. For GBR-R07, a UK region with both gaps, that is about **210,000 bed-days a year (≈710
 beds, ≈30,000 more admissions, ≈£72m of capacity at the NHS marginal excess-bed-day cost)**: an estimate, with ranges
 and caveats in [`reports/impact_assessment.md`](reports/impact_assessment.md).
-
----|---|---|---|
-| 1 | Demand has normalised; throughput has not | ED 4-hour back to 2018–19 in **0 of 32** countries (gaps 5.8–16.1 pts; mean −9.7, CI −10.5 to −8.9); ICU occupancy back near baseline | 2024 vs each region's 2018–19 mean; bootstrap over countries |
-| 2 | Most of a region's position is national; readmissions are its own | Region's own share of between-region differences: ED 13%, waits 14%, ICU 14%, length of stay 3%, **readmissions 91%** (42% if regions are population-weighted) | Nested variance components, 2024 levels; stable 2022–24 |
-| 3 | Matching the best regions in the same country releases capacity, mostly via length of stay | Typical region **~5% of occupied bed-days** (1.2% against the national average); 84% from length of stay | Shrinkage-adjusted benchmarks; occupancy assumed 70–90% |
-| 4 | Nothing measured predicts recovery or explains strain within a country | **0 of 32** driver associations survive FDR; gradient boosting never beats a linear model | Country-clustered, income-adjusted regressions; grouped CV |
-
-**Headline recommendation:** read every gauge against national peers and act where the region owns the gap: set
-length-of-stay and readmission targets against the best regions in the same country, and coordinate nationally on ED
-and waits. For the median UK region (GBR-R10) that is about **296,000 bed-days a year (≈1,010 beds, ≈44,000 more
-admissions, ≈£102m of capacity at the NHS marginal excess-bed-day cost)**: an estimate, with ranges and caveats in
-[`reports/impact_assessment.md`](reports/impact_assessment.md).
 
 ---
 

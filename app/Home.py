@@ -1,4 +1,4 @@
-"""Health Track board app: entry point. Run from the repo root: streamlit run app/Home.py"""
+"""CapacityCompass board app (Health Track): entry point. Run from the repo root: streamlit run app/Home.py"""
 import sys
 from pathlib import Path
 
@@ -11,7 +11,7 @@ import streamlit as st  # noqa: E402
 
 from healthtrack.config import FOOTER  # noqa: E402
 
-st.set_page_config(page_title="Health Track: what your region owns", page_icon=":material/local_hospital:", layout="wide")
+st.set_page_config(page_title="CapacityCompass: Find the strain. Free the capacity.", page_icon=":material/local_hospital:", layout="wide")
 
 PAGES = ROOT / "app" / "app_pages"
 page = st.navigation(
