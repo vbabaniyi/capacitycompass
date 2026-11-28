@@ -24,10 +24,10 @@ def signature_ownership(width=None) -> go.Figure:
     fig = go.Figure()
     fig.add_trace(go.Bar(y=lab, x=own, orientation="h", name="Region's own", marker_color=BLUE,
                          error_x=dict(type="data", symmetric=False, array=hi - own, arrayminus=own - lo, color=INK2, thickness=1.2, width=4),
-                         text=[f"{v:.0f}%" for v in own], textposition="inside", insidetextanchor="start", textfont=dict(color="#ffffff"),
+                         text=[f"{int(v + 0.5)}%" for v in own], textposition="inside", insidetextanchor="start", textangle=0, textfont=dict(color="#ffffff"),
                          hovertemplate="%{y}: %{x:.0f}% regional<extra></extra>"))
     fig.add_trace(go.Bar(y=lab, x=100 - own, orientation="h", name="Shared with the country", marker_color=CONTEXT,
-                         text=[f"{100 - v:.0f}%" for v in own], textposition="inside", insidetextanchor="end", textfont=dict(color="#191919"),
+                         text=[f"{100 - int(v + 0.5)}%" for v in own], textposition="inside", insidetextanchor="end", textangle=0, textfont=dict(color="#191919"),
                          hovertemplate="%{y}: %{x:.0f}% national<extra></extra>"))
     fig.update_layout(barmode="stack", bargap=0.35)
     fig.update_xaxes(range=[0, 100], ticksuffix="%", title="Share of the difference between regions (2024 levels)")
@@ -35,7 +35,7 @@ def signature_ownership(width=None) -> go.Figure:
                   "How much of the difference between one region and another belongs to the region itself vs the country it is in; 212 regions, 2024",
                   note="Nested variance components (country / region / quarterly noise), noise removed; bars = regional share with 95% CI "
                        "(bootstrap over countries). Stable in 2022 and 2023. Weighting regions by population lowers the readmission share (to about 42%, raw).",
-                  height=430, width=width)
+                  height=500, width=width)
 
 
 def region_trajectory(panel: pd.DataFrame, system_id: int, col: str, ylab: str, width=None, invert_note="") -> go.Figure:
@@ -75,30 +75,38 @@ def strain_components(board: pd.DataFrame, system_id: int, width=None) -> go.Fig
                   note="2024 values; vacancy from the 2024 staff survey. Bed shortage = fewer beds per 1,000 than average.", height=400, width=width)
 
 
-def efficiency_scatter(board: pd.DataFrame, system_id: int | None = None, width=None) -> go.Figure:
-    b = board.sort_values("log_spend")
-    front = b[b.on_frontier_spend]
+def efficiency_scatter(country_eff: pd.DataFrame, highlight_country: str | None = None, width=None) -> go.Figure:
+    """Q3 (revised after review): 32 countries, outcome without LOS vs spend, coloured by income group; robust frontier
+    countries (on their income group's frontier in >= 80% of bootstrap resamples) marked."""
+    c = country_eff.copy()
+    hi = c[c.income_group == "High income"].sort_values("outcome_nolos")
+    show = set(c[c.income_group != "High income"].country_name) | set(hi.country_name.head(3)) | set(hi.country_name.tail(3))
+    if highlight_country:
+        show.add(highlight_country)
+    c["label"] = np.where(c.country_name.isin(show), c.country_name, "")
     fig = go.Figure()
-    for inc, col in [("High income", BLUE), ("Upper middle income", ORANGE), ("Lower middle income", "#00b894"), ("Low income", CONTEXT_DARK)]:
-        d = b[b.income_group == inc]
-        fig.add_trace(go.Scatter(x=d.eff2324_health_spend_per_capita_usd, y=d.outcome_score, mode="markers", name=inc,
-                                 marker=dict(color=col, size=7, line=dict(color="#ffffff", width=1)), customdata=d.system_code,
-                                 hovertemplate="%{customdata}: USD %{x:,.0f}, outcome %{y:+.2f}<extra></extra>"))
-    fx = np.r_[front.eff2324_health_spend_per_capita_usd.values, b.eff2324_health_spend_per_capita_usd.max()]
-    fy = np.maximum.accumulate(np.r_[front.outcome_score.values, front.outcome_score.max()])
-    fig.add_trace(go.Scatter(x=fx, y=fy, mode="lines", line=dict(shape="hv", color=INK2, width=1.5, dash="dash"), name="Best achieved at this spend or less", hoverinfo="skip"))
-    if system_id is not None:
-        r = board.set_index("system_id").loc[system_id]
-        fig.add_trace(go.Scatter(x=[r.eff2324_health_spend_per_capita_usd], y=[r.outcome_score], mode="markers+text", name=r.system_code,
-                                 marker=dict(size=16, color="rgba(0,0,0,0)", line=dict(color=STATUS["critical"], width=3)),
-                                 text=[r.system_code], textposition="top center", hoverinfo="skip"))
-    fig.update_xaxes(type="log", title="Health spend per person per year, USD (nominal, log scale)")
-    fig.update_yaxes(title="Outcome score (shorter waits, fewer readmissions, shorter stays; 0 = average)")
-    return finish(fig, "Spending more is not associated with better waits, readmissions or stays overall",
-                  "212 regions, 2023–24 means; dashed step = the frontier (best outcome achieved by any region spending the same or less)",
-                  note="Slope 0.03 SD per log-USD (95% CI −0.04 to 0.10); within high-income countries r = 0.55. Lowest-spend regions sit on the frontier by "
-                       "construction. Korea and Japan score low mainly through long stays (structural). Nominal USD, not PPP.",
-                  height=520, width=width)
+    for inc, col, sym in [("High income", BLUE, "circle"), ("Upper middle income", ORANGE, "square"),
+                          ("Lower middle income", "#00b894", "diamond"), ("Low income", CONTEXT_DARK, "triangle-up")]:
+        d = c[c.income_group == inc]
+        fig.add_trace(go.Scatter(x=d.spend, y=d.outcome_nolos, mode="markers+text", name=inc, text=d.label,
+                                 textposition="top center", textfont=dict(size=10, color=INK2),
+                                 marker=dict(color=col, size=10, symbol=sym, line=dict(color="#ffffff", width=1)),
+                                 customdata=np.c_[d.frontier_membership_share * 100],
+                                 hovertext=d.country_name, hovertemplate="%{hovertext}: USD %{x:,.0f}; outcome %{y:+.2f}; on frontier in %{customdata[0]:.0f}% of resamples<extra></extra>"))
+    rob = c[c.frontier_membership_share >= 0.8]
+    fig.add_trace(go.Scatter(x=rob.spend, y=rob.outcome_nolos, mode="markers", name="Robust frontier (≥80% of resamples)",
+                             marker=dict(size=18, color="rgba(0,0,0,0)", line=dict(color=STATUS["good"], width=2)), hoverinfo="skip"))
+    if highlight_country is not None and highlight_country in set(c.country_name):
+        r = c.set_index("country_name").loc[highlight_country]
+        fig.add_trace(go.Scatter(x=[r.spend], y=[r.outcome_nolos], mode="markers", name=highlight_country,
+                                 marker=dict(size=22, color="rgba(0,0,0,0)", line=dict(color=STATUS["critical"], width=3)), hoverinfo="skip"))
+    fig.update_xaxes(type="log", title="Health spend per person per year, USD (nominal, log scale), 2023–24")
+    fig.update_yaxes(title="Outcome score: shorter waits, fewer readmissions (0 = average region)")
+    return finish(fig, "Within each income group, spending more is only weakly associated with better waits and readmissions",
+                  "32 countries (mean of their regions), 2023–24; length of stay excluded because it is structural (beds and model of care)",
+                  note="Spend coefficient within income group +0.58 SD per log-USD (95% CI −0.04 to 1.20, p = 0.07; n = 32). Green rings: on their income "
+                       "group's spend frontier in ≥80% of bootstrap resamples; the lowest spender in each group is on it by construction. Nominal USD, not PPP.",
+                  height=560, width=width)
 
 
 def recovery_distribution(board: pd.DataFrame, system_id: int | None = None, width=None) -> go.Figure:
