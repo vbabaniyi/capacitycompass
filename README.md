@@ -79,7 +79,7 @@ and caveats in [`reports/impact_assessment.md`](reports/impact_assessment.md).
 | Interactive dashboard | [`app/`](app) (Streamlit) |
 | Dataset, raw and processed | [`data/raw/`](data/raw) (read-only), [`data/processed/`](data/processed) |
 | Pitch deck (PDF, ≤12 slides) | [`presentation/HealthTrack_Snickers_deck.pdf`](presentation/HealthTrack_Snickers_deck.pdf) |
-| Demo video (< 10 MB) | `<add link or file once recorded>` (plan: [`presentation/demo_guide.md`](presentation/demo_guide.md)) |
+| Demo video (< 10 MB) | [`presentation/CapacityCompass_demo.mp4`](presentation/CapacityCompass_demo.mp4) (84 s, 1280×720, 2.8 MB, captioned, no audio; path: [`presentation/demo_guide.md`](presentation/demo_guide.md)) |
 | Method, robustness, responsible use | [`reports/robustness_responsible_ai.md`](reports/robustness_responsible_ai.md), [`reports/data_quality_report.md`](reports/data_quality_report.md) |
 | Independent reviews and how they were resolved | [`review/`](review) |
 | Decisions and assumptions | [`DECISIONS.md`](DECISIONS.md) |
