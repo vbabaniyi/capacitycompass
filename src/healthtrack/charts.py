@@ -22,11 +22,12 @@ FONT = "system-ui, -apple-system, Segoe UI, sans-serif"
 
 
 def finish(fig: go.Figure, title: str, subtitle: str = "", note: str = "", height: int = 480,
-           width: int = 900, right: int = 30) -> go.Figure:
-    """title = the finding (headline), subtitle = what/where/when measured, note = method/caveat line."""
+           width: int | None = 900, right: int = 30) -> go.Figure:
+    """title = the finding (headline), subtitle = what/where/when measured, note = method/caveat line.
+    width=None lets the figure fill its container (Streamlit app); notes then wrap for a ~760 px column."""
     # Plotly renders text between two "$" as LaTeX, which silently destroys titles: write currency as "USD".
     title, subtitle, note = (re.sub(r"\$\s?(?=[0-9])", "USD ", t).replace("$", "USD ") for t in (title, subtitle, note))
-    chars = max(60, int(width / 6.4))  # ~10.5px font: wrap so the note never runs off the canvas
+    chars = max(60, int((width or 760) / 6.4))  # ~10.5px font: wrap so the note never runs off the canvas
     wrapped = "<br>".join(textwrap.wrap(note, chars)) if note else ""
     foot = FOOTER + (f"<br>{wrapped}" if wrapped else "")
     n_lines = foot.count("<br>") + 1
@@ -37,7 +38,7 @@ def finish(fig: go.Figure, title: str, subtitle: str = "", note: str = "", heigh
         font=dict(family=FONT, size=12, color=INK),
         paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
         margin=dict(l=70, r=right, t=105 if subtitle else 75, b=bottom),
-        height=height, width=width,
+        height=height, width=width, autosize=width is None,
         legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1, font=dict(color=INK2)),
         hoverlabel=dict(bgcolor="#ffffff", font=dict(family=FONT, color=INK)),
     )

@@ -201,7 +201,7 @@ def fdh_gap(inp: np.ndarray, outp: np.ndarray) -> np.ndarray:
     order = np.argsort(inp)
     best = np.maximum.accumulate(outp[order])
     frontier = np.empty_like(outp); frontier[order] = best
-    # ties in input: use max over equal-input units
+    # exact ties in input are resolved by sort order (continuous spend: ties do not occur in this data)
     return frontier - outp
 
 
@@ -260,13 +260,120 @@ def efficiency(panel: pd.DataFrame, wf: pd.DataFrame) -> tuple[pd.DataFrame, dic
     return d, summary
 
 
+# ------------------------------------------------------------------ critic round M12: additional strain checks
+def strain_checks(panel, wf, out: pd.DataFrame) -> dict:
+    """(#9) noise-based rank intervals: resample the four 2024 quarters within each region (vacancy is one survey,
+    held fixed); (#9) within-country stability of strain_vs_peers 2023 vs 2024; (#10) PCA loadings and the index
+    without bed supply; (#8) robust-high membership if the cut-off moves +-5 ranks; (#11) nested variance share."""
+    from scipy.stats import spearmanr
+    from .strategy_checks import _nested_components
+    saved = json.loads((MODELS / "strain_index.json").read_text())
+    m = StrainIndex(); m.mean, m.sd = saved["mean"], saved["sd"]
+    q24 = panel[panel.year == LATEST]
+    vac = wf[wf.survey_year == LATEST].set_index("system_id").vacancy_rate_pct
+    cols = ["icu_occupancy_pct", "ed_4hr_pct", "elective_wait_weeks", "beds_per_1000"]
+    arr = {sid: g[cols].to_numpy() for sid, g in q24.groupby("system_id")}
+    ids = list(out.index)
+    rng = np.random.default_rng(7)
+    ranks = []
+    for _ in range(500):
+        rows = [arr[sid][rng.integers(0, len(arr[sid]), len(arr[sid]))].mean(axis=0) for sid in ids]
+        df = pd.DataFrame(rows, index=ids, columns=cols).assign(vacancy_rate_pct=vac.reindex(ids).values)
+        ranks.append(m.score(df).rank(ascending=False).to_numpy())
+    ranks = np.array(ranks)
+    noise_lo, noise_hi = np.percentile(ranks, [5, 95], axis=0)
+    out["noise_rank_p05"], out["noise_rank_p95"] = noise_lo.round().astype(int), noise_hi.round().astype(int)
+    x23 = region_year_inputs(panel, wf, 2023)
+    c23 = m.components(x23)
+    peer23 = c23 - c23.groupby(x23.country_id).transform("mean")
+    sv23 = (peer23 * pd.Series(m.weights)).sum(axis=1) / sum(m.weights.values())
+    peer_rho = float(spearmanr(out.strain_vs_peers, sv23.reindex(out.index)).statistic)
+    zcols = [f"z_{k}" for k in STRAIN_COMPONENTS]
+    z = out[zcols].to_numpy()
+    evals, evecs = np.linalg.eigh(np.corrcoef(z.T))
+    o = np.argsort(evals)[::-1]
+    pc1 = evecs[:, o[0]] * np.sign(evecs[:, o[0]].sum())
+    w_nb = np.array([0 if k == "bed_supply" else 0.25 for k in STRAIN_COMPONENTS])
+    s_nb = z @ w_nb
+    q = len(out) // 4
+    cutoff = {f"rank_p95 <= {q + d}": int((out.rank_p95 <= q + d).sum()) for d in (-5, 0, 5)}
+    qd = q24[["system_id", "country_id"] + cols].copy()
+    qd["vacancy_rate_pct"] = qd.system_id.map(vac)
+    qd["v"] = m.score(qd).to_numpy()
+    c, r, e = _nested_components(qd, "v")
+    return {"noise_rank_interval_width_90_median": int(np.median(noise_hi - noise_lo)),
+            "noise_rank_interval_top5": out.nsmallest(5, "strain_rank")[["system_code", "strain_rank", "noise_rank_p05", "noise_rank_p95", "rank_p05", "rank_p95"]].to_dict("records"),
+            "within_country_peer_strain_spearman_2023_vs_2024": round(peer_rho, 3),
+            "pca_explained_share": [round(float(v / evals.sum()), 3) for v in evals[o]],
+            "pc1_loadings": dict(zip(STRAIN_COMPONENTS, np.round(pc1, 3).tolist())),
+            "spearman_with_vs_without_beds": round(float(spearmanr(out.strain, s_nb).statistic), 3),
+            "robust_high_count_by_cutoff": cutoff,
+            "nested_share_between_countries": round(c / (c + r), 3), "nested_share_regional": round(r / (c + r), 3),
+            "icu_direction_note": "ICU occupancy is a strain component in the brief's specification (higher = less headroom); in 2024 it correlates -0.49 with ED shortfall and -0.33 with bed shortage, so the index partly offsets itself (see PC1 loadings)."}
+
+
+# ------------------------------------------------------------------ critic round M12 (#13): country-level efficiency
+def efficiency_country(eff: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Efficiency judged between countries (within-country spend CV ~3.6% is noise), within income group, with a
+    LOS-free outcome as primary (LOS is structural). Country value = mean of its regions. FDH frontier within each
+    income group; frontier membership bootstrapped by resampling regions within countries (300 reps)."""
+    agg = eff.groupby("country_name").agg(income_group=("income_group", "first"), outcome_nolos=("outcome_score_no_los", "mean"),
+                                          outcome_all=("outcome_score", "mean"), spend=("health_spend_per_capita_usd", "mean"),
+                                          staff=("staff_per_1000", "mean"), n=("system_code", "size"))
+    agg["log_spend"], agg["log_staff"] = np.log(agg.spend), np.log(agg.staff)
+    m = smf.ols("outcome_nolos ~ log_spend + C(income_group)", agg).fit(cov_type="HC3")
+    agg["resid_nolos"] = m.resid
+    m_all = smf.ols("outcome_all ~ log_spend + C(income_group)", agg).fit(cov_type="HC3")
+    agg["resid_all"] = m_all.resid
+    agg["fdh_gap_spend_in_group"] = np.nan
+    for g, d in agg.groupby("income_group"):
+        agg.loc[d.index, "fdh_gap_spend_in_group"] = fdh_gap(d.log_spend.to_numpy(), d.outcome_nolos.to_numpy())
+    agg["on_frontier_in_group"] = agg.fdh_gap_spend_in_group <= 1e-9
+    rng = np.random.default_rng(11)
+    hits = pd.Series(0.0, index=agg.index)
+    groups = {c: d for c, d in eff.groupby("country_name")}
+    reps = 300
+    for _ in range(reps):
+        rows = []
+        for c, d in groups.items():
+            idx = rng.integers(0, len(d), len(d))
+            rows.append((c, d.outcome_score_no_los.to_numpy()[idx].mean(), d.health_spend_per_capita_usd.to_numpy()[idx].mean()))
+        a = pd.DataFrame(rows, columns=["c", "o", "s"]).set_index("c")
+        a["inc"] = agg.income_group
+        for g, d in a.groupby("inc"):
+            hits[d.index] += (fdh_gap(np.log(d.s.to_numpy()), d.o.to_numpy()) <= 1e-9)
+    agg["frontier_membership_share"] = hits / reps
+    lo, hi = m.conf_int().loc["log_spend"]
+    hi_inc = agg[agg.income_group == "High income"]
+    r_hi = float(hi_inc[["log_spend", "outcome_nolos"]].corr().iloc[0, 1])
+    summary = {"level": "32 countries (mean of regions), 2023-24", "primary_outcome": "mean of z(-log waits), z(-readmission); LOS excluded (structural)",
+               "spend_coef_within_income_group": {"coef_per_log_usd": round(m.params.log_spend, 3), "ci95": [round(lo, 3), round(hi, 3)], "p": round(m.pvalues.log_spend, 4), "n": 32},
+               "high_income_corr_log_spend_vs_outcome_nolos": {"r": round(r_hi, 3), "n": len(hi_inc)},
+               "frontier_countries_in_group": agg[agg.on_frontier_in_group].index.tolist(),
+               "robust_frontier_countries_share_ge_0.8": agg[agg.frontier_membership_share >= 0.8].index.tolist(),
+               "best_resid_nolos": agg.resid_nolos.nlargest(5).round(3).to_dict(), "worst_resid_nolos": agg.resid_nolos.nsmallest(5).round(3).to_dict(),
+               "rank_corr_with_vs_without_los": round(float(agg.resid_nolos.rank().corr(agg.resid_all.rank())), 3),
+               "caveats": ["nominal USD, not PPP", "lowest spender in each income group is on its frontier by construction",
+                           "within-country efficiency is read from readmission/LOS vs national peers (impact module)"]}
+    agg.reset_index().to_parquet(PROCESSED / "country_efficiency.parquet", index=False)
+    return agg, summary
+
+
 def run():
     MODELS.mkdir(parents=True, exist_ok=True)
     panel = pd.read_parquet(PROCESSED / "panel.parquet")
     wf = pd.read_parquet(PROCESSED / "workforce.parquet")
     strain, s1 = strain_results(panel, wf)
+    s1["checks_m12"] = strain_checks(panel, wf, strain)
     rec, s2 = classify_recovery(panel)
     eff, s3 = efficiency(panel, wf)
+    _, s3c = efficiency_country(eff)
+    s3 = {"country_level_primary": s3c, "region_level_superseded": s3}
+    s2["per_gauge_counts_primary"] = {g: rec[f"{g}_class"].value_counts().to_dict() for g in ["ed", "waits", "icu"]}
+    s2["grid_note"] = ("noise_k (1.5/2/3) changes no count because no region is within noise on ED; "
+                       "the grid is effectively one-dimensional in the partial-share threshold")
+    s2["design_note"] = ("No region recovered ED; the ED gap since 2019 is national by scenario design (regional share 2%). "
+                         "Waits is the discriminating gauge.")
     scores = strain.join(rec.drop(columns=["system_code", "country_id", "country_name", "income_group", "population_thousands"])).join(
         eff.drop(columns=["system_code", "country_id", "country_name", "income_group", "population_thousands"])
            .rename(columns=lambda c: f"eff2324_{c}" if c in ("elective_wait_weeks", "readmission_30d_pct", "avg_length_of_stay_days", "health_spend_per_capita_usd") else c))

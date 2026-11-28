@@ -35,3 +35,17 @@ not_estimated:
   energy: "No separately verified per-bed-day energy factor."
 assumptions_not_sourced:
   general_bed_occupancy: {low: 0.70, central: 0.80, high: 0.90, note: "Not in the dataset and not sourced: an explicit scenario assumption"}
+cost_per_bed_day:
+  united_kingdom:
+    value: 346
+    currency: GBP
+    basis: "Average cost of an excess bed day (days beyond the trim point), NHS reference costs 2017/18; close to a marginal cost"
+    source: "HFMA, 'NHS in numbers: service costs', 29 May 2019 (https://hfma.org.uk/articles/nhs-numbers-service-costs)"
+    verified_from: "Page read: 'Days beyond this trim point then cost an average of £346 per day' (2017/18 reference costs)"
+  united_states:
+    value: 3297.26
+    currency: USD
+    basis: "Hospital expenses per adjusted inpatient day, 2024, AHA Annual Survey; full average incl. outpatient adjustment (upper bound on marginal saving)"
+    source: "KFF State Health Facts, 'Hospital Expenses per Adjusted Inpatient Day' (https://www.kff.org/health-costs/state-indicator/expenses-per-inpatient-day/)"
+    verified_from: "Page read: United States 2024 = 3297.26"
+  other_countries: "No cited factor for these settings: spend not estimated (bed-days only)"

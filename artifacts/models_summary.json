@@ -160,6 +160,75 @@
       "United States": -0.496,
       "New Zealand": -0.496,
       "Germany": -0.468
+    },
+    "checks_m12": {
+      "noise_rank_interval_width_90_median": 18,
+      "noise_rank_interval_top5": [
+        {
+          "system_code": "UGA-R03",
+          "strain_rank": 1,
+          "noise_rank_p05": 1,
+          "noise_rank_p95": 2,
+          "rank_p05": 1,
+          "rank_p95": 21
+        },
+        {
+          "system_code": "ETH-R01",
+          "strain_rank": 2,
+          "noise_rank_p05": 1,
+          "noise_rank_p95": 2,
+          "rank_p05": 1,
+          "rank_p95": 21
+        },
+        {
+          "system_code": "GBR-R07",
+          "strain_rank": 3,
+          "noise_rank_p05": 3,
+          "noise_rank_p95": 5,
+          "rank_p05": 1,
+          "rank_p95": 62
+        },
+        {
+          "system_code": "GBR-R05",
+          "strain_rank": 4,
+          "noise_rank_p05": 3,
+          "noise_rank_p95": 6,
+          "rank_p05": 2,
+          "rank_p95": 52
+        },
+        {
+          "system_code": "GBR-R12",
+          "strain_rank": 5,
+          "noise_rank_p05": 3,
+          "noise_rank_p95": 11,
+          "rank_p05": 3,
+          "rank_p95": 57
+        }
+      ],
+      "within_country_peer_strain_spearman_2023_vs_2024": 0.551,
+      "pca_explained_share": [
+        0.406,
+        0.246,
+        0.143,
+        0.118,
+        0.087
+      ],
+      "pc1_loadings": {
+        "icu_occupancy": -0.433,
+        "ed_shortfall": 0.567,
+        "elective_wait": 0.251,
+        "bed_supply": 0.53,
+        "vacancy": 0.383
+      },
+      "spearman_with_vs_without_beds": 0.927,
+      "robust_high_count_by_cutoff": {
+        "rank_p95 <= 48": 3,
+        "rank_p95 <= 53": 5,
+        "rank_p95 <= 58": 7
+      },
+      "nested_share_between_countries": 0.863,
+      "nested_share_regional": 0.137,
+      "icu_direction_note": "ICU occupancy is a strain component in the brief's specification (higher = less headroom); in 2024 it correlates -0.49 with ED shortfall and -0.33 with bed shortage, so the index partly offsets itself (see PC1 loadings)."
     }
   },
   "Q2_recovery": {
@@ -331,68 +400,145 @@
     "pop_weighted_throughput_share": {
       "Not recovered": 0.984,
       "Partial": 0.016
-    }
+    },
+    "per_gauge_counts_primary": {
+      "ed": {
+        "Not recovered": 186,
+        "Partial": 26
+      },
+      "waits": {
+        "Not recovered": 96,
+        "Partial": 63,
+        "Recovered": 53
+      },
+      "icu": {
+        "Recovered": 207,
+        "Partial": 5
+      }
+    },
+    "grid_note": "noise_k (1.5/2/3) changes no count because no region is within noise on ED; the grid is effectively one-dimensional in the partial-share threshold",
+    "design_note": "No region recovered ED; the ED gap since 2019 is national by scenario design (regional share 2%). Waits is the discriminating gauge."
   },
   "Q3_efficiency": {
-    "window": "2023-24 means",
-    "outcomes": "mean of z(-log waits), z(-readmission), z(-log LOS); higher = better",
-    "spend_slope": {
-      "coef_per_log_usd": 0.03,
-      "ci95": [
-        -0.039,
-        0.099
+    "country_level_primary": {
+      "level": "32 countries (mean of regions), 2023-24",
+      "primary_outcome": "mean of z(-log waits), z(-readmission); LOS excluded (structural)",
+      "spend_coef_within_income_group": {
+        "coef_per_log_usd": 0.58,
+        "ci95": [
+          -0.039,
+          1.199
+        ],
+        "p": 0.0664,
+        "n": 32
+      },
+      "high_income_corr_log_spend_vs_outcome_nolos": {
+        "r": 0.47,
+        "n": 19
+      },
+      "frontier_countries_in_group": [
+        "Egypt",
+        "Ethiopia",
+        "India",
+        "Mexico",
+        "New Zealand",
+        "Rwanda",
+        "South Korea",
+        "Spain",
+        "T\u00fcrkiye",
+        "Uganda"
       ],
-      "r2": 0.007
-    },
-    "staff_slope": {
-      "coef_per_log_staff": 0.066,
-      "ci95": [
-        -0.059,
-        0.19
+      "robust_frontier_countries_share_ge_0.8": [
+        "Ethiopia",
+        "India",
+        "New Zealand",
+        "Rwanda",
+        "South Korea",
+        "Spain",
+        "T\u00fcrkiye"
       ],
-      "r2": 0.009
+      "best_resid_nolos": {
+        "New Zealand": 1.126,
+        "Finland": 0.699,
+        "Sweden": 0.526,
+        "T\u00fcrkiye": 0.504,
+        "Mexico": 0.415
+      },
+      "worst_resid_nolos": {
+        "France": -0.798,
+        "Italy": -0.761,
+        "Brazil": -0.695,
+        "South Korea": -0.568,
+        "Switzerland": -0.526
+      },
+      "rank_corr_with_vs_without_los": 0.772,
+      "caveats": [
+        "nominal USD, not PPP",
+        "lowest spender in each income group is on its frontier by construction",
+        "within-country efficiency is read from readmission/LOS vs national peers (impact module)"
+      ]
     },
-    "frontier_regions_spend": [
-      "SWE-R06",
-      "SWE-R08",
-      "USA-R03",
-      "NZL-R06",
-      "TUR-R01",
-      "EGY-R01",
-      "EGY-R03",
-      "ETH-R01",
-      "UGA-R01",
-      "UGA-R02",
-      "MWI-R03",
-      "RWA-R01"
-    ],
-    "frontier_regions_staff": [
-      "USA-R03",
-      "TUR-R01",
-      "EGY-R01",
-      "EGY-R03",
-      "MWI-R01",
-      "MWI-R02",
-      "MWI-R03",
-      "RWA-R01"
-    ],
-    "rank_corr_residual_vs_fdh": 0.945,
-    "rank_corr_with_without_los": 0.853,
-    "share_resid_variance_between_countries": 0.73,
-    "best_countries_for_spend": {
-      "Sweden": 0.662,
-      "New Zealand": 0.659,
-      "United States": 0.631,
-      "Norway": 0.629,
-      "Egypt": 0.625
-    },
-    "worst_countries_for_spend": {
-      "South Korea": -1.496,
-      "Italy": -0.801,
-      "China": -0.782,
-      "France": -0.77,
-      "Japan": -0.569
-    },
-    "high_income_spend_vs_outcome_r": 0.551
+    "region_level_superseded": {
+      "window": "2023-24 means",
+      "outcomes": "mean of z(-log waits), z(-readmission), z(-log LOS); higher = better",
+      "spend_slope": {
+        "coef_per_log_usd": 0.03,
+        "ci95": [
+          -0.039,
+          0.099
+        ],
+        "r2": 0.007
+      },
+      "staff_slope": {
+        "coef_per_log_staff": 0.066,
+        "ci95": [
+          -0.059,
+          0.19
+        ],
+        "r2": 0.009
+      },
+      "frontier_regions_spend": [
+        "SWE-R06",
+        "SWE-R08",
+        "USA-R03",
+        "NZL-R06",
+        "TUR-R01",
+        "EGY-R01",
+        "EGY-R03",
+        "ETH-R01",
+        "UGA-R01",
+        "UGA-R02",
+        "MWI-R03",
+        "RWA-R01"
+      ],
+      "frontier_regions_staff": [
+        "USA-R03",
+        "TUR-R01",
+        "EGY-R01",
+        "EGY-R03",
+        "MWI-R01",
+        "MWI-R02",
+        "MWI-R03",
+        "RWA-R01"
+      ],
+      "rank_corr_residual_vs_fdh": 0.945,
+      "rank_corr_with_without_los": 0.853,
+      "share_resid_variance_between_countries": 0.73,
+      "best_countries_for_spend": {
+        "Sweden": 0.662,
+        "New Zealand": 0.659,
+        "United States": 0.631,
+        "Norway": 0.629,
+        "Egypt": 0.625
+      },
+      "worst_countries_for_spend": {
+        "South Korea": -1.496,
+        "Italy": -0.801,
+        "China": -0.782,
+        "France": -0.77,
+        "Japan": -0.569
+      },
+      "high_income_spend_vs_outcome_r": 0.551
+    }
   }
 }

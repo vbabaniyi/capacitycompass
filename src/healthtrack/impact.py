@@ -1,17 +1,18 @@
-"""Mission 10: SDG 12 impact assessment (brief section 6). Proxy estimates, labelled as estimates.
+"""Mission 10 (revised after critic M12): SDG 12 impact assessment (brief section 6). Proxy estimates, labelled.
 
-Arithmetic (per region, per year, 2023-24 means):
-  bed stock B            = beds_per_1000 x population_thousands
-  occupied bed-days OBD  = B x 365 x occupancy           (occupancy: explicit assumption, not in data)
-  admissions             = OBD / LOS                      (not used directly)
-  Lever R (readmissions): gap_r = max(0, r - benchmark_r) as a share of admissions.
-      readmissions avoided = admissions x gap_r ;  bed-days released = readmissions avoided x LOS = OBD x gap_r
-      (assumes a readmission stays the region's average LOS)
-  Lever L (length of stay): bed-days released = admissions x max(0, LOS - benchmark_LOS) = OBD x (1 - bench/LOS)
-Benchmarks are NATIONAL peers (what a region owns, flagship; D012/D019): best quartile (primary) or median.
-Countries with 4 regions: 'best quartile' = 25th percentile by linear interpolation (between best and second best).
-Environmental factors from configs/environmental_factors.yaml (cited). Released bed-days are capacity: emissions are
-avoided only if the capacity is not refilled; otherwise the benefit is patients served (both reported).
+Per region, per year, 2023-24 means:
+  bed stock B = beds_per_1000 x population_thousands ;  occupied bed-days OBD = B x 365 x occupancy (assumption)
+  Benchmarks vs NATIONAL peers (what a region owns): each region's offset from its country mean is shrunk by its
+  reliability (empirical Bayes); the 'best quartile' benchmark = country mean + the 25th percentile of the POOLED
+  shrunk offsets across all 212 regions, so it does not depend on how many regions a country has (critic M12 #4).
+  'Median' sensitivity = the country mean.
+  Combined levers without double counting (critic M12 #5):
+    total bed-days = OBD x [1 - (1 - g) x L_b / L]   g = readmission gap share, L_b = min(L, LOS benchmark)
+    readmission part = OBD x g x L_b / L ;  LOS part = total - readmission part
+Environmental factors (configs/environmental_factors.yaml) are AVERAGE footprints per bed-day: they apply only if the
+released capacity is taken out of use (beds/wards closed). If it is refilled, the benefit is patients served.
+Hazardous waste: WHO per bed per day -> per occupied bed-day = factor / occupancy; chosen by income group.
+Spend: cited per-bed-day costs exist only for UK (marginal, GBP, 2017/18) and US (full average, USD, 2024) regions.
 """
 from __future__ import annotations
 
@@ -24,6 +25,10 @@ import yaml
 from .config import ARTIFACTS, PROCESSED, ROOT
 
 OCC = {"low": 0.70, "central": 0.80, "high": 0.90}
+COST = {  # verified 2026-11-28; see configs/environmental_factors.yaml -> cost_per_bed_day
+    "United Kingdom": {"value": 346.0, "currency": "GBP", "basis": "marginal (excess bed day), NHS reference costs 2017/18 prices"},
+    "United States": {"value": 3297.26, "currency": "USD", "basis": "full average (expenses per adjusted inpatient day), AHA via KFF, 2024"},
+}
 
 
 def factors():
@@ -36,12 +41,7 @@ def region_inputs(panel: pd.DataFrame) -> pd.DataFrame:
                                    country_name=("country_name", "first"), income_group=("income_group", "first"),
                                    pop_k=("population_thousands", "first"), beds_per_1000=("beds_per_1000", "mean"),
                                    readm=("readmission_30d_pct", "mean"), los=("avg_length_of_stay_days", "mean"))
-    # Empirical-Bayes shrinkage of each region's offset from its country mean (winner's-curse guard): the observed
-    # 8-quarter mean contains quarterly noise, so best-quartile benchmarks and gaps would be inflated.
-    # lambda = s2_region / (s2_region + s2_noise / 8), estimated from the data.
-    d["reliability"] = np.nan
-    for col in ["readm", "los"]:
-        src = "readmission_30d_pct" if col == "readm" else "avg_length_of_stay_days"
+    for col, src in [("readm", "readmission_30d_pct"), ("los", "avg_length_of_stay_days")]:
         resid = w[src] - w.groupby("system_id")[src].transform("mean")
         s2_noise = float((resid ** 2).sum() / (len(w) - w.system_id.nunique()))
         dev = d[col] - d.groupby("country_id")[col].transform("mean")
@@ -51,102 +51,115 @@ def region_inputs(panel: pd.DataFrame) -> pd.DataFrame:
         d[col + "_raw"] = d[col]
         d[col] = d.groupby("country_id")[col].transform("mean") + lam * dev
         d[f"reliability_{col}"] = round(lam, 4)
-    d = d.drop(columns="reliability")
     d["beds"] = d.beds_per_1000 * d.pop_k
     d["n_regions_in_country"] = d.groupby("country_id").system_code.transform("size")
     return d
 
 
+def benchmarks(d: pd.DataFrame, benchmark: str) -> tuple[pd.Series, pd.Series]:
+    out = []
+    for col in ["readm", "los"]:
+        cm = d.groupby("country_id")[col].transform("mean")
+        if benchmark == "median":
+            out.append(cm)
+        else:
+            q = float((d[col] - cm).quantile(0.25))  # pooled across all regions: independent of regions per country
+            out.append(cm + q)
+    return out[0], out[1]
+
+
 def estimate(d: pd.DataFrame, benchmark: str = "best_quartile", occupancy: float = 0.80) -> pd.DataFrame:
-    q = 0.25 if benchmark == "best_quartile" else 0.5
     out = d.copy()
-    out["readm_bench"] = d.groupby("country_id").readm.transform(lambda s: s.quantile(q))
-    out["los_bench"] = d.groupby("country_id").los.transform(lambda s: s.quantile(q))
+    out["readm_bench"], out["los_bench"] = benchmarks(d, benchmark)
     out["readm_gap_pts"] = (d.readm - out.readm_bench).clip(lower=0)
     out["los_gap_days"] = (d.los - out.los_bench).clip(lower=0)
+    g = out.readm_gap_pts / 100
+    lb = np.minimum(d.los, out.los_bench)
     obd = d.beds * 365 * occupancy
     out["occupied_bed_days"] = obd
     out["admissions"] = obd / d.los
-    out["readmissions_avoided"] = out.admissions * out.readm_gap_pts / 100
-    out["bed_days_readm"] = obd * out.readm_gap_pts / 100
-    out["bed_days_los"] = obd * (1 - out.los_bench.where(out.los_gap_days > 0, d.los) / d.los)
-    out["bed_days_total"] = out.bed_days_readm + out.bed_days_los
+    out["readmissions_avoided"] = out.admissions * g
+    out["bed_days_total"] = obd * (1 - (1 - g) * lb / d.los)
+    out["bed_days_readm"] = obd * g * lb / d.los
+    out["bed_days_los"] = out.bed_days_total - out.bed_days_readm
     out["beds_equiv_freed"] = out.bed_days_total / (365 * occupancy)
     out["bed_days_per_100k"] = out.bed_days_total / (d.pop_k / 100)
     out["share_of_occupied_bed_days"] = out.bed_days_total / obd
-    # patients-served view: if released bed-days are refilled at the region's average LOS
-    out["extra_admissions_if_refilled"] = out.bed_days_total / d.los
+    out["extra_admissions_if_refilled"] = out.bed_days_total / lb.where(lb > 0, d.los)  # refilled at the benchmark stay
     out["benchmark"], out["occupancy"] = benchmark, occupancy
     return out
 
 
-def environmental(bed_days: float, f: dict) -> dict:
+def environmental(bed_days: float, f: dict, income_group: str = "High income", occupancy: float = 0.80) -> dict:
     c = f["carbon_kgco2e_per_bed_day"]
+    hz = f["hazardous_waste_kg_per_bed_per_day"]
+    if income_group == "High income":
+        hz_lo = hz_hi = hz["high"]["value"]
+    elif income_group == "Low income":
+        hz_lo = hz_hi = hz["low"]["value"]
+    else:
+        hz_lo, hz_hi = hz["low"]["value"], hz["high"]["value"]
     return {"tco2e_low": bed_days * c["low"]["value"] / 1000, "tco2e_central": bed_days * c["central"]["value"] / 1000,
             "tco2e_high": bed_days * c["high"]["value"] / 1000,
             "solid_waste_t_central": bed_days * f["solid_waste_kg_per_bed_day"]["central"]["value"] / 1000,
-            "hazardous_waste_t_low": bed_days * f["hazardous_waste_kg_per_bed_per_day"]["low"]["value"] / 1000,
-            "hazardous_waste_t_high": bed_days * f["hazardous_waste_kg_per_bed_per_day"]["high"]["value"] / 1000}
+            "hazardous_waste_t_low": bed_days * hz_lo / occupancy / 1000, "hazardous_waste_t_high": bed_days * hz_hi / occupancy / 1000}
+
+
+def dist(s):
+    return {"p10": round(float(s.quantile(.1)), 2), "median": round(float(s.median()), 2), "p90": round(float(s.quantile(.9)), 2)}
 
 
 def run():
     panel = pd.read_parquet(PROCESSED / "panel.parquet")
     f = factors()
     d = region_inputs(panel)
-    grid = {}
-    for b in ["best_quartile", "median"]:
-        for k, o in OCC.items():
-            grid[(b, k)] = estimate(d, b, o)
+    grid = {(b, k): estimate(d, b, o) for b in ["best_quartile", "median"] for k, o in OCC.items()}
     central = grid[("best_quartile", "central")]
-    env = pd.DataFrame([environmental(v, f) for v in central.bed_days_total], index=central.index)
+    env = pd.DataFrame([environmental(v, f, ig) for v, ig in zip(central.bed_days_total, central.income_group)], index=central.index)
     reg = central.join(env)
-    reg["tco2e_range_low_case"] = grid[("median", "low")].bed_days_total * f["carbon_kgco2e_per_bed_day"]["low"]["value"] / 1000
-    reg["tco2e_range_high_case"] = grid[("best_quartile", "high")].bed_days_total * f["carbon_kgco2e_per_bed_day"]["high"]["value"] / 1000
     reg["bed_days_low_case"] = grid[("median", "low")].bed_days_total
     reg["bed_days_high_case"] = grid[("best_quartile", "high")].bed_days_total
+    reg["tco2e_range_low_case"] = reg.bed_days_low_case * f["carbon_kgco2e_per_bed_day"]["low"]["value"] / 1000
+    reg["tco2e_range_high_case"] = reg.bed_days_high_case * f["carbon_kgco2e_per_bed_day"]["high"]["value"] / 1000
+    reg["cost_value_central"] = reg.apply(lambda r: r.bed_days_total * COST[r.country_name]["value"] if r.country_name in COST else np.nan, axis=1)
+    reg["cost_value_low_case"] = reg.apply(lambda r: r.bed_days_low_case * COST[r.country_name]["value"] if r.country_name in COST else np.nan, axis=1)
+    reg["cost_value_high_case"] = reg.apply(lambda r: r.bed_days_high_case * COST[r.country_name]["value"] if r.country_name in COST else np.nan, axis=1)
+    reg["cost_currency"] = reg.country_name.map(lambda c: COST[c]["currency"] if c in COST else None)
     reg.reset_index().to_parquet(PROCESSED / "region_impact.parquet", index=False)
 
-    def dist(s):
-        return {"p10": round(float(s.quantile(.1)), 1), "median": round(float(s.median()), 1), "p90": round(float(s.quantile(.9)), 1)}
+    unshrunk = estimate(d.assign(readm=d.readm_raw, los=d.los_raw), "best_quartile", OCC["central"])
+    nreg = reg.groupby("n_regions_in_country").share_of_occupied_bed_days.mean().round(4).to_dict()
 
-    with_gap = reg[reg.bed_days_total > 0]
+    def example(row):
+        return {"system_code": row.system_code, "readm": round(row.readm, 2), "readm_bench": round(row.readm_bench, 2), "readm_gap_pts": round(row.readm_gap_pts, 2),
+                "los": round(row.los, 2), "los_bench": round(row.los_bench, 2), "share_of_occupied_bed_days_pct": round(100 * row.share_of_occupied_bed_days, 2),
+                "bed_days_central": round(row.bed_days_total), "bed_days_readm": round(row.bed_days_readm), "bed_days_los": round(row.bed_days_los),
+                "bed_days_low_case": round(row.bed_days_low_case), "bed_days_high_case": round(row.bed_days_high_case),
+                "beds_equiv_freed": round(row.beds_equiv_freed, 1), "readmissions_avoided": round(row.readmissions_avoided),
+                "extra_admissions_if_refilled": round(row.extra_admissions_if_refilled),
+                "if_beds_closed_tco2e_low_central_high": [round(row.tco2e_low), round(row.tco2e_central), round(row.tco2e_high)],
+                "if_beds_closed_solid_waste_t": round(row.solid_waste_t_central), "if_beds_closed_hazardous_waste_t": [round(row.hazardous_waste_t_low, 1), round(row.hazardous_waste_t_high, 1)],
+                "cost_value": [round(row.cost_value_low_case), round(row.cost_value_central), round(row.cost_value_high_case)] if row.country_name in COST else None,
+                "cost_currency_basis": COST.get(row.country_name)}
+
+    uk = reg[reg.country_name == "United Kingdom"].sort_values("share_of_occupied_bed_days")
     summary = {
-        "method": __doc__.strip().splitlines()[0],
-        "regions_with_any_gap_vs_best_quartile": int((reg.bed_days_total > 0).sum()),
-        "regions_with_readm_gap": int((reg.readm_gap_pts > 0).sum()),
-        "readm_gap_pts_among_gapped": dist(reg.readm_gap_pts[reg.readm_gap_pts > 0]),
-        "los_gap_days_among_gapped": dist(reg.los_gap_days[reg.los_gap_days > 0]),
-        "share_of_bed_days_from_readmission_lever": round(float(reg.bed_days_readm.sum() / reg.bed_days_total.sum()), 3),
-        "per_region_central": {"bed_days": dist(with_gap.bed_days_total), "bed_days_per_100k": dist(with_gap.bed_days_per_100k),
-                               "share_of_occupied_bed_days_pct": dist(with_gap.share_of_occupied_bed_days * 100),
-                               "beds_equiv_freed": dist(with_gap.beds_equiv_freed), "readmissions_avoided": dist(with_gap.readmissions_avoided),
-                               "tco2e_central": dist(with_gap.tco2e_central)},
-        "sensitivity_median_region_share_pct": {f"{b}|occ={k}": round(float((g.share_of_occupied_bed_days[g.bed_days_total > 0]).median() * 100), 2)
-                                                for (b, k), g in grid.items()},
-        "note_share_invariant_to_occupancy": "share of occupied bed-days does not depend on occupancy; absolute bed-days scale linearly with it",
-        "factors_used": {"carbon_low_central_high": [f["carbon_kgco2e_per_bed_day"][k]["value"] for k in ("low", "central", "high")],
-                         "solid_waste_central": f["solid_waste_kg_per_bed_day"]["central"]["value"],
-                         "hazardous_low_high": [f["hazardous_waste_kg_per_bed_per_day"][k]["value"] for k in ("low", "high")],
-                         "not_estimated": f["not_estimated"]},
+        "method": "Bed-days from readmission and LOS gaps vs national peers (pooled best-quartile benchmark, shrinkage-adjusted); combined without double counting",
+        "all_212_regions": {"share_of_occupied_bed_days_pct": dist(reg.share_of_occupied_bed_days * 100), "bed_days_per_100k": dist(reg.bed_days_per_100k),
+                            "readm_gap_pts": dist(reg.readm_gap_pts), "los_gap_days": dist(reg.los_gap_days)},
+        "share_of_bed_days_from_los_lever": round(float(reg.bed_days_los.sum() / reg.bed_days_total.sum()), 3),
+        "share_of_bed_days_from_readm_lever": round(float(reg.bed_days_readm.sum() / reg.bed_days_total.sum()), 3),
+        "sensitivity_median_share_pct": {f"{b}|occ={k}": round(float(g.share_of_occupied_bed_days.median() * 100), 2) for (b, k), g in grid.items()},
+        "share_by_regions_per_country": nreg,
+        "reliability_shrinkage": {"readm": float(reg.reliability_readm.iloc[0]), "los": float(reg.reliability_los.iloc[0])},
+        "shrinkage_effect_median_share_pct": {"shrunk": round(float(reg.share_of_occupied_bed_days.median() * 100), 2),
+                                              "unshrunk": round(float(unshrunk.share_of_occupied_bed_days.median() * 100), 2)},
+        "uk_median_example": example(uk.iloc[len(uk) // 2]),
+        "uk_largest_example": example(uk.iloc[-1]),
+        "factors_note": "Carbon factors are three published settings (English trust 2022-23; US acute unit FY2017; whole-NHS average), not a probability range. They are average footprints and apply only if the released capacity is taken out of use.",
+        "cost_note": "Cited cost per bed-day only for UK (GBP 346, marginal, 2017/18) and US (USD 3,297, full average, 2024); not estimated elsewhere.",
+        "not_estimated": f["not_estimated"],
     }
-    summary["reliability_shrinkage"] = {"readm": float(reg.reliability_readm.iloc[0]), "los": float(reg.reliability_los.iloc[0])}
-    unshrunk = d.assign(readm=d.readm_raw, los=d.los_raw)
-    u = estimate(unshrunk, "best_quartile", OCC["central"])
-    summary["winners_curse_effect"] = {"median_share_pct_shrunk": round(float((central.share_of_occupied_bed_days[central.bed_days_total > 0]).median() * 100), 2),
-                                       "median_share_pct_unshrunk": round(float((u.share_of_occupied_bed_days[u.bed_days_total > 0]).median() * 100), 2)}
-    # illustrative region for the board: the UK region with the largest readmission gap (shows both levers)
-    uk = reg[reg.country_name == "United Kingdom"].sort_values(["readm_gap_pts", "bed_days_total"], ascending=False)
-    ex = uk.iloc[0]
-    summary["example_region"] = {
-        "system_code": ex.system_code, "readm": round(ex.readm, 2), "readm_raw": round(ex.readm_raw, 2), "los_raw": round(ex.los_raw, 2),
-        "bed_days_readm": round(ex.bed_days_readm), "bed_days_los": round(ex.bed_days_los), "readm_bench": round(ex.readm_bench, 2), "readm_gap_pts": round(ex.readm_gap_pts, 2),
-        "los": round(ex.los, 2), "los_bench": round(ex.los_bench, 2),
-        "bed_days_central": round(ex.bed_days_total), "bed_days_low_case": round(ex.bed_days_low_case), "bed_days_high_case": round(ex.bed_days_high_case),
-        "beds_equiv_freed": round(ex.beds_equiv_freed, 1), "readmissions_avoided": round(ex.readmissions_avoided),
-        "extra_admissions_if_refilled": round(ex.extra_admissions_if_refilled),
-        "tco2e_low_central_high": [round(ex.tco2e_low), round(ex.tco2e_central), round(ex.tco2e_high)],
-        "tco2e_widest_range": [round(ex.tco2e_range_low_case), round(ex.tco2e_range_high_case)],
-        "solid_waste_t": round(ex.solid_waste_t_central, 1), "hazardous_waste_t": [round(ex.hazardous_waste_t_low, 1), round(ex.hazardous_waste_t_high, 1)]}
     (ARTIFACTS / "impact_summary.json").write_text(json.dumps(summary, indent=2, default=str))
     return reg, summary
 

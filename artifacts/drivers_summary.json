@@ -1,56 +1,19 @@
 {
-  "associations_surviving_fdr": [
-    {
-      "outcome": "strain",
-      "driver": "log_spend_2024",
-      "level": "between_country",
-      "std_coef": -0.757,
-      "ci95_lo": -0.958,
-      "ci95_hi": -0.556,
-      "p": 0.0,
-      "n": 32,
-      "q_fdr": 0.0,
-      "survives_fdr": true
-    },
-    {
-      "outcome": "strain",
-      "driver": "burnout_2024",
-      "level": "within_country",
-      "std_coef": 0.355,
-      "ci95_lo": 0.198,
-      "ci95_hi": 0.511,
-      "p": 0.0,
-      "n": 212,
-      "q_fdr": 0.0001,
-      "survives_fdr": true
-    },
-    {
-      "outcome": "strain",
-      "driver": "staff_2024",
-      "level": "between_country",
-      "std_coef": -0.758,
-      "ci95_lo": -0.949,
-      "ci95_hi": -0.568,
-      "p": 0.0,
-      "n": 32,
-      "q_fdr": 0.0,
-      "survives_fdr": true
-    }
-  ],
-  "n_tests": 32,
+  "associations_surviving_fdr": [],
+  "n_tests": 33,
   "complexity_dividend": {
     "strain": {
       "linear": {
-        "oof_r2": 0.337,
-        "fold_r2_mean": 0.283,
-        "fold_r2_sd": 0.338
+        "oof_r2": 0.327,
+        "fold_r2_mean": 0.254,
+        "fold_r2_sd": 0.426
       },
       "gbm": {
-        "oof_r2": 0.137,
-        "fold_r2_mean": -0.023,
-        "fold_r2_sd": 0.609
+        "oof_r2": -0.008,
+        "fold_r2_mean": -0.249,
+        "fold_r2_sd": 0.897
       },
-      "gbm_minus_linear_oof_r2": -0.2,
+      "gbm_minus_linear_oof_r2": -0.335,
       "gbm_adds_value": false
     },
     "lost_ground_recovered": {

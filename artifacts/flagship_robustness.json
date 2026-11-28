@@ -1,0 +1,50 @@
+{
+ "2022": {
+  "ed_4hr_pct": 0.123,
+  "elective_wait_weeks": 0.105,
+  "icu_occupancy_pct": 0.105,
+  "readmission_30d_pct": 0.885,
+  "avg_length_of_stay_days": 0.03
+ },
+ "2023": {
+  "ed_4hr_pct": 0.124,
+  "elective_wait_weeks": 0.121,
+  "icu_occupancy_pct": 0.138,
+  "readmission_30d_pct": 0.813,
+  "avg_length_of_stay_days": 0.03
+ },
+ "2024": {
+  "ed_4hr_pct": 0.13,
+  "elective_wait_weeks": 0.136,
+  "icu_occupancy_pct": 0.138,
+  "readmission_30d_pct": 0.905,
+  "avg_length_of_stay_days": 0.03
+ },
+ "pop_weighted_raw_within_share_2024 (no noise correction)": {
+  "ed_4hr_pct": 0.242,
+  "readmission_30d_pct": 0.415,
+  "elective_wait_weeks": 0.174
+ },
+ "raw_within_share_2024_weighting_isolated": {
+  "ed": {
+   "unweighted": 0.132,
+   "population_weighted": 0.242
+  },
+  "readm": {
+   "unweighted": 0.784,
+   "population_weighted": 0.415
+  },
+  "waits": {
+   "unweighted": 0.136,
+   "population_weighted": 0.174
+  },
+  "icu": {
+   "unweighted": 0.161,
+   "population_weighted": 0.274
+  },
+  "los": {
+   "unweighted": 0.031,
+   "population_weighted": 0.017
+  }
+ }
+}

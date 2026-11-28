@@ -49,6 +49,10 @@ an occupancy assumption); costs per bed-day by region; PPP spend; age-standardis
 > regional SD of 2.8 points, real and stable year to year). For **readmissions it is the reverse: 91% is the
 > region's own**. LOS is almost entirely national (3% regional).
 
+**Revision after the Mission 12 review.** Weighting regions by population lowers the readmission regional share
+(raw 78% → 42%) but it stays the most regional of the five metrics. In bed-day terms, length of stay against national peers
+supplies 84% of releasable capacity (readmissions 16%), so the board's capacity lever is LOS first, readmissions second.
+
 **Board decision this supports.** Read every gauge against national peers, not against the global league table, and
 act where the region owns the difference: (1) on ED, waits and ICU, act only where the region sits outside its
 national peers by more than noise, which the dashboard flags; (2) on readmissions, where regions differ most and

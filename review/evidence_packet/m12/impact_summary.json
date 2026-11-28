@@ -1,0 +1,113 @@
+{
+  "method": "Mission 10: SDG 12 impact assessment (brief section 6). Proxy estimates, labelled as estimates.",
+  "regions_with_any_gap_vs_best_quartile": 193,
+  "regions_with_readm_gap": 159,
+  "readm_gap_pts_among_gapped": {
+    "p10": 0.1,
+    "median": 1.0,
+    "p90": 2.7
+  },
+  "los_gap_days_among_gapped": {
+    "p10": 0.0,
+    "median": 0.3,
+    "p90": 1.0
+  },
+  "share_of_bed_days_from_readmission_lever": 0.145,
+  "per_region_central": {
+    "bed_days": {
+      "p10": 9373.6,
+      "median": 118756.4,
+      "p90": 925035.2
+    },
+    "bed_days_per_100k": {
+      "p10": 305.7,
+      "median": 2992.3,
+      "p90": 13020.1
+    },
+    "share_of_occupied_bed_days_pct": {
+      "p10": 0.5,
+      "median": 4.0,
+      "p90": 11.8
+    },
+    "beds_equiv_freed": {
+      "p10": 32.1,
+      "median": 406.7,
+      "p90": 3167.9
+    },
+    "readmissions_avoided": {
+      "p10": 0.0,
+      "median": 2261.9,
+      "p90": 37020.6
+    },
+    "tco2e_central": {
+      "p10": 421.8,
+      "median": 5344.0,
+      "p90": 41626.6
+    }
+  },
+  "sensitivity_median_region_share_pct": {
+    "best_quartile|occ=low": 4.05,
+    "best_quartile|occ=central": 4.05,
+    "best_quartile|occ=high": 4.05,
+    "median|occ=low": 2.57,
+    "median|occ=central": 2.57,
+    "median|occ=high": 2.57
+  },
+  "note_share_invariant_to_occupancy": "share of occupied bed-days does not depend on occupancy; absolute bed-days scale linearly with it",
+  "factors_used": {
+    "carbon_low_central_high": [
+      37.9,
+      45,
+      125
+    ],
+    "solid_waste_central": 5.5,
+    "hazardous_low_high": [
+      0.2,
+      0.5
+    ],
+    "not_estimated": {
+      "water": "No primary source could be read (HSE Ireland benchmark 404; MDPI review 403). Brief: if no source, bed-days only.",
+      "energy": "No separately verified per-bed-day energy factor."
+    }
+  },
+  "reliability_shrinkage": {
+    "readm": 0.9232,
+    "los": 0.9191
+  },
+  "winners_curse_effect": {
+    "median_share_pct_shrunk": 4.05,
+    "median_share_pct_unshrunk": 4.4
+  },
+  "example_region": {
+    "system_code": "GBR-R07",
+    "readm": 15.11,
+    "readm_raw": 15.29,
+    "los_raw": 7.3,
+    "bed_days_readm": 101850,
+    "bed_days_los": 246943,
+    "readm_bench": 12.23,
+    "readm_gap_pts": 2.88,
+    "los": 7.28,
+    "los_bench": 6.77,
+    "bed_days_central": 348794,
+    "bed_days_low_case": 203331,
+    "bed_days_high_case": 392393,
+    "beds_equiv_freed": 1194.5,
+    "readmissions_avoided": 13999,
+    "extra_admissions_if_refilled": 47941,
+    "tco2e_low_central_high": [
+      13219,
+      15696,
+      43599
+    ],
+    "tco2e_widest_range": [
+      7706,
+      49049
+    ],
+    "solid_waste_t": 1918.4,
+    "hazardous_waste_t": [
+      69.8,
+      174.4
+    ]
+  }
+}

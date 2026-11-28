@@ -17,7 +17,7 @@ Status: TODO / IN PROGRESS / DONE / N/A. ★ = must-have deliverable (brief).
 | 9 | Feature ablation | N/A (brief) | N/A | Brief §10: "extensive feature ablation" skip |
 | 10 | Uncertainty & decision intelligence (★ SDG12 impact) | Yes | DONE | Bed-days released, readmissions above benchmark, low/central/high environmental ranges with cited factors |
 | 11 | Differentiators (★ strain, recovery, efficiency) | Yes | DONE | Saved models in `artifacts/`; strain weight-robustness (rank stability); recovery classes; efficiency frontier |
-| 12 | Robustness & responsible AI | Yes | TODO | Sensitivity of rankings to benchmarks/weights; crude-rate guards; scientific-critic review |
+| 12 | Robustness & responsible AI | Yes | DONE (critic: 18 findings resolved, review/m12_review_resolution.md) | Sensitivity of rankings to benchmarks/weights; crude-rate guards; scientific-critic review |
 | 13 | Visualisation & storytelling | Yes | TODO | Signature board view; every figure has footer (tested) |
 | 14 | Streamlit app (★) | Yes | TODO | Overview, region explorer, strain/recovery/efficiency, impact; runs locally headless |
 | 15 | Integration & deployment (★) | Yes | TODO | App smoke test passes; deploy instructions; public URL needs user's GitHub/Streamlit account |
@@ -58,3 +58,10 @@ Throughput not recovered: ED below baseline in 0/32 countries recovered (-5.8 to
 - Typical gapped region: closing gap to national best quartile releases 4.0% of occupied bed-days (p10-p90 0.5-11.8%); vs median 2.6%. Readmission lever 14.5% of bed-days; LOS lever the rest.
 - GBR-R07 example: readm 15.1% vs 12.2%, LOS 7.28 vs 6.77 -> ~349k bed-days/yr (203k-392k), ~1,190 beds; ~48k extra admissions if refilled; 13.2k-43.6k tCO2e if not.
 - Water/energy not estimated (no verifiable source).
+
+## Mission 12 revisions (after independent review)
+- Impact: pooled benchmark; typical region 4.95% of bed-days (country-mean benchmark 1.22%); LOS 84%. GBR-R10 (median UK): ~296k bed-days, ~44k admissions, ~GBP 102m capacity value (23-115m); carbon only if beds closed.
+- Drivers: 0/32 survive FDR after income adjustment; burnout circularity in pipeline.
+- Efficiency: country level within income group, LOS-free: spend +0.58 [-0.04, 1.20]; best NZ/Finland/Sweden; worst France/Italy/Brazil.
+- Strain: 5 robust-high (3-7 by cut-off); noise intervals 18 vs weight 93; PC1 41%, ICU opposes others.
+- Readmission regional share population-weighted raw 42% (unweighted 78%); still highest.
